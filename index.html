@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090e15" />
+    <title>Tandem · CubeSat Mission Studio</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3.8" transform="rotate(-40 24 24)">
+              <ellipse cx="24" cy="24" rx="21" ry="10" />
+              <path d="M12 26a13 13 0 0 0 24-4" stroke="#f4f6fb" />
+              <circle cx="40" cy="17" r="4" fill="currentColor" />
+            </g>
+            <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
+          ><b>TANDEM</b>
+        </div>
+        <nav aria-label="Workspace">
+          <button data-tab="deck" data-icon="deck">Flight deck</button>
+          <button data-tab="plan" data-icon="sliders">Mission plan</button>
+          <button data-tab="batch" data-icon="bars">Stress test</button>
+          <button data-tab="review" data-icon="report">Review</button>
+        </nav>
+        <div class="tools">
+          <input hidden id="file" type="file" accept=".json,application/json" />
+          <button id="import" data-icon="up" title="Load a JSON plan">Import<span> plan</span></button>
+          <button id="export" data-icon="down" title="Download the active plan as JSON">
+            Save<span> plan</span>
+          </button>
+          <button id="help" data-icon="help" aria-label="Quick guide"></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="mission">
+        <div>
+          <label class="eyebrow" for="presets">Mission scenario</label>
+          <select id="presets"></select>
+        </div>
+        <div id="orbit" class="tags"></div>
+        <button class="edit" data-go="plan" data-icon="sliders">Edit plan</button>
+      </section>
+      <div role="alert" id="error" hidden></div>
+      <section id="deck" class="tab">
+        <div class="split">
+          <div class="stack">
+            <article class="viewer">
+              <div class="strip">
+                <h2><i class="live"></i>Formation view</h2>
+                <div class="toolbar">
+                  <select id="camera" aria-label="Camera">
+                    <option value="home">Free orbit</option>
+                    <option value="top">Top view</option>
+                    <option value="aster">Track Aster</option>
+                    <option value="nova">Track Nova</option>
+                  </select>
+                  <button data-view="minus" data-icon="minus" aria-label="Zoom out"></button>
+                  <button data-view="plus" data-icon="plus" aria-label="Zoom in"></button>
+                  <button
+                    data-view="paths"
+                    data-icon="paths"
+                    aria-label="Show trajectories"
+                    aria-pressed="true"
+                  ></button>
+                  <button data-view="home" data-icon="home" aria-label="Reset camera"></button>
+                </div>
+              </div>
+              <div class="stage">
+                <canvas
+                  id="view"
+                  aria-label="Simulated formation in the carrier’s rotating orbital frame"
+                ></canvas>
+                <div class="hud"><span id="sun"></span><span id="collection"></span></div>
+                <div class="drag">Drag to rotate · Models enlarged</div>
+              </div>
+            </article>
+            <article class="timeline">
+              <div class="controls">
+                <div class="row">
+                  <button id="play" class="primary" aria-label="Play"></button>
+                  <button data-jump="back" data-icon="back" aria-label="Previous event"></button>
+                  <button data-jump="next" data-icon="next" aria-label="Next event"></button>
+                  <button data-jump="start" data-icon="home" aria-label="Restart from zero"></button>
+                </div>
+                <div class="clock"><strong id="time"></strong><span id="total"></span></div>
+                <select id="rate" aria-label="Playback speed">
+                  <option value="1">1×</option>
+                  <option value="5">5×</option>
+                  <option value="10" selected>10×</option>
+                  <option value="25">25×</option>
+                  <option value="60">60×</option>
+                </select>
+              </div>
+              <div class="track">
+                <div id="lanes"></div>
+                <input type="range" min="0" id="seek" value="0" aria-label="Mission time in seconds" />
+              </div>
+              <div class="legend" id="phases"></div>
+            </article>
+          </div>
+          <div class="stack side">
+            <article>
+              <div class="strip">
+                <h2>Flight telemetry</h2>
+                <span class="kicker">SIM &nbsp; / &nbsp; 1 Hz</span>
+              </div>
+              <div class="metrics" id="liveMetrics"></div>
+              <div id="deputies"></div>
+            </article>
+            <article class="eventCard">
+              <div class="strip">
+                <h2>Event log</h2>
+                <button class="link" data-go="review">Full review →</button>
+              </div>
+              <div id="log" class="events"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="plan" class="tab" hidden>
+        <form id="editor">
+          <div class="heading">
+            <div>
+              <h1>Mission plan</h1>
+              <p>
+                Set the geometry, vehicle limits and sensor uncertainty. Both deputies use the same
+                specifications.
+              </p>
+            </div>
+            <div class="row">
+              <button type="button" id="undo">Reset changes</button
+              ><button type="submit" class="primary" data-icon="play">Run mission</button>
+            </div>
+          </div>
+          <div id="groups"></div>
+          <p>
+            Edits take effect when you run the mission. Saving a plan exports the last simulation.
+            Selecting another scenario replaces pending edits.
+          </p>
+        </form>
+      </section>
+      <section id="batch" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Stress test</h1>
+            <p>
+              Vary sensor noise, calibration and thrust gain across reproducible runs. Replay any trial on
+              the flight deck.
+            </p>
+          </div>
+          <div class="row">
+            <select aria-label="Experiment" id="experiment">
+              <option value="single">Single plan</option>
+              <option value="sweep">Calibration sweep</option>
+            </select>
+            <select id="count" aria-label="Number of trials">
+              <option value="25">25 trials</option>
+              <option value="100" selected>100 trials</option>
+              <option value="250">250 trials</option>
+              <option value="500">500 trials</option>
+            </select>
+            <button class="primary" id="startBatch">Run trials</button>
+          </div>
+        </div>
+        <article class="panel">
+          <div role="status" id="progress">Ready to test the active mission.</div>
+          <progress id="bar" value="0" max="100" hidden></progress>
+          <div id="sweep" hidden>
+            <h2>Camera calibration sensitivity</h2>
+            <p>
+              Each row uses the same trial seeds. Only the per-axis calibration standard deviation
+              changes. Select a row to inspect its trials.
+            </p>
+            <div id="bands"></div>
+          </div>
+          <div id="stats"></div>
+        </article>
+        <article id="results" hidden>
+          <div class="strip">
+            <h2>Trial explorer</h2>
+            <div class="row">
+              <label><input type="checkbox" id="failed" /> Misses only</label
+              ><button id="trialsCSV" data-icon="down">CSV</button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trial</th>
+                  <th>Seed</th>
+                  <th>Outcome</th>
+                  <th>Docked</th>
+                  <th>Survey</th>
+                  <th>Fleet Δv</th>
+                  <th>Max. bias</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="trials"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      <section id="review" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Mission review</h1>
+            <p id="verdict"></p>
+          </div>
+          <div class="row">
+            <button id="telemetryCSV" data-icon="down">Telemetry CSV</button
+            ><button id="print" class="primary" data-icon="report">Print report</button>
+          </div>
+        </div>
+        <div id="score" class="metrics"></div>
+        <div class="split">
+          <div class="stack">
+            <article>
+              <div class="strip">
+                <h2>Flight profile</h2>
+                <select id="variable" aria-label="Plot variable"></select>
+              </div>
+              <div id="plot"></div>
+              <div class="plotFooter">
+                <b class="ice">● Aster</b><b class="amber">● Nova</b><span>Click the plot to replay</span>
+              </div>
+            </article>
+            <div id="reports"></div>
+          </div>
+          <article>
+            <div class="strip">
+              <h2>Mission events</h2>
+              <small>Select to replay</small>
+            </div>
+            <div id="allEvents" class="events"></div>
+          </article>
+        </div>
+        <details id="reviewPlan">
+          <summary>Simulation inputs</summary>
+          <div id="inputs"></div>
+        </details>
+      </section>
+      <footer>
+        <span>TANDEM &nbsp; / &nbsp; CUBESAT MISSION STUDIO</span
+        ><span>Educational simulation · No flight data</span>
+      </footer>
+    </main>
+    <dialog id="guide">
+      <div class="strip">
+        <h2>Quick guide</h2>
+        <button id="dismiss" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div class="panel">
+        <h3>One carrier. Two viewpoints.</h3>
+        <p>
+          Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold
+          a stereo baseline and return to separate ports. Success requires both captures and at least 90%
+          of the requested observation time.
+        </p>
+        <h3>Rehearse the return</h3>
+        <p>
+          The initial view opens in the survey. Restart at zero, press Space to play or pause, and use the
+          arrow keys to step by a second. Select any event to inspect that instant. Drag to orbit or track
+          a deputy with the camera menu.
+        </p>
+        <h3>Break the plan</h3>
+        <p>
+          Choose Biased camera, then open Review. Nova sees a 12 cm offset on approach. Inspect its actual
+          miss distance against the 5 cm capture tolerance. Try Wide formation under Stress test to see
+          how small errors affect recovery.
+        </p>
+        <h3>Read the instruments</h3>
+        <p>
+          Range is distance to the assigned port. Δv is cumulative velocity change from thrust. R, T and N
+          indicate radial, along-track and orbit-normal axes. Grey-blue grid lines show the orbital plane.
+          During close approach on wide screens, the inset shows radial and normal displacement. Its green
+          ring marks a 50 mm lateral radius. Capture also requires the full 3D range and speed checks.
+        </p>
+        <p>
+          This model uses linear relative motion, idealized control, simplified batteries and a discrete
+          latch. Bodies are enlarged for visibility. It does not resolve contact, attitude or collision
+          safety. For education only.
+        </p>
+      </div>
+    </dialog>
+    <script src="src/dynamics.js"></script>
+    <script src="src/mission.js"></script>
+    <script src="src/analysis.js"></script>
+    <script src="src/scene.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

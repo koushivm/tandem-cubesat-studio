@@ -1,0 +1,3160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090e15" />
+    <title>Tandem · CubeSat Mission Studio</title>
+    <style>
+:root {
+  color-scheme: dark;
+  --bg: #090e15;
+  --panel: #101823;
+  --edge: #243141;
+  --muted: #9aacbe;
+  --ice: #7de2ff;
+  --mint: #76e5bc;
+  --hot: #ffab63;
+  --red: #ff9894;
+  --mono: ui-monospace, Consolas, "Liberation Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  font:
+    14px/1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: #f3f6fa;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--hot);
+}
+button,
+select {
+  cursor: pointer;
+  font-weight: 550;
+}
+button,
+select,
+input[type="number"] {
+  border: 1px solid var(--edge);
+  background: #161f2c;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 7px 13px;
+  font-size: 13px;
+}
+select {
+  padding-right: 6px;
+}
+button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+button:hover,
+select:hover {
+  background-color: #1f2f42;
+  border-color: #415066;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--hot);
+  color: #1f1209;
+  border-color: transparent;
+  font-weight: 700;
+}
+button.primary:hover {
+  background: #ffc08f;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+[aria-label]:is(button) {
+  padding: 8px;
+  min-width: 34px;
+}
+small,
+p,
+label,
+footer,
+.muted,
+.drag,
+.plotFooter {
+  color: var(--muted);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+}
+h2 {
+  font-size: 15px;
+  letter-spacing: -0.25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h3 {
+  font-size: 16px;
+}
+p {
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.row,
+.tools,
+.bar,
+.brand,
+nav,
+.strip,
+.toolbar,
+.mission,
+.heading,
+footer,
+.controls,
+.legend,
+.hud,
+.plotFooter,
+.tags,
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar,
+main {
+  width: min(1510px, 95vw);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--edge);
+  background: #0c121b;
+}
+.bar {
+  min-height: 68px;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: 3.2px;
+}
+.brand svg {
+  width: 39px;
+  color: var(--hot);
+}
+.brand b {
+  font-weight: 800;
+}
+nav {
+  align-self: stretch;
+  gap: 20px;
+}
+nav button,
+.link,
+#help,
+.toolbar button,
+.controls button:not(.primary),
+.events button,
+#dismiss {
+  background: transparent;
+  border: 0;
+}
+nav button {
+  height: 100%;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 3px 6px 0;
+  font-size: 14px;
+  gap: 9px;
+}
+nav button.active {
+  color: #fff;
+  border-color: var(--hot);
+}
+nav button.active svg,
+.amber {
+  color: var(--hot);
+}
+.tools,
+.toolbar,
+.controls .row {
+  gap: 5px;
+}
+.tools button span {
+  margin-left: -3px;
+}
+.mission {
+  padding: 24px 0 22px;
+  gap: 24px;
+}
+.eyebrow,
+.kicker,
+footer,
+.metric span,
+.phase,
+.hud,
+.num small,
+.subtle {
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 1.15px;
+}
+.eyebrow {
+  display: block;
+  margin: 0 0 4px 3px;
+}
+#presets {
+  appearance: none;
+  display: block;
+  border: none;
+  font-size: clamp(23px, 2.1vw, 33px);
+  letter-spacing: -1px;
+  line-height: 1.3;
+  padding: 0 28px 0 0;
+  field-sizing: content;
+  font-weight: 680;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m4 8 6 6 6-6' fill='none' stroke='%23ffab63' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right center/20px;
+  max-width: 90vw;
+}
+#presets option {
+  background: #101823;
+  font-size: 16px;
+}
+.tags {
+  color: #b4c4d6;
+  font: 13px var(--mono);
+  gap: 18px;
+  padding-left: 24px;
+  border-left: 1px solid #324051;
+}
+.edit {
+  margin-left: auto;
+}
+body[data-tab="plan"] .edit {
+  display: none;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2.22fr) minmax(352px, 1fr);
+  gap: 18px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+article,
+dialog,
+.metrics#score,
+details {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+.strip,
+.controls,
+.heading,
+footer,
+.hud {
+  justify-content: space-between;
+}
+.strip {
+  padding: 11px 20px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--edge);
+}
+.viewer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.viewer .strip {
+  padding: 9px 14px 9px 20px;
+}
+.live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #76e5bc15;
+}
+.toolbar button,
+.controls button:not(.primary),
+.kicker {
+  color: #aabecf;
+}
+.toolbar button[aria-pressed="true"],
+.ice,
+.link {
+  color: var(--ice);
+}
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: clamp(435px, 49vh, 605px);
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.hud,
+.drag {
+  position: absolute;
+  pointer-events: none;
+}
+.hud {
+  left: 18px;
+  top: 18px;
+  right: 18px;
+  font-size: 11px;
+  color: #d3e6f3;
+}
+.hud span {
+  background: #09111dce;
+  border: 1px solid #637e963d;
+  padding: 6px 9px;
+  border-radius: 5px;
+}
+.hud span.good,
+.good {
+  color: var(--mint);
+}
+.drag {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 11px var(--mono);
+  color: #daecff;
+  text-shadow: 0 1px 4px #050910;
+}
+.timeline {
+  padding: 17px 20px;
+}
+.controls {
+  gap: 16px;
+}
+.clock {
+  margin-right: auto;
+  font: 13px var(--mono);
+  color: var(--muted);
+}
+.clock strong {
+  color: white;
+  font-size: 16px;
+}
+#play {
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  margin-right: 6px;
+}
+.track {
+  position: relative;
+  margin: 18px 0 15px;
+  padding: 0 7px;
+}
+#lanes {
+  display: grid;
+  gap: 3px;
+}
+#lanes > div {
+  display: flex;
+  gap: 0;
+  height: 8px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+#seek {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  margin: 0;
+  width: 100%;
+  height: 32px;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  background: white;
+  height: 31px;
+  width: 14px;
+  border: 4px solid #181d26;
+  border-radius: 5px;
+}
+#seek::-moz-range-thumb {
+  background: white;
+  height: 24px;
+  width: 6px;
+  border: 4px solid #181d26;
+  border-radius: 5px;
+}
+.legend {
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  font: 11px var(--mono);
+  color: #b3c3d5;
+}
+.legend i,
+.dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.metrics,
+.readouts,
+#reports,
+#groups,
+#inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metrics {
+  padding: 18px 20px;
+  background: #121e2b;
+}
+.metric span {
+  display: block;
+  color: #a9bbcd;
+  letter-spacing: 0.75px;
+}
+.metric strong {
+  font-size: 25px;
+  font-weight: 620;
+  letter-spacing: -0.8px;
+}
+.metric small {
+  font: 13px var(--mono);
+  margin-left: 5px;
+}
+.metric + .metric {
+  border-left: 1px solid #2a3b4c;
+  padding-left: 20px;
+}
+.deputy {
+  border-top: 1px solid var(--edge);
+  padding: 16px 20px;
+}
+.deputy .row {
+  gap: 9px;
+}
+.phase {
+  margin-left: auto;
+  background: #1b2a39;
+  border-radius: 6px;
+  padding: 5px 9px;
+  letter-spacing: 0.6px;
+}
+.num {
+  font: 14px var(--mono);
+  color: #eef2fa;
+}
+.num small {
+  display: block;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font: 12px system-ui;
+  margin-bottom: 3px;
+}
+.readouts {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0;
+  gap: 10px;
+}
+.battery {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font: 12px var(--mono);
+}
+.meter {
+  height: 5px;
+  background: #273647;
+  border-radius: 4px;
+  flex: 1;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  background: currentColor;
+  height: 100%;
+  border-radius: inherit;
+}
+.battery span {
+  color: #c6d4e1;
+}
+.eventCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.events {
+  padding: 9px 11px;
+}
+#log {
+  overflow: auto;
+  flex: 1 0 136px;
+  max-height: 250px;
+}
+.events button {
+  display: grid;
+  grid-template-columns: auto 48px 1fr;
+  text-align: left;
+  width: 100%;
+  align-items: baseline;
+  gap: 13px;
+  white-space: normal;
+  color: #ccd9e7;
+  padding: 8px 9px;
+  font-size: 12.5px;
+  font-weight: 450;
+}
+.events time {
+  font: 12px var(--mono);
+  color: #91a8bd;
+}
+.events b {
+  font-weight: 600;
+}
+.bad,
+#error {
+  color: var(--red);
+}
+.warn {
+  color: var(--hot);
+}
+.link {
+  font-size: 12px;
+  padding: 5px;
+  min-height: 28px;
+}
+footer {
+  margin: 22px 0 18px;
+  font-size: 10px;
+  flex-wrap: wrap;
+  letter-spacing: 0.8px;
+}
+.heading {
+  margin: 0 0 20px;
+  gap: 24px;
+}
+.heading p {
+  max-width: 740px;
+}
+.tab:not(#deck) {
+  border-top: 1px solid var(--edge);
+  padding-top: 22px;
+}
+.panel {
+  padding: 23px;
+}
+#groups,
+#reports {
+  gap: 16px;
+}
+#groups .panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+  align-content: start;
+}
+#groups h2,
+#groups p,
+#groups .wide {
+  grid-column: 1/-1;
+}
+#groups label {
+  font-size: 13px;
+}
+#groups input,
+#groups select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  min-height: 41px;
+  color: #fff;
+  font: 15px var(--mono);
+}
+#faultText {
+  font-size: 13px;
+  min-height: 42px;
+  margin: 0;
+}
+#editor > p {
+  margin-top: 18px;
+}
+#stats .metrics,
+#score {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 16px 0;
+  border-radius: 10px;
+  gap: 10px;
+}
+progress {
+  width: 100%;
+  margin-top: 14px;
+}
+#results {
+  margin-top: 18px;
+}
+.scroll {
+  overflow: auto;
+  max-height: 520px;
+}
+table {
+  width: 100%;
+  white-space: nowrap;
+  border-collapse: collapse;
+  text-align: left;
+  font: 13px var(--mono);
+}
+th,
+td {
+  padding: 9px 20px;
+  border-bottom: 1px solid var(--edge);
+}
+th {
+  color: #bdcde0;
+  font-weight: 500;
+  background: #15202c;
+  position: sticky;
+  top: 0;
+}
+#plot {
+  padding: 20px 14px 4px;
+  cursor: crosshair;
+}
+#plot svg {
+  width: 100%;
+  display: block;
+}
+.plotFooter {
+  padding: 0 22px 18px;
+  font-size: 12px;
+  gap: 14px;
+}
+.plotFooter span {
+  margin-left: auto;
+}
+#reports .panel {
+  padding: 18px 20px;
+}
+#reports p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+dl {
+  margin: 12px 0 0;
+}
+dl > div,
+#inputs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--edge);
+  padding: 8px 0;
+  font-size: 13px;
+}
+dt,
+#inputs {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  font: 13px var(--mono);
+}
+details {
+  padding: 18px 20px;
+  margin-top: 18px;
+}
+summary {
+  cursor: pointer;
+}
+#inputs {
+  margin-top: 15px;
+  gap: 0 36px;
+}
+#inputs b {
+  color: #eee;
+}
+dialog {
+  color: #fff;
+  max-width: min(560px, 95vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #01050ad6;
+}
+dialog h3:not(:first-child) {
+  margin-top: 16px;
+}
+#error {
+  padding: 12px 0;
+}
+@media (max-width: 1120px) {
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .tools button span {
+    display: none;
+  }
+  .tags {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .split {
+    gap: 14px;
+  }
+  .toolbar {
+    gap: 1px;
+  }
+}
+@media (max-width: 960px) {
+  .bar {
+    flex-wrap: wrap;
+    padding-top: 11px;
+  }
+  .brand {
+    margin-right: auto;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    height: 48px;
+  }
+  nav button {
+    padding: 6px 12px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  #log {
+    max-height: 390px;
+  }
+  .tags {
+    flex-wrap: wrap;
+    gap: 6px 13px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mission {
+    gap: 15px;
+  }
+  .tags span:nth-child(2) {
+    display: none;
+  }
+  .stage {
+    min-height: 460px;
+  }
+  #groups {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .side,
+  #reports,
+  #inputs {
+    grid-template-columns: 1fr;
+  }
+  #log {
+    max-height: 225px;
+  }
+  .mission {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 17px 0;
+    gap: 8px;
+  }
+  .tags {
+    order: 3;
+    width: 100%;
+    border: none;
+    padding: 0;
+    margin-left: 2px;
+  }
+  .tags span:nth-child(2) {
+    display: inline;
+  }
+  nav button {
+    padding: 6px 2px;
+    font-size: 12.5px;
+  }
+  nav svg {
+    display: none;
+  }
+  #stats .metrics,
+  #score {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 0;
+  }
+  .metric:nth-child(odd) {
+    padding-left: 0;
+    border: none;
+  }
+  .stage {
+    min-height: 395px;
+  }
+}
+@media (max-width: 540px) {
+  .bar,
+  main {
+    width: 94vw;
+  }
+  .bar {
+    gap: 5px;
+  }
+  .brand {
+    font-size: 15px;
+    letter-spacing: 2px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  button,
+  select {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools button {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .tools svg {
+    width: 14px;
+  }
+  .viewer .strip {
+    padding: 7px 10px;
+  }
+  .viewer h2 {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .live {
+    display: none;
+  }
+  .toolbar [aria-label]:is(button),
+  .controls [aria-label]:is(button) {
+    min-width: 29px;
+    padding: 5px;
+  }
+  .toolbar select {
+    max-width: 95px;
+    padding: 5px 2px;
+  }
+  .hud {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    font-size: 9px;
+  }
+  .drag {
+    font-size: 9px;
+    bottom: 8px;
+  }
+  .timeline,
+  .panel,
+  .strip,
+  #groups .panel {
+    padding: 13px;
+  }
+  .controls,
+  .controls .row,
+  .clock {
+    gap: 3px;
+  }
+  #play {
+    width: 34px;
+    height: 34px;
+    margin: 0 3px 0 0;
+  }
+  .clock,
+  .clock strong {
+    font-size: 12px;
+  }
+  .legend {
+    gap: 6px 10px;
+    font-size: 10px;
+  }
+  #groups .panel {
+    gap: 14px;
+  }
+  .tools button span,
+  .tags span:nth-child(2) {
+    display: none;
+  }
+  #results .strip {
+    flex-wrap: wrap;
+  }
+  #plot {
+    padding: 9px 5px;
+  }
+}
+@media (max-width: 385px) {
+  .viewer h2 {
+    display: none;
+  }
+  .toolbar {
+    width: 100%;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 11px;
+  }
+  .edit svg,
+  .tools button:not(#help) svg {
+    display: none;
+  }
+  .clock {
+    display: block;
+  }
+  #total {
+    display: block;
+  }
+  .metric strong {
+    font-size: 21px;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --panel: white;
+    --edge: #cad1d8;
+    --muted: #3b4953;
+    --bg: white;
+    --ice: #007290;
+    --hot: #a04100;
+    --mint: #076849;
+    --red: #94221e;
+  }
+  body,
+  dialog,
+  #inputs b,
+  .metric span,
+  .events button,
+  .events time,
+  .num {
+    color: #10151b;
+  }
+  header,
+  .edit,
+  .heading button,
+  footer,
+  .plotFooter span,
+  .strip small {
+    display: none !important;
+  }
+  main {
+    width: 100%;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    background: white;
+  }
+  .tags {
+    color: #111;
+  }
+  article,
+  details {
+    break-inside: avoid;
+  }
+  #reports {
+    grid-template-columns: 1fr 1fr;
+  }
+  #plot svg {
+    max-height: 195px;
+  }
+  .events button {
+    padding: 3px 8px;
+  }
+  #inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mission,
+  .panel {
+    padding: 8px 0;
+  }
+  .heading {
+    margin-bottom: 4px;
+  }
+}
+.heading .row {
+  flex-wrap: wrap;
+}
+#sweep {
+  margin-top: 18px;
+}
+#bands {
+  display: grid;
+  gap: 3px;
+}
+#bands button {
+  display: grid;
+  grid-template-columns: 65px 1fr 65px 80px;
+  gap: 15px;
+  align-items: center;
+  text-align: right;
+  background: transparent;
+  border-color: transparent;
+  min-height: 30px;
+  padding: 4px 12px;
+  font: 13px var(--mono);
+}
+#bands button:hover,
+#bands button[aria-pressed="true"] {
+  background: #162739;
+  border-color: #294660;
+}
+#bands .meter {
+  height: 9px;
+  color: var(--ice);
+}
+#bands button[aria-pressed="true"] .meter {
+  color: var(--hot);
+}
+#bands b {
+  text-align: left;
+}
+@media (max-width: 540px) {
+  #bands button {
+    gap: 8px;
+    grid-template-columns: 44px 1fr 48px 62px;
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  #batch .heading .row {
+    gap: 5px;
+  }
+}
+</style>
+  <!--
+MIT License
+
+Copyright (c) 2026 Kousikeyan V M (koushivm)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="3.8" transform="rotate(-40 24 24)">
+              <ellipse cx="24" cy="24" rx="21" ry="10" />
+              <path d="M12 26a13 13 0 0 0 24-4" stroke="#f4f6fb" />
+              <circle cx="40" cy="17" r="4" fill="currentColor" />
+            </g>
+            <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
+          ><b>TANDEM</b>
+        </div>
+        <nav aria-label="Workspace">
+          <button data-tab="deck" data-icon="deck">Flight deck</button>
+          <button data-tab="plan" data-icon="sliders">Mission plan</button>
+          <button data-tab="batch" data-icon="bars">Stress test</button>
+          <button data-tab="review" data-icon="report">Review</button>
+        </nav>
+        <div class="tools">
+          <input hidden id="file" type="file" accept=".json,application/json" />
+          <button id="import" data-icon="up" title="Load a JSON plan">Import<span> plan</span></button>
+          <button id="export" data-icon="down" title="Download the active plan as JSON">
+            Save<span> plan</span>
+          </button>
+          <button id="help" data-icon="help" aria-label="Quick guide"></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="mission">
+        <div>
+          <label class="eyebrow" for="presets">Mission scenario</label>
+          <select id="presets"></select>
+        </div>
+        <div id="orbit" class="tags"></div>
+        <button class="edit" data-go="plan" data-icon="sliders">Edit plan</button>
+      </section>
+      <div role="alert" id="error" hidden></div>
+      <section id="deck" class="tab">
+        <div class="split">
+          <div class="stack">
+            <article class="viewer">
+              <div class="strip">
+                <h2><i class="live"></i>Formation view</h2>
+                <div class="toolbar">
+                  <select id="camera" aria-label="Camera">
+                    <option value="home">Free orbit</option>
+                    <option value="top">Top view</option>
+                    <option value="aster">Track Aster</option>
+                    <option value="nova">Track Nova</option>
+                  </select>
+                  <button data-view="minus" data-icon="minus" aria-label="Zoom out"></button>
+                  <button data-view="plus" data-icon="plus" aria-label="Zoom in"></button>
+                  <button
+                    data-view="paths"
+                    data-icon="paths"
+                    aria-label="Show trajectories"
+                    aria-pressed="true"
+                  ></button>
+                  <button data-view="home" data-icon="home" aria-label="Reset camera"></button>
+                </div>
+              </div>
+              <div class="stage">
+                <canvas
+                  id="view"
+                  aria-label="Simulated formation in the carrier’s rotating orbital frame"
+                ></canvas>
+                <div class="hud"><span id="sun"></span><span id="collection"></span></div>
+                <div class="drag">Drag to rotate · Models enlarged</div>
+              </div>
+            </article>
+            <article class="timeline">
+              <div class="controls">
+                <div class="row">
+                  <button id="play" class="primary" aria-label="Play"></button>
+                  <button data-jump="back" data-icon="back" aria-label="Previous event"></button>
+                  <button data-jump="next" data-icon="next" aria-label="Next event"></button>
+                  <button data-jump="start" data-icon="home" aria-label="Restart from zero"></button>
+                </div>
+                <div class="clock"><strong id="time"></strong><span id="total"></span></div>
+                <select id="rate" aria-label="Playback speed">
+                  <option value="1">1×</option>
+                  <option value="5">5×</option>
+                  <option value="10" selected>10×</option>
+                  <option value="25">25×</option>
+                  <option value="60">60×</option>
+                </select>
+              </div>
+              <div class="track">
+                <div id="lanes"></div>
+                <input type="range" min="0" id="seek" value="0" aria-label="Mission time in seconds" />
+              </div>
+              <div class="legend" id="phases"></div>
+            </article>
+          </div>
+          <div class="stack side">
+            <article>
+              <div class="strip">
+                <h2>Flight telemetry</h2>
+                <span class="kicker">SIM &nbsp; / &nbsp; 1 Hz</span>
+              </div>
+              <div class="metrics" id="liveMetrics"></div>
+              <div id="deputies"></div>
+            </article>
+            <article class="eventCard">
+              <div class="strip">
+                <h2>Event log</h2>
+                <button class="link" data-go="review">Full review →</button>
+              </div>
+              <div id="log" class="events"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="plan" class="tab" hidden>
+        <form id="editor">
+          <div class="heading">
+            <div>
+              <h1>Mission plan</h1>
+              <p>
+                Set the geometry, vehicle limits and sensor uncertainty. Both deputies use the same
+                specifications.
+              </p>
+            </div>
+            <div class="row">
+              <button type="button" id="undo">Reset changes</button
+              ><button type="submit" class="primary" data-icon="play">Run mission</button>
+            </div>
+          </div>
+          <div id="groups"></div>
+          <p>
+            Edits take effect when you run the mission. Saving a plan exports the last simulation.
+            Selecting another scenario replaces pending edits.
+          </p>
+        </form>
+      </section>
+      <section id="batch" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Stress test</h1>
+            <p>
+              Vary sensor noise, calibration and thrust gain across reproducible runs. Replay any trial on
+              the flight deck.
+            </p>
+          </div>
+          <div class="row">
+            <select aria-label="Experiment" id="experiment">
+              <option value="single">Single plan</option>
+              <option value="sweep">Calibration sweep</option>
+            </select>
+            <select id="count" aria-label="Number of trials">
+              <option value="25">25 trials</option>
+              <option value="100" selected>100 trials</option>
+              <option value="250">250 trials</option>
+              <option value="500">500 trials</option>
+            </select>
+            <button class="primary" id="startBatch">Run trials</button>
+          </div>
+        </div>
+        <article class="panel">
+          <div role="status" id="progress">Ready to test the active mission.</div>
+          <progress id="bar" value="0" max="100" hidden></progress>
+          <div id="sweep" hidden>
+            <h2>Camera calibration sensitivity</h2>
+            <p>
+              Each row uses the same trial seeds. Only the per-axis calibration standard deviation
+              changes. Select a row to inspect its trials.
+            </p>
+            <div id="bands"></div>
+          </div>
+          <div id="stats"></div>
+        </article>
+        <article id="results" hidden>
+          <div class="strip">
+            <h2>Trial explorer</h2>
+            <div class="row">
+              <label><input type="checkbox" id="failed" /> Misses only</label
+              ><button id="trialsCSV" data-icon="down">CSV</button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trial</th>
+                  <th>Seed</th>
+                  <th>Outcome</th>
+                  <th>Docked</th>
+                  <th>Survey</th>
+                  <th>Fleet Δv</th>
+                  <th>Max. bias</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="trials"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      <section id="review" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Mission review</h1>
+            <p id="verdict"></p>
+          </div>
+          <div class="row">
+            <button id="telemetryCSV" data-icon="down">Telemetry CSV</button
+            ><button id="print" class="primary" data-icon="report">Print report</button>
+          </div>
+        </div>
+        <div id="score" class="metrics"></div>
+        <div class="split">
+          <div class="stack">
+            <article>
+              <div class="strip">
+                <h2>Flight profile</h2>
+                <select id="variable" aria-label="Plot variable"></select>
+              </div>
+              <div id="plot"></div>
+              <div class="plotFooter">
+                <b class="ice">● Aster</b><b class="amber">● Nova</b><span>Click the plot to replay</span>
+              </div>
+            </article>
+            <div id="reports"></div>
+          </div>
+          <article>
+            <div class="strip">
+              <h2>Mission events</h2>
+              <small>Select to replay</small>
+            </div>
+            <div id="allEvents" class="events"></div>
+          </article>
+        </div>
+        <details id="reviewPlan">
+          <summary>Simulation inputs</summary>
+          <div id="inputs"></div>
+        </details>
+      </section>
+      <footer>
+        <span>TANDEM &nbsp; / &nbsp; CUBESAT MISSION STUDIO</span
+        ><span>Educational simulation · No flight data</span>
+      </footer>
+    </main>
+    <dialog id="guide">
+      <div class="strip">
+        <h2>Quick guide</h2>
+        <button id="dismiss" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div class="panel">
+        <h3>One carrier. Two viewpoints.</h3>
+        <p>
+          Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold
+          a stereo baseline and return to separate ports. Success requires both captures and at least 90%
+          of the requested observation time.
+        </p>
+        <h3>Rehearse the return</h3>
+        <p>
+          The initial view opens in the survey. Restart at zero, press Space to play or pause, and use the
+          arrow keys to step by a second. Select any event to inspect that instant. Drag to orbit or track
+          a deputy with the camera menu.
+        </p>
+        <h3>Break the plan</h3>
+        <p>
+          Choose Biased camera, then open Review. Nova sees a 12 cm offset on approach. Inspect its actual
+          miss distance against the 5 cm capture tolerance. Try Wide formation under Stress test to see
+          how small errors affect recovery.
+        </p>
+        <h3>Read the instruments</h3>
+        <p>
+          Range is distance to the assigned port. Δv is cumulative velocity change from thrust. R, T and N
+          indicate radial, along-track and orbit-normal axes. Grey-blue grid lines show the orbital plane.
+          During close approach on wide screens, the inset shows radial and normal displacement. Its green
+          ring marks a 50 mm lateral radius. Capture also requires the full 3D range and speed checks.
+        </p>
+        <p>
+          This model uses linear relative motion, idealized control, simplified batteries and a discrete
+          latch. Bodies are enlarged for visibility. It does not resolve contact, attitude or collision
+          safety. For education only.
+        </p>
+      </div>
+    </dialog>
+    <script>
+"use strict";
+// A circular chief defines the rotating frame: x radial, y along track, z orbit normal.
+// All lengths are metres and all times are seconds unless the field includes a unit.
+const Dynamics = (() => {
+  const mu = 3.98600435507e14,
+    R = 6371000;
+  const norm = (v) => Math.hypot(v[0], v[1], v[2]);
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  function orbit(altitudeKm) {
+    const r = R + 1000 * altitudeKm;
+    const n = Math.sqrt(mu / r ** 3),
+      period = (2 * Math.PI) / n;
+    const fraction = Math.asin(R / r) / Math.PI;
+    return { n, period, fraction };
+  }
+  // Closed-form HCW transition and integrated constant acceleration over dt.
+  // The acceleration input is expressed in the rotating frame and held for one step.
+  function transition(n, dt = 1) {
+    const q = n * dt,
+      c = Math.cos(q),
+      s = Math.sin(q),
+      u = 2 * Math.sin(q / 2) ** 2;
+    const a = s / n,
+      b = (2 * u) / n,
+      d = 4 * a - 3 * dt,
+      h = u / (n * n),
+      k = (2 * (q - s)) / (n * n);
+    return function propagate(state, control) {
+      const [x, y, z, vx, vy, vz] = state,
+        [ax, ay, az] = control;
+      return [
+        (4 - 3 * c) * x + a * vx + b * vy + h * ax + k * ay,
+        6 * (s - q) * x + y - b * vx + d * vy - k * ax + (4 * h - 1.5 * dt * dt) * ay,
+        c * z + a * vz + h * az,
+        3 * n * s * x + c * vx + 2 * s * vy + a * ax + b * ay,
+        -6 * n * u * x - 2 * s * vx + (4 * c - 3) * vy - b * ax + d * ay,
+        -n * s * z + c * vz + a * az,
+      ];
+    };
+  }
+  // A quintic has zero velocity and acceleration at each end.
+  function leg(from, to, t, duration) {
+    const u = clamp(t / duration, 0, 1),
+      f = u ** 3 * (10 + u * (6 * u - 15));
+    const v = (30 * u * u * (1 - u) ** 2) / duration;
+    const a = (60 * u * (1 - u) * (1 - 2 * u)) / (duration * duration);
+    const out = [];
+    for (let j = 0; j < 3; j++) {
+      const delta = to[j] - from[j];
+      out[j] = from[j] + delta * f;
+      out[j + 3] = delta * v;
+      out[j + 6] = delta * a;
+    }
+    return out;
+  }
+  function controller(state, target, n, limit, bias) {
+    const [x, , z, vx, vy] = target;
+    const feed = [target[6] - 3 * n * n * x - 2 * n * vy, target[7] + 2 * n * vx, target[8] + n * n * z];
+    const command = feed.map(
+      (u, i) => u + 0.012 * (target[i] - state[i] - bias[i]) + 0.205 * (target[i + 3] - state[i + 3]),
+    );
+    const ratio = limit / Math.max(norm(command), 1e-15);
+    return ratio < 1 ? command.map((v) => v * ratio) : command;
+  }
+  function random(seed) {
+    let x = seed >>> 0;
+    return () => {
+      x = (Math.imul(1664525, x) + 1013904223) >>> 0;
+      return (x + 0.5) / 4294967296;
+    };
+  }
+  function gaussian(seed) {
+    const next = random(seed);
+    return () => Math.sqrt(-2 * Math.log(next())) * Math.cos(2 * Math.PI * next());
+  }
+  return { orbit, transition, leg, controller, gaussian, distance, norm, clamp };
+})();
+if (typeof module === "object") module.exports = Dynamics;
+</script>
+    <script>
+"use strict";
+const Tandem = (() => {
+  const D = typeof require === "function" ? require("./dynamics") : Dynamics;
+  const { norm, distance, clamp, leg } = D;
+  const vehicles = ["Aster", "Nova"];
+  const limits = {
+    port: 0.2,
+    gate: 2,
+    position: 0.05,
+    speed: 0.025,
+    timeout: 45,
+    capacity: 8,
+    retreat: 100,
+  };
+  const fields = [
+    ["altitude", "Chief altitude", "km", 250, 1200, 1],
+    ["span", "Survey baseline", "m", 12, 120, 1],
+    ["outbound", "Deployment time", "s", 90, 420, 1],
+    ["dwell", "Observation time", "s", 30, 600, 1],
+    ["inbound", "Return to gate", "s", 100, 420, 1],
+    ["stagger", "Return spacing", "s", 0, 180, 1],
+    ["final", "Final approach", "s", 45, 180, 1],
+    ["mass", "Mass per deputy", "kg", 1, 5, 0.1],
+    ["thrust", "Maximum thrust", "mN", 3, 80, 1],
+    ["budget", "Δv per deputy", "m/s", 0.1, 6, 0.05],
+    ["charge", "Starting charge", "%", 10, 100, 1],
+    ["reserve", "Battery reserve", "%", 0, 50, 1],
+    ["phase", "Orbit phase", "°", 0, 359, 1],
+    ["noise", "Position noise σ", "mm", 0, 40, 1],
+    ["bias", "Calibration σ", "mm", 0, 60, 1],
+    ["scatter", "Thrust variation σ", "%", 0, 30, 1],
+    ["seed", "Run seed", "", 1, 999999, 1],
+  ];
+  const baseline = {
+    altitude: 510,
+    span: 56,
+    outbound: 210,
+    dwell: 150,
+    inbound: 200,
+    stagger: 55,
+    final: 90,
+    mass: 2.6,
+    thrust: 30,
+    budget: 2,
+    charge: 83,
+    reserve: 20,
+    phase: 72,
+    noise: 4,
+    bias: 7,
+    scatter: 6,
+    seed: 42,
+    fault: "none",
+  };
+  const faults = {
+    none: "No injected fault",
+    dropout: "Nova · link outage",
+    offset: "Nova · camera offset",
+    weak: "Aster · thrust loss",
+    shade: "Both · panel failure",
+  };
+  const presets = {
+    "Stereo survey": baseline,
+    "Lost contact": { ...baseline, fault: "dropout" },
+    "Biased camera": { ...baseline, fault: "offset" },
+    "Weak actuator": { ...baseline, fault: "weak", span: 78 },
+    "Power shortage": { ...baseline, fault: "shade", charge: 26, phase: 170 },
+    "Wide formation": {
+      ...baseline,
+      span: 108,
+      outbound: 270,
+      inbound: 260,
+      dwell: 220,
+      thrust: 44,
+      bias: 22,
+      budget: 2.6,
+    },
+  };
+  function validate(p) {
+    if (!p || typeof p !== "object" || Array.isArray(p)) throw TypeError("Expected a mission plan.");
+    const keys = fields.map((f) => f[0]).concat("fault");
+    if (Object.keys(p).some((k) => !keys.includes(k))) throw Error("Unknown plan field.");
+    for (const [key, name, unit, lo, hi, step] of fields) {
+      const v = p[key];
+      if (!Number.isFinite(v) || v < lo || v > hi || (step === 1 && !Number.isInteger(v)))
+        throw RangeError(
+          name +
+            " must be " +
+            (step === 1 ? "a whole number " : "") +
+            "between " +
+            lo +
+            " and " +
+            hi +
+            " " +
+            unit +
+            ".",
+        );
+    }
+    if (typeof p.fault !== "string" || !Object.hasOwn(faults, p.fault)) throw Error("Unknown fault.");
+    return { ...p };
+  }
+  function geometry(p, index) {
+    const sign = index ? -1 : 1;
+    const dock = [0, sign * limits.port, 0],
+      gate = [0, sign * limits.gate, 0];
+    const half = p.span / 2;
+    // Opposed, non-coplanar sampling positions with exactly the requested baseline.
+    const station = [
+      0.24 * half * sign,
+      Math.sqrt(1 - 0.24 ** 2 - 0.21 ** 2) * half * sign,
+      0.21 * half * sign,
+    ];
+    const start = p.outbound + p.dwell + index * p.stagger;
+    return {
+      dock,
+      gate,
+      station,
+      start,
+      gateTime: start + p.inbound,
+      capture: start + p.inbound + p.final,
+    };
+  }
+  const stay = (position) => [...position, 0, 0, 0, 0, 0, 0];
+  function reference(g, p, t) {
+    if (t < p.outbound) return ["Deploy", leg(g.dock, g.station, t, p.outbound)];
+    if (t < g.start) return ["Survey", stay(g.station)];
+    if (t < g.gateTime) return ["Return", leg(g.station, g.gate, t - g.start, p.inbound)];
+    if (t < g.capture) return ["Approach", leg(g.gate, g.dock, t - g.gateTime, p.final)];
+    return ["Capture", stay(g.dock)];
+  }
+  function sunlight(t, p, orbit) {
+    const fraction = (p.phase / 360 + t / orbit.period) % 1;
+    return Math.abs(fraction - 0.5) >= orbit.fraction / 2;
+  }
+  function simulate(input, options = {}) {
+    const p = validate(input);
+    const log = options.history !== false;
+    const orbital = D.orbit(p.altitude),
+      next = D.transition(orbital.n);
+    const history = [],
+      events = [];
+    const say = (t, who, text, kind = "info") => {
+      if (log) events.push({ t, who, text, kind });
+    };
+    const fleet = vehicles.map((name, id) => {
+      const g = geometry(p, id),
+        draw = D.gaussian(p.seed + id * 105013);
+      const calibration = Array.from({ length: 3 }, () => (draw() * p.bias) / 1000);
+      const gain = clamp(1 + (draw() * p.scatter) / 100, 0.4, 1.5);
+      return {
+        name,
+        id,
+        g,
+        draw,
+        calibration,
+        gain,
+        state: [...g.dock, 0, 0, 0],
+        mode: "",
+        dv: 0,
+        charge: p.charge,
+        low: p.charge,
+        delay: 0,
+        reason: "",
+        error: 0,
+        held: false,
+        attempt: null,
+        finish: null,
+        effort: 0,
+        limited: 0,
+      };
+    });
+    const maxT = fleet[1].g.capture + limits.timeout + limits.retreat + 60;
+    const maxAccel = p.thrust / 1000 / p.mass;
+    let science = 0,
+      peakSpan = 0,
+      minPair = Infinity,
+      peakError = 0,
+      lastLight = null;
+    function setMode(v, t, mode) {
+      if (v.mode === mode) return;
+      v.mode = mode;
+      say(t, v.name, mode, mode === "Docked" ? "good" : mode === "Hold" ? "warn" : "info");
+    }
+    function abort(v, t, reason) {
+      if (v.reason) return;
+      v.reason = reason;
+      v.mode = "Retreat";
+      v.abortAt = t;
+      v.abortFrom = v.state.slice(0, 3);
+      say(t, v.name, reason + " · retreat requested", "bad");
+    }
+    for (let t = 0; t <= maxT; t++) {
+      const light = sunlight(t, p, orbital);
+      if (light !== lastLight) say(t, "Orbit", light ? "Sunlight" : "Eclipse");
+      lastLight = light;
+      for (const v of fleet) {
+        if (v.finish !== null) continue;
+        const { id, g, state } = v,
+          range = distance(state, g.dock),
+          speed = Math.hypot(...state.slice(3));
+        const outage = p.fault === "dropout" && id === 1 && t >= g.gateTime - 15 && t < g.gateTime + 15;
+        if (t === g.start && p.fault === "weak" && !id) say(t, v.name, "Thrust falls to 12%", "warn");
+        if (t === g.gateTime && p.fault === "offset" && id)
+          say(t, v.name, "Camera shifts by 12 cm", "warn");
+        if (t === 0 && p.fault === "shade" && !id) say(t, "Array", "Solar panels disconnected", "warn");
+        if (v.charge <= p.reserve) abort(v, t, "Battery reserve reached");
+        if (v.dv >= p.budget - 1e-10) abort(v, t, "Δv exhausted");
+        if (!v.reason && t > p.outbound + 5 && state[1] * (id ? -1 : 1) < limits.port - 0.02)
+          abort(v, t, "Port plane crossed");
+        let target;
+        if (!v.reason) {
+          if (outage) {
+            if (!v.held) v.holdPoint = state.slice(0, 3);
+            v.held = true;
+            v.delay++;
+            target = stay(v.holdPoint);
+            setMode(v, t, "Hold");
+          } else {
+            if (v.held) {
+              say(t, v.name, "Link restored after 30 s", "good");
+              v.held = false;
+            }
+            const local = t - v.delay;
+            const [mode, goal] = reference(g, p, local);
+            target = goal;
+            if (local === g.gateTime && (distance(state, g.gate) > 0.18 || speed > 0.05))
+              abort(v, t, "Gate check failed");
+            if (!v.reason) setMode(v, t, mode);
+            if (!v.reason && local >= g.capture) {
+              v.attempt = { range, speed, t };
+              if (range <= limits.position && speed <= limits.speed) {
+                // Docking is a discrete latch event. Preserve pre-latch errors in attempt.
+                v.state = [...g.dock, 0, 0, 0];
+                v.finish = t;
+                v.error = 0;
+                v.effort = 0;
+                setMode(v, t, "Docked");
+                continue;
+              }
+              if (local >= g.capture + limits.timeout) abort(v, t, "Capture window expired");
+            }
+          }
+        }
+        if (v.reason) {
+          const elapsed = t - v.abortAt;
+          target = leg(v.abortFrom, [0, id ? -5 : 5, 0], elapsed, limits.retreat);
+          if (v.dv >= p.budget - 1e-10 || v.charge <= 0 || elapsed >= limits.retreat) {
+            v.finish = t;
+            v.effort = 0;
+            const parked = distance(state, [0, id ? -5 : 5, 0]) < 0.25 && speed < 0.05;
+            setMode(v, t, parked ? "Parked" : "Uncontrolled");
+            continue;
+          }
+        }
+        const sensor = v.calibration.map(
+          (b, j) =>
+            b +
+            (v.draw() * p.noise) / 1000 +
+            (id && p.fault === "offset" && t >= g.gateTime && j === 0 ? 0.12 : 0),
+        );
+        const request = D.controller(state, target, orbital.n, maxAccel, sensor);
+        const scale = v.gain * (p.fault === "weak" && !id && t >= g.start ? 0.12 : 1);
+        const actual = norm(request) * scale;
+        const applied = Math.min(actual, Math.max(0, p.budget - v.dv));
+        v.command = request.map((value) => value * scale * (actual ? applied / actual : 0));
+        v.effort = (100 * norm(request)) / maxAccel;
+        v.error = distance(state, target);
+        peakError = Math.max(peakError, v.error);
+      }
+      const separation = distance(fleet[0].state, fleet[1].state);
+      peakSpan = Math.max(peakSpan, separation);
+      minPair = Math.min(minPair, separation);
+      const collecting =
+        fleet.every((v) => v.mode === "Survey" && v.error < 0.5) && Math.abs(separation - p.span) < 1;
+      if (log)
+        history.push({
+          t,
+          light,
+          separation,
+          science,
+          collecting,
+          craft: fleet.map((v) => ({
+            mode: v.mode,
+            state: v.state.slice(),
+            error: v.error,
+            dv: v.dv,
+            charge: v.charge,
+            effort: v.effort,
+            portRange: distance(v.state, v.g.dock),
+            speed: Math.hypot(...v.state.slice(3)),
+          })),
+        });
+      if (fleet.every((v) => v.finish !== null) || t === maxT) break;
+      if (collecting) science++;
+      for (const v of fleet) {
+        if (v.mode === "Docked") continue;
+        if (v.finish !== null && v.mode === "Parked") continue;
+        if (v.finish !== null) {
+          v.state = next(v.state, [0, 0, 0]);
+          continue;
+        }
+        v.state = next(v.state, v.command);
+        v.dv = Math.min(p.budget, v.dv + norm(v.command));
+        if (v.effort >= 99.999) v.limited++;
+        const load = 3.8 + (v.mode === "Survey" ? 3 : 0) + 0.085 * v.effort;
+        const supply = light && p.fault !== "shade" ? 7.6 : 0;
+        v.charge = clamp(v.charge + ((supply - load) / 3600 / limits.capacity) * 100, 0, 100);
+        v.low = Math.min(v.low, v.charge);
+      }
+    }
+    const craft = fleet.map(
+      ({ name, mode, dv, low, charge, finish, reason, attempt, gain, limited, delay, calibration }) => ({
+        name,
+        mode,
+        dv,
+        low,
+        charge,
+        finish,
+        reason,
+        attempt,
+        gain,
+        limited,
+        delay,
+        calibration,
+      }),
+    );
+    const recovered = craft.filter((v) => v.mode === "Docked").length;
+    const summary = {
+      success: recovered === 2 && science >= 0.9 * p.dwell,
+      recovered,
+      science,
+      coverage: (100 * science) / p.dwell,
+      peakSpan,
+      minPair,
+      peakError,
+      totalDv: craft[0].dv + craft[1].dv,
+      minCharge: Math.min(...craft.map((v) => v.low)),
+      duration: Math.max(...craft.map((v) => v.finish ?? maxT)),
+      craft,
+    };
+    return { plan: p, orbital, summary, events, history };
+  }
+  return {
+    simulate,
+    fields,
+    faults,
+    limits,
+    baseline,
+    presets,
+    validate,
+    geometry,
+    reference,
+    sunlight,
+    vehicles,
+  };
+})();
+if (typeof module === "object") module.exports = Tandem;
+</script>
+    <script>
+"use strict";
+const Experiment = (() => {
+  const T = typeof require === "function" ? require("./mission") : Tandem;
+  function assess(plan) {
+    const s = T.simulate(plan, { history: false }).summary;
+    return {
+      seed: plan.seed,
+      success: s.success,
+      docked: s.recovered,
+      science_s: s.science,
+      duration_s: s.duration,
+      total_dv_m_s: s.totalDv,
+      lowest_charge_pct: s.minCharge,
+      max_calibration_mm: 1000 * Math.max(...s.craft.map((v) => Math.hypot(...v.calibration))),
+      max_tracking_error_m: s.peakError,
+      outcome: s.success ? "Success" : s.craft.find((v) => v.reason)?.reason || "Survey incomplete",
+    };
+  }
+  function planFor(p, index) {
+    return { ...p, seed: 1 + ((p.seed - 1 + index * 7919) % 999999) };
+  }
+  // Use common random numbers across calibration settings to pair the trials.
+  function settings(plan, sweep) {
+    T.validate(plan);
+    const values = sweep
+      ? [...new Set([0, 5, 10, 15, 20, 25, 30, 40, 60, plan.bias])].sort((a, b) => a - b)
+      : [plan.bias];
+    return values.map((bias) => ({ ...plan, bias }));
+  }
+  function summarize(rows) {
+    if (!rows.length) return null;
+    const n = rows.length,
+      passed = rows.filter((r) => r.success).length;
+    const f = passed / n,
+      z = 1.95996398454,
+      a = (z * z) / n;
+    const center = (f + a / 2) / (1 + a),
+      radius = (z / (1 + a)) * Math.sqrt((f * (1 - f) + a / 4) / n);
+    const values = rows.map((r) => r.total_dv_m_s).sort((a, b) => a - b);
+    const counts = {};
+    for (const r of rows) counts[r.outcome] = (counts[r.outcome] || 0) + 1;
+    return {
+      n,
+      passed,
+      rate: f,
+      lower: Math.max(0, center - radius),
+      upper: Math.min(1, center + radius),
+      p50: values[Math.ceil(n * 0.5) - 1],
+      p95: values[Math.ceil(n * 0.95) - 1],
+      counts,
+      averageScience: rows.reduce((total, r) => total + r.science_s, 0) / n,
+    };
+  }
+  function run(p, n) {
+    if (!Number.isInteger(n) || n < 1 || n > 1000) throw RangeError("Choose 1 to 1000 runs.");
+    const rows = Array.from({ length: n }, (_, i) => assess(planFor(p, i)));
+    return { rows, stats: summarize(rows) };
+  }
+  function telemetry(result) {
+    return result.history.flatMap((r) =>
+      r.craft.map((v, i) => {
+        const [x_m, y_m, z_m, vx_m_s, vy_m_s, vz_m_s] = v.state;
+        return {
+          time_s: r.t,
+          vehicle: T.vehicles[i],
+          mode: v.mode,
+          sunlit: r.light,
+          x_m,
+          y_m,
+          z_m,
+          vx_m_s,
+          vy_m_s,
+          vz_m_s,
+          range_to_port_m: v.portRange,
+          tracking_error_m: v.error,
+          delta_v_m_s: v.dv,
+          requested_pct: v.effort,
+          battery_pct: v.charge,
+          baseline_m: r.separation,
+          observation_s: r.science,
+        };
+      }),
+    );
+  }
+  function csv(rows) {
+    if (!rows.length) return "";
+    const keys = Object.keys(rows[0]);
+    return (
+      [
+        keys.join(","),
+        ...rows.map((r) =>
+          keys
+            .map((k) => (typeof r[k] === "string" ? '"' + r[k].replaceAll('"', '""') + '"' : r[k]))
+            .join(","),
+        ),
+      ].join("\r\n") + "\r\n"
+    );
+  }
+  const serialize = (plan) =>
+    JSON.stringify({ version: 1, vehicle: "tandem-8u", plan: T.validate(plan) }, null, 2) + "\n";
+  function parse(text) {
+    if (text.length > 65536) throw Error("Mission files must be under 64 KB.");
+    const data = JSON.parse(text);
+    if (data?.version !== 1 || data.vehicle !== "tandem-8u") throw Error("Select a Tandem v1 plan.");
+    return T.validate(data.plan);
+  }
+  return { assess, planFor, settings, summarize, run, telemetry, csv, serialize, parse };
+})();
+if (typeof module === "object") module.exports = Experiment;
+</script>
+    <script>
+"use strict";
+// A small orthographic 3D renderer. Distances between model centers are physical.
+// Spacecraft meshes are enlarged so details remain legible at survey distances.
+const Scene = (() => {
+  const cos = Math.cos,
+    sin = Math.sin,
+    pi = Math.PI,
+    clamp = Dynamics.clamp;
+  const colors = ["#7de2ff", "#ffab63"],
+    names = ["ASTER", "NOVA"];
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  const minus = (a, b) => a.map((v, i) => v - b[i]);
+  function stroke(c, pts, color, width = 1, dash = []) {
+    c.beginPath();
+    for (const p of pts) c.lineTo(p[0], p[1]);
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.setLineDash(dash);
+    c.stroke();
+    c.setLineDash([]);
+  }
+  function dot(c, x, y, r, fill) {
+    c.beginPath();
+    c.arc(x, y, r, 0, 2 * pi);
+    c.fillStyle = fill;
+    c.fill();
+  }
+  function background(w, h) {
+    const buf = document.createElement("canvas");
+    buf.width = w;
+    buf.height = h;
+    const c = buf.getContext("2d");
+    const rnd = Dynamics.gaussian(1781);
+    const sky = c.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, "#050a14");
+    sky.addColorStop(0.75, "#101f35");
+    sky.addColorStop(1, "#102d48");
+    c.fillStyle = sky;
+    c.fillRect(0, 0, w, h);
+    for (let i = 0; i < (w * h) / 430; i++) {
+      const x = Math.abs(rnd() * w) % w,
+        y = Math.abs(rnd() * h) % h;
+      dot(c, x, y, i % 16 === 0 ? 1 : 0.48, "rgba(206,227,251," + (0.15 + Math.abs(rnd()) * 0.23) + ")");
+    }
+    // Shaded, procedural Earth limb. This art layer has no geographic meaning.
+    const s = Math.min(1, 1100 / w),
+      W = Math.round(w * s),
+      H = Math.round(h * s);
+    const earth = document.createElement("canvas");
+    earth.width = W;
+    earth.height = H;
+    const ctx = earth.getContext("2d"),
+      img = ctx.createImageData(W, H);
+    const random = new Float32Array(65536);
+    for (let i = 0; i < random.length; i++) random[i] = rnd();
+    function noise(x, y) {
+      const X = Math.floor(x),
+        Y = Math.floor(y),
+        a = x - X,
+        b = y - Y;
+      const i = X + Y * 256;
+      return (
+        (random[i & 65535] * (1 - a) + random[(i + 1) & 65535] * a) * (1 - b) +
+        (random[(i + 256) & 65535] * (1 - a) + random[(i + 257) & 65535] * a) * b
+      );
+    }
+    const radius = 2.3 * W;
+    for (let x = 0; x < W; x++) {
+      const tangent = 0.76 * H + radius - Math.sqrt(radius ** 2 - (x - W * 0.73) ** 2);
+      for (let y = Math.max(0, Math.floor(tangent) - 80); y < H; y++) {
+        const d = y - tangent,
+          idx = 4 * (y * W + x),
+          light = 0.28 + (0.72 * x) / W;
+        let r,
+          g,
+          b,
+          a = 255;
+        if (d < 0) {
+          const t = Math.exp(d / 13);
+          r = 36 + 135 * t ** 4;
+          g = 114 + 120 * t * t;
+          b = 244;
+          a = (t * 172 + 66 * t ** 3) * light;
+        } else {
+          const u = x * 0.031,
+            v = Math.sqrt(d + 1) * 1.47;
+          let detail = 0;
+          for (let k = 1; k <= 32; k *= 2)
+            detail += noise(k * (u + 0.43 * v), k * (v + 0.15 * Math.sin(u))) / Math.pow(k, 0.63);
+          const cloud = clamp((detail + 0.18) * 0.8, 0, 1),
+            fade = Math.exp(-d / (H * 0.19)),
+            shine = Math.exp(-d / 6);
+          r = (12 + cloud * 56 + 136 * shine) * light * fade;
+          g = (49 + cloud * 76 + 112 * shine) * light * fade;
+          b = (96 + cloud * 74 + 94 * shine) * light * fade;
+        }
+        img.data.set([r, g, b, a], idx);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    c.drawImage(earth, 0, 0, w, h);
+    return buf;
+  }
+  function mesh(carrier, sign) {
+    const faces = [];
+    function surface(points, fill, edge = "#0b1428", detail = 0) {
+      faces.push({ points, fill, edge, detail });
+    }
+    // Six individually shaded faces per solid, culled and depth-sorted at draw time.
+    function box(center, size, palette, detail = 0) {
+      for (let axis = 0; axis < 3; axis++)
+        for (const sign of [-1, 1]) {
+          const corners = [];
+          for (const [a, b] of [
+            [-1, -1],
+            [1, -1],
+            [1, 1],
+            [-1, 1],
+          ]) {
+            const v = center.slice();
+            v[axis] += (sign * size[axis]) / 2;
+            const i = (axis + 1) % 3,
+              j = (axis + 2) % 3;
+            v[i] += (a * size[i]) / 2;
+            v[j] += (b * size[j]) / 2;
+            corners.push(v);
+          }
+          if (sign < 0) corners.reverse();
+          surface(corners, palette[2 * axis + (sign + 1) / 2], detail ? "#586b8766" : "#0a1426", detail);
+        }
+    }
+    const steel = ["#64778c", "#acbed2", "#8898aa", "#d8dfe4", "#526886", "#edf4f5"],
+      gold = ["#8a5d2c", "#cd8943", "#a06c35", "#ffbb65", "#714629", "#f9d18b"],
+      dark = ["#172942", "#1d3654", "#253655", "#374c68", "#102137", "#435e77"];
+    const size = carrier ? 1.8 : 1,
+      half = size / 2,
+      depth = carrier ? 1.78 : 1.95;
+    box([0, 0, 0], [size, depth, size], dark);
+    box([0, 0, 0.08], [size * 1.012, depth * 0.83, size * 0.73], gold);
+    for (const x of [-half, half])
+      for (const z of [-half, half]) box([x, 0, z], [0.09, depth + 0.14, 0.09], steel);
+    for (const y of [-depth / 2, depth / 2]) {
+      box([0, y, 0], [size + 0.04, 0.075, size + 0.04], steel);
+      box([0, y * 1.07, 0], [size * 0.74, 0.08, size * 0.74], dark);
+      const port = carrier || sign * y < 0;
+      if (port) {
+        for (let k = 0; k < 10; k++) {
+          const r = half * 0.52;
+          box(
+            [cos((k * pi) / 5) * r, y * 1.15, sin((k * pi) / 5) * r],
+            [half * 0.19, 0.14, half * 0.19],
+            gold,
+          );
+        }
+        box([0, y * 1.14, 0], [half * 0.48, 0.12, half * 0.48], steel);
+      } else box([0, y * 1.12, 0], [0.38, 0.09, 0.38], gold);
+    }
+    for (const side of [-1, 1]) {
+      box([side * (half + 0.18), 0, 0.02], [0.47, 0.23, 0.2], steel);
+      const span = carrier ? 3.4 : 1.8,
+        start = half + 0.38,
+        Y = carrier ? 1.38 : 1.06;
+      // Tile the wings so each cell and its frame share a local depth.
+      const cols = carrier ? 8 : 5,
+        lines = carrier ? 4 : 3;
+      for (let a = 0; a < cols; a++)
+        for (let j = 0; j < lines; j++) {
+          const x = side * (start + ((a + 0.5) * span) / cols),
+            y = Y * ((j + 0.5) / lines - 0.5);
+          box([x, y, 0], [span / cols, Y / lines, 0.09], steel, 1);
+          const color = (a + j) % 2 ? "#234f98" : "#193f82";
+          const dx = (span / cols) * 0.469,
+            dy = (Y / lines) * 0.463;
+          surface(
+            [
+              [x - dx, y - dy, 0.052],
+              [x + dx, y - dy, 0.052],
+              [x + dx, y + dy, 0.052],
+              [x - dx, y + dy, 0.052],
+            ],
+            color,
+            "#abcdf0",
+            1,
+          );
+        }
+      for (const y of [-0.6, 0, 0.6])
+        box([side * (half + 0.022), y, 0], [0.05, 0.074, size * 0.94], steel);
+    }
+    box([0, 0, half + 0.035], [size * 0.67, depth * 0.68, 0.11], dark);
+    for (const s of [-1, 1])
+      box([s * size * 0.16, 0, half + 0.112], [size * 0.23, depth * 0.58, 0.04], steel);
+    if (carrier) {
+      box([0.48, -0.45, half + 0.24], [0.05, 0.05, 0.52], steel);
+      box([0.48, -0.45, half + 0.53], [0.32, 0.24, 0.1], gold);
+    }
+    return faces;
+  }
+  const meshes = [mesh(true, 0), mesh(false, 1), mesh(false, -1)];
+  function model(c, id, pos, scale, project) {
+    const ordered = [];
+    for (const face of meshes[id]) {
+      const pts = face.points.map((v) => project(v));
+      const [a, b, d] = pts;
+      if ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) < 0) continue;
+      ordered.push({ face, pts, depth: pts.reduce((s, p) => s + p[2], 0) / 4 });
+    }
+    ordered.sort((a, b) => a.depth - b.depth);
+    c.save();
+    c.translate(pos[0], pos[1]);
+    for (const { pts, face } of ordered) {
+      c.beginPath();
+      for (const p of pts) c.lineTo(p[0] * scale, p[1] * scale);
+      c.closePath();
+      c.fillStyle = face.fill;
+      c.fill();
+      c.strokeStyle = face.edge;
+      c.lineWidth = face.detail ? 0.4 : 0.58;
+      c.stroke();
+    }
+    c.restore();
+  }
+  // A port-plane inset separates the true radial / normal miss from the along-track gap.
+  function portScope(c, frame, width, height, focus) {
+    if (width < 660) return;
+    const candidates = frame.craft
+      .map((v, i) => ({ ...v, i }))
+      .filter(
+        (v) =>
+          (focus < 0 || v.i === focus) &&
+          ["Approach", "Capture", "Retreat"].includes(v.mode) &&
+          v.portRange <= 2.5,
+      );
+    if (!candidates.length) return;
+    const v = candidates.sort((a, b) => a.portRange - b.portRange)[0];
+    const [x, y, z] = v.state,
+      axial = y * (v.i ? -1 : 1) - Tandem.limits.port;
+    const r = Math.max(0.15, Math.hypot(x, z) * 1.15);
+    const factor = 52 / r,
+      gate = Tandem.limits.position * factor;
+    c.save();
+    c.translate(width - 178, Math.max(60, height / 2 - 107));
+    c.fillStyle = "#081422f5";
+    c.strokeStyle = "#334762";
+    c.lineWidth = 1;
+    c.setLineDash([]);
+    c.beginPath();
+    c.roundRect(0, 0, 162, 218, 9);
+    c.fill();
+    c.stroke();
+    c.textAlign = "center";
+    c.fillStyle = colors[v.i];
+    c.font = "bold 11px monospace";
+    c.fillText(names[v.i] + "  /  PORT PLANE", 81, 21);
+    for (const radius of [52, gate]) {
+      c.beginPath();
+      c.arc(81, 96, radius, 0, pi * 2);
+      c.strokeStyle = radius === 52 ? "#466482" : "#84edbf";
+      c.stroke();
+    }
+    stroke(
+      c,
+      [
+        [23, 96],
+        [139, 96],
+      ],
+      "#92b3ce88",
+      1,
+      [3, 3],
+    );
+    stroke(
+      c,
+      [
+        [81, 38],
+        [81, 154],
+      ],
+      "#92b3ce88",
+      1,
+      [3, 3],
+    );
+    c.setLineDash([]);
+    c.font = "11px monospace";
+    c.fillStyle = "#a9c0d7";
+    c.fillText("R", 147, 99);
+    c.fillText("N", 81, 36);
+    dot(c, 81 + x * factor, 96 - z * factor, 4, colors[v.i]);
+    c.fillStyle = "#f0f5fb";
+    c.fillText("Lateral " + (1000 * Math.hypot(x, z)).toFixed(1) + " mm", 81, 170);
+    c.fillText("Axial " + (1000 * axial).toFixed(1) + " mm", 81, 187);
+    c.fillStyle = "#84edbf";
+    c.fillText("Ring radius 50 mm", 81, 204);
+    c.restore();
+  }
+  function create(canvas) {
+    let yaw = -0.48,
+      pitch = 0.57,
+      zoom = 1,
+      focus = -1,
+      sky = null,
+      travel = true,
+      drag = null;
+    let current, selection;
+    const reset = () => {
+      yaw = -0.48;
+      pitch = 0.57;
+      zoom = 1;
+      focus = -1;
+    };
+    function paint(result = current, index = selection) {
+      current = result;
+      selection = index;
+      if (!result) return;
+      const { width: w, height: h } = canvas.getBoundingClientRect();
+      if (!w || !h) return;
+      const res = Math.min(2, window.devicePixelRatio || 1);
+      if (canvas.width !== Math.round(w * res) || canvas.height !== Math.round(h * res)) {
+        canvas.width = Math.round(w * res);
+        canvas.height = Math.round(h * res);
+        sky = null;
+      }
+      const c = canvas.getContext("2d");
+      c.setTransform(res, 0, 0, res, 0, 0);
+      sky ??= background(Math.round(w), Math.round(h));
+      c.drawImage(sky, 0, 0, w, h);
+      const frame = result.history[index],
+        p = result.plan;
+      const pivot = focus < 0 ? [0, 0, 0] : frame.craft[focus].state;
+      const basis = (v) => {
+        const depth = -v[0] * cos(yaw) + v[1] * sin(yaw);
+        return [
+          v[1] * cos(yaw) + v[0] * sin(yaw),
+          -v[2] * cos(pitch) + depth * sin(pitch),
+          depth * cos(pitch) + v[2] * sin(pitch),
+        ];
+      };
+      const extent = Math.max(10, p.span * 0.5, ...frame.craft.map((v) => Dynamics.norm(v.state)));
+      const scale = (Math.min(w * 0.39, h * 0.479) / extent) * zoom * (focus < 0 ? 1 : 2.4);
+      const at = (v) => {
+        const a = basis(minus(v, pivot));
+        return [w * 0.5 + a[0] * scale, h * 0.49 + a[1] * scale, a[2]];
+      };
+      const gridStep =
+        10 ** Math.floor(Math.log10(65 / scale)) *
+        (65 / scale / 10 ** Math.floor(Math.log10(65 / scale)) > 4 ? 5 : 2);
+      for (let j = -9; j <= 9; j++) {
+        for (const swap of [true, false]) {
+          const pts = [-9, 9].map((k) => at([gridStep * (swap ? k : j), gridStep * (swap ? j : k), 0]));
+          stroke(c, pts, j ? "#97c7f012" : "#97c7f03d", 0.9, j ? [] : [5, 5]);
+        }
+      }
+      if (travel) {
+        for (let k = 0; k < 2; k++) {
+          const pts = result.history.map((f) => at(f.craft[k].state));
+          stroke(c, pts, colors[k] + "85", 1.35, [3, 5]);
+          stroke(c, pts.slice(0, index + 1), colors[k] + "df", 1.55);
+          const goal = at(Tandem.geometry(p, k).station);
+          c.strokeStyle = colors[k] + "aa";
+          c.beginPath();
+          c.arc(goal[0], goal[1], 6, 0, 2 * pi);
+          c.stroke();
+        }
+      }
+      if (frame.collecting)
+        stroke(
+          c,
+          frame.craft.map((v) => at(v.state)),
+          "#9bf0c8",
+          1.5,
+          [7, 6],
+        );
+      const positions = [at([0, 0, 0]), ...frame.craft.map((v) => at(v.state))];
+      const size = clamp(Math.min(w, h) * 0.049, 11, 25) * Math.min(1.55, Math.sqrt(zoom));
+      const list = positions.map((pt, j) => ({ pt, j })).sort((a, b) => a.pt[2] - b.pt[2]);
+      for (const { pt, j } of list) {
+        if (j && frame.craft[j - 1].mode === "Docked" && focus !== j - 1) continue;
+        if (j && focus < 0 && Math.hypot(positions[0][0] - pt[0], positions[0][1] - pt[1]) < size * 1.55)
+          continue;
+        if (
+          !j &&
+          focus >= 0 &&
+          Math.hypot(positions[focus + 1][0] - pt[0], positions[focus + 1][1] - pt[1]) <= 95
+        )
+          continue;
+        if (j && focus >= 0 && j !== focus + 1) continue;
+        model(c, j, pt, size * (j === 0 ? 1 : 0.78) * (focus === j - 1 && focus !== -1 ? 1.6 : 1), basis);
+      }
+      function tag(pt, title, sub, color, dx, dy) {
+        const [x, y] = pt;
+        if (x < -10 || x > w + 10 || y < -10 || y > h + 10) return;
+        const tx = clamp(x + dx, 10, w - 109),
+          ty = clamp(y + dy, 45, h - 63);
+        stroke(
+          c,
+          [
+            [x, y],
+            [tx + 5, ty + 7],
+          ],
+          color + "94",
+          0.8,
+          [3, 2],
+        );
+        c.fillStyle = "#07121be6";
+        c.beginPath();
+        c.roundRect(tx, ty, 98, 38, 5);
+        c.fill();
+        c.font = "bold 11px monospace";
+        c.fillStyle = color;
+        c.fillText(title, tx + 9, ty + 15);
+        c.font = "11px monospace";
+        c.fillStyle = "#dae6ee";
+        c.fillText(sub, tx + 9, ty + 30);
+      }
+      const small = w < 530;
+      if (
+        focus < 0 ||
+        Math.hypot(positions[focus + 1][0] - positions[0][0], positions[focus + 1][1] - positions[0][1]) >
+          95
+      )
+        tag(positions[0], "KESTREL", "8U carrier", "#e9edf4", small ? -46 : -78, small ? 55 : 77);
+      for (let k = 0; k < 2; k++) {
+        const v = frame.craft[k];
+        if ((v.mode === "Docked" && focus !== k) || (focus >= 0 && k !== focus)) continue;
+        const pt = positions[k + 1];
+        const side = pt[0] >= w / 2 ? 1 : -1;
+        const close = Math.hypot(positions[0][0] - pt[0], positions[0][1] - pt[1]) < 100;
+        tag(
+          pt,
+          names[k] + "  /  2U",
+          v.portRange.toFixed(2) + " m",
+          colors[k],
+          close ? (side > 0 ? 27 : -125) : side > 0 ? 10 : -102,
+          close ? -100 : pt[1] < h / 2 ? -64 : 38,
+        );
+      }
+      c.font = "11px monospace";
+      c.fillStyle = "#b7cddd";
+      portScope(c, frame, w, h, focus);
+      const ruler = gridStep * scale;
+      stroke(
+        c,
+        [
+          [17, h - 29],
+          [17, h - 23],
+          [17 + ruler, h - 23],
+          [17 + ruler, h - 29],
+        ],
+        "#c8deed",
+        1.3,
+      );
+      c.fillText(Number(gridStep.toPrecision(3)) + " m", 17, h - 35);
+      const axes = ["R", "T", "N"];
+      for (let i = 0; i < 3; i++) {
+        const v = [0, 0, 0];
+        v[i] = 1;
+        const a = basis(v),
+          x = w - 47,
+          y = h - 52;
+        const color = ["#ffac81", "#82d4ec", "#98e1bb"][i];
+        stroke(
+          c,
+          [
+            [x, y],
+            [x + 24 * a[0], y + 24 * a[1]],
+          ],
+          color,
+          1.6,
+        );
+        c.fillStyle = color;
+        c.fillText(axes[i], x + 33 * a[0] - 3, y + 33 * a[1] + 4);
+      }
+    }
+    canvas.onpointerdown = (e) => {
+      drag = [e.clientX, e.clientY, yaw, pitch];
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove = (e) => {
+      if (!drag) return;
+      yaw = drag[2] + (e.clientX - drag[0]) * 0.009;
+      pitch = clamp(drag[3] + (e.clientY - drag[1]) * 0.009, 0.08, 1.565);
+      paint();
+    };
+    canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = () => (drag = null);
+    function control(cmd) {
+      if (cmd === "home") reset();
+      if (cmd === "top") {
+        reset();
+        yaw = 0;
+        pitch = 1.565;
+      }
+      if (cmd === "aster" || cmd === "nova") {
+        focus = cmd === "aster" ? 0 : 1;
+        zoom = 1;
+      }
+      if (cmd === "plus" || cmd === "minus")
+        zoom = clamp(zoom * (cmd === "plus" ? 1.32 : 1 / 1.32), 0.4, 10);
+      if (cmd === "paths") travel = !travel;
+      paint();
+    }
+    new ResizeObserver(() => paint()).observe(canvas);
+    return { paint, control, reset };
+  }
+  return { create };
+})();
+</script>
+    <script>
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const all = (s) => [...document.querySelectorAll(s)];
+  const X = Experiment,
+    T = Tandem;
+  const glyphs = {
+    deck: "M2 12h5l3-8 4 16 3-8h5",
+    sliders: "M4 6h7m4 0h5M4 18h3m4 0h9M4 12h11m4 0h1M11 4v4h4V4zM7 16v4h4v-4zM15 10v4h4v-4z",
+    bars: "M4 19v-6m5 6V5m6 14V9m5 10V3",
+    report: "M5 3h10l4 4v14H5zM9 11h6M9 15h6M14 3v5h5",
+    up: "M12 16V3M6 9l6-6 6 6M4 15v5h16v-5",
+    down: "M12 3v13M6 10l6 6 6-6M4 16v4h16v-4",
+    help: "M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14M12 17v.1",
+    minus: "M5 12h14",
+    plus: "M5 12h14M12 5v14",
+    paths: "M2 17Q5 3 22 7M3 20Q10 6 20 11",
+    home: "M3 10a9 9 0 1 1 2 8M3 4v6h6",
+    play: "M6 4l13 8-13 8z",
+    pause: "M7 4h3v16H7zM14 4h3v16h-3z",
+    back: "M5 5v14m14-13L8 12l11 6z",
+    next: "M19 5v14M5 6l11 6-11 6z",
+    close: "M6 6l12 12M18 6 6 18",
+  };
+  const icon = (k) =>
+    '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="' +
+    (["play", "pause"].includes(k) ? "currentColor" : "none") +
+    '"><path d="' +
+    glyphs[k] +
+    '"/></svg>';
+  for (const b of all("[data-icon]")) {
+    b.insertAdjacentHTML("afterbegin", icon(b.dataset.icon));
+    if (b.ariaLabel) b.title = b.ariaLabel;
+  }
+  const scene = Scene.create($("view"));
+  const tone = (i) => (i ? "amber" : "ice");
+  const who = (name) => (name === "Aster" ? "ice" : name === "Nova" ? "amber" : "muted");
+  const clock = (t) => [Math.floor(t / 60), t % 60].map((n) => String(n).padStart(2, "0")).join(":");
+  const metric = (name, v, u = "") =>
+    '<div class="metric"><span>' +
+    name +
+    "</span><strong>" +
+    v +
+    "</strong><small>" +
+    u +
+    "</small></div>";
+  const unit = (v, n, u) => v.toFixed(n) + " " + u;
+  const option = (v, name) => '<option value="' + v + '">' + name + "</option>";
+  const note = (message) => {
+    $("error").hidden = !message;
+    $("error").textContent = message;
+  };
+  const active = () => document.body.dataset.tab;
+  let result,
+    t = 0,
+    playing = false,
+    last,
+    raf,
+    elapsed = 0,
+    scenario;
+  function switchTo(tab) {
+    pause();
+    document.body.dataset.tab = tab;
+    for (const el of all(".tab")) el.hidden = el.id !== tab;
+    for (const el of all("[data-tab]")) {
+      el.classList.toggle("active", el.dataset.tab === tab);
+      if (el.dataset.tab === tab) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    }
+    if (tab === "deck") render(t);
+    if (tab === "review") plot();
+    window.scrollTo(0, 0);
+  }
+  all("[data-tab],[data-go]").forEach((b) => (b.onclick = () => switchTo(b.dataset.tab || b.dataset.go)));
+  $("help").onclick = () => {
+    pause();
+    $("guide").showModal();
+  };
+  $("dismiss").onclick = () => $("guide").close();
+  const phaseColors = {
+    Deploy: "#68c5ea",
+    Survey: "#74dcb4",
+    Return: "#7395ed",
+    Hold: "#f7d587",
+    Approach: "#f7a459",
+    Capture: "#ff8757",
+    Retreat: "#ee8186",
+    Parked: "#d4a4db",
+    Uncontrolled: "#e3535a",
+    Docked: "#7b8b9e",
+  };
+  function lanes() {
+    let seen = new Set();
+    $("lanes").innerHTML = T.vehicles
+      .map((name, id) => {
+        let seg = "",
+          prev = "",
+          start = 0;
+        const history = result.history;
+        for (let i = 0; i <= history.length; i++) {
+          const mode = history[i]?.craft[id].mode;
+          if (mode === prev) continue;
+          if (prev)
+            seg += '<i style="flex:' + (i - start) + ";background:" + phaseColors[prev] + '"></i>';
+          if (mode) seen.add(mode);
+          prev = mode;
+          start = i;
+        }
+        return '<div aria-label="' + name + ' phases">' + seg + "</div>";
+      })
+      .join("");
+    $("phases").innerHTML = Object.keys(phaseColors)
+      .filter((k) => seen.has(k))
+      .map((k) => '<span><i style="background:' + phaseColors[k] + '"></i>' + k + "</span>")
+      .join("");
+  }
+  function events(list) {
+    return list
+      .map(
+        (e) =>
+          '<button data-at="' +
+          e.t +
+          '"><time>' +
+          clock(e.t) +
+          '</time><b class="' +
+          who(e.who) +
+          '">' +
+          e.who +
+          '</b><span class="' +
+          e.kind +
+          '">' +
+          e.text +
+          "</span></button>",
+      )
+      .join("");
+  }
+  function playLabel() {
+    $("play").innerHTML = icon(playing ? "pause" : "play");
+    $("play").title = $("play").ariaLabel = playing ? "Pause" : "Play";
+  }
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    playLabel();
+  }
+  function jump(when) {
+    pause();
+    render(when);
+  }
+  function inspect(when) {
+    t = when;
+    switchTo("deck");
+  }
+  function tick(now) {
+    if (!playing) return;
+    elapsed += (Math.min(250, now - last) / 1000) * Number($("rate").value);
+    last = now;
+    const amount = Math.floor(elapsed);
+    if (amount) {
+      render(t + amount);
+      elapsed -= amount;
+    }
+    if (t >= result.summary.duration) pause();
+    else raf = requestAnimationFrame(tick);
+  }
+  $("play").onclick = () => {
+    if (playing) return pause();
+    if (t >= result.summary.duration) render(0);
+    playing = true;
+    playLabel();
+    elapsed = 0;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  $("seek").oninput = (e) => jump(+e.target.value);
+  for (const b of all("[data-jump]"))
+    b.onclick = () => {
+      const times = result.events.map((e) => e.t);
+      const cmd = b.dataset.jump;
+      jump(
+        cmd === "back"
+          ? times.filter((v) => v < t).at(-1) || 0
+          : cmd === "next"
+            ? (times.find((v) => v > t) ?? result.summary.duration)
+            : 0,
+      );
+    };
+  for (const list of all(".events"))
+    list.onclick = (e) => {
+      const row = e.target.closest("[data-at]");
+      if (row) inspect(+row.dataset.at);
+    };
+  document.addEventListener("keydown", (e) => {
+    if (
+      active() !== "deck" ||
+      $("guide").open ||
+      e.altKey ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.target.closest("select,input,button")
+    )
+      return;
+    if (!["Space", "ArrowRight", "ArrowLeft"].includes(e.code)) return;
+    e.preventDefault();
+    if (e.code === "Space") $("play").click();
+    else jump(t + (e.code === "ArrowLeft" ? -1 : 1));
+  });
+  $("camera").onchange = (e) => scene.control(e.target.value);
+  all("[data-view]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const v = b.dataset.view;
+        if (v === "home") $("camera").value = "home";
+        if (v === "paths") b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+        scene.control(v);
+      }),
+  );
+  const readout = (label, val) => '<div class="num"><small>' + label + "</small>" + val + "</div>";
+  function render(when) {
+    t = Dynamics.clamp(when, 0, result.summary.duration);
+    const f = result.history[t],
+      p = result.plan;
+    $("seek").value = t;
+    $("time").textContent = "T+" + clock(t);
+    $("sun").textContent = f.light ? "☼ Sunlit" : "◐ Eclipse";
+    $("collection").textContent = f.collecting
+      ? "● Stereo active"
+      : f.science >= p.dwell
+        ? "Survey complete"
+        : "Stereo idle";
+    $("collection").className = f.collecting ? "good" : "";
+    $("liveMetrics").innerHTML =
+      metric("Baseline", f.separation.toFixed(2), "m") +
+      metric("Observation", f.science, "/ " + p.dwell + " s");
+    $("deputies").innerHTML = f.craft
+      .map(
+        (v, i) =>
+          '<div class="deputy ' +
+          tone(i) +
+          '"><div class="row"><h3>' +
+          T.vehicles[i] +
+          '</h3><small>2U</small><span class="phase">' +
+          v.mode +
+          '</span></div><div class="readouts">' +
+          readout("Port range", unit(v.portRange, 3, "m")) +
+          readout("Speed", unit(v.speed, 3, "m/s")) +
+          readout("Δv used", unit(v.dv, 3, "m/s")) +
+          '</div><div class="battery ' +
+          (v.charge <= p.reserve ? "bad" : "") +
+          '"><span>Battery</span><div class="meter"><i style="width:' +
+          v.charge +
+          '%"></i></div>' +
+          v.charge.toFixed(1) +
+          "%</div></div>",
+      )
+      .join("");
+    const current = result.events.filter((e) => e.t <= t);
+    if ($("log").dataset.rows !== String(current.length)) {
+      $("log").innerHTML = events(current.reverse());
+      $("log").dataset.rows = current.length;
+      $("log").scrollTop = 0;
+    }
+    scene.paint(result, t);
+  }
+  // Inputs are generated from the same field definitions used by the simulator.
+  const specs = [
+    ["01", "Orbit & geometry", 0, 4],
+    ["02", "Recovery sequence", 4, 7],
+    ["03", "Vehicle & power", 7, 13],
+    ["04", "Uncertainty & faults", 13, 17],
+  ];
+  const descriptions = {
+    none: "Position noise changes each second. Calibration error and thrust gain stay fixed through each trial.",
+    dropout:
+      "Nova holds for 30 seconds, starting 15 seconds before the approach gate. Its local clock pauses.",
+    offset:
+      "At the approach gate Nova develops a 120 mm radial camera bias. Capture uses its true position.",
+    weak: "When Aster starts its return, its thrust falls to 12% of the realized value.",
+    shade:
+      "The solar arrays provide no power for either deputy, even during sunlit portions of the orbit.",
+  };
+  $("groups").innerHTML = specs
+    .map(
+      ([n, label, a, b]) =>
+        '<article class="panel"><h2><span class="amber">' +
+        n +
+        "</span>" +
+        label +
+        "</h2>" +
+        T.fields
+          .slice(a, b)
+          .map(
+            ([key, name, u, lo, hi, step]) =>
+              "<label>" +
+              name +
+              (u ? " (" + u + ")" : "") +
+              '<input name="' +
+              key +
+              '" id="p-' +
+              key +
+              '" type="number" required min="' +
+              lo +
+              '" max="' +
+              hi +
+              '" step="' +
+              (step === 1 ? 1 : "any") +
+              '"></label>',
+          )
+          .join("") +
+        (a === 4
+          ? "<p>Return spacing delays Nova’s departure from the survey station. Each deputy checks its position and speed at a gate 2 m from the carrier center.</p>"
+          : "") +
+        (a === 13
+          ? '<label class="wide">Fault injection<select id="fault">' +
+            Object.entries(T.faults)
+              .map(([id, txt]) => option(id, txt))
+              .join("") +
+            '</select></label><p id="faultText"></p>'
+          : "") +
+        "</article>",
+    )
+    .join("");
+  $("fault").onchange = () => ($("faultText").textContent = descriptions[$("fault").value]);
+  function populate() {
+    for (const [key] of T.fields) $("p-" + key).value = result.plan[key];
+    $("fault").value = result.plan.fault;
+    $("fault").onchange();
+  }
+  $("undo").onclick = populate;
+  $("editor").onsubmit = (e) => {
+    e.preventDefault();
+    const p = { fault: $("fault").value };
+    for (const [key] of T.fields) p[key] = $("p-" + key).valueAsNumber;
+    load(p, "Custom plan", 0);
+  };
+  function download(file, data, kind) {
+    const a = document.createElement("a"),
+      url = URL.createObjectURL(new Blob([data], { type: kind }));
+    a.href = url;
+    a.download = file;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+  $("export").onclick = () =>
+    download("Tandem-" + result.plan.seed + ".json", X.serialize(result.plan), "application/json");
+  $("import").onclick = () => {
+    pause();
+    $("file").click();
+  };
+  $("file").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 65536) throw Error("Mission files must be under 64 KB.");
+      load(X.parse(await file.text()), "Imported plan", 0);
+    } catch (err) {
+      note("Import failed. " + err.message);
+    }
+    e.target.value = "";
+  };
+  $("telemetryCSV").onclick = () =>
+    download("Flight-" + result.plan.seed + ".csv", X.csv(X.telemetry(result)), "text/csv");
+  $("print").onclick = () => {
+    const box = $("reviewPlan"),
+      before = box.open;
+    box.open = true;
+    window.addEventListener("afterprint", () => (box.open = before), { once: true });
+    window.print();
+  };
+  const variables = {
+    portRange: ["Port range", "m"],
+    speed: ["Speed", "m/s"],
+    error: ["Tracking error", "m"],
+    dv: ["Δv used", "m/s"],
+    charge: ["Battery", "%"],
+    effort: ["Thrust request", "%"],
+  };
+  $("variable").innerHTML = Object.entries(variables)
+    .map(([key, [label, unit]]) => option(key, label + " (" + unit + ")"))
+    .join("");
+  $("variable").onchange = plot;
+  function plot() {
+    const key = $("variable").value,
+      h = result.history,
+      W = Math.max(310, $("plot").clientWidth - 22),
+      H = 225,
+      x0 = 59,
+      y0 = 12,
+      w = W - x0 - 18,
+      height = H - 43;
+    const max = Math.max(0.001, ...h.flatMap((f) => f.craft.map((v) => v[key]))) * 1.06;
+    let min = key === "charge" ? Math.max(0, Math.floor(result.summary.minCharge) - 1) : 0;
+    const x = (t) => x0 + (w * t) / (h.length - 1),
+      y = (v) => y0 + (height * (max - v)) / (max - min);
+    let svg =
+      '<svg role="img" aria-label="' +
+      variables[key][0] +
+      ' for both deputies over mission time" viewBox="0 0 ' +
+      W +
+      " " +
+      H +
+      '"><g fill="var(--muted)" font-family="monospace" font-size="11">';
+    for (let i = 0; i <= 4; i++) {
+      const v = min + ((max - min) * i) / 4,
+        time = Math.round(((h.length - 1) * i) / 4);
+      svg +=
+        '<path stroke="var(--edge)" d="M' +
+        x0 +
+        " " +
+        y(v) +
+        "h" +
+        w +
+        '"/><text x="' +
+        (x0 - 9) +
+        '" text-anchor="end" y="' +
+        (y(v) + 4) +
+        '">' +
+        Number(v.toPrecision(3)) +
+        '</text><text x="' +
+        x(time) +
+        '" text-anchor="middle" y="' +
+        (H - 5) +
+        '">' +
+        clock(time) +
+        "</text>";
+    }
+    for (const id of [0, 1])
+      svg +=
+        '<polyline fill="none" stroke="var(' +
+        (id ? "--hot" : "--ice") +
+        ')" stroke-width="1.9" ' +
+        (id ? 'stroke-dasharray="5 3"' : "") +
+        ' points="' +
+        h.map((f) => x(f.t).toFixed(2) + "," + y(f.craft[id][key]).toFixed(2)).join(" ") +
+        '"/>';
+    $("plot").innerHTML = svg + "</g></svg>";
+    const el = $("plot").querySelector("svg");
+    el.onclick = (e) => {
+      const rect = el.getBoundingClientRect();
+      inspect(Math.round(((((e.clientX - rect.left) * W) / rect.width - x0) / w) * (h.length - 1)));
+    };
+  }
+  new ResizeObserver(() => {
+    if (active() === "review") plot();
+  }).observe($("plot"));
+  const pair = (key, v) => "<div><dt>" + key + "</dt><dd>" + v + "</dd></div>";
+  function report() {
+    const { summary: s, plan: p } = result;
+    $("verdict").textContent =
+      (s.success ? "Mission achieved. " : "Objective missed. ") +
+      "The goal is to recover both deputies and collect at least " +
+      Math.ceil(0.9 * p.dwell) +
+      " seconds of stereo observations.";
+    $("score").innerHTML =
+      metric("Docked", s.recovered, "/ 2") +
+      metric("Survey", s.coverage.toFixed(1), "%") +
+      metric("Fleet Δv", s.totalDv.toFixed(3), "m/s") +
+      metric("Elapsed", clock(s.duration));
+    $("reports").innerHTML = s.craft
+      .map((v, i) => {
+        const a = v.attempt;
+        return (
+          '<article class="panel"><h3 class="' +
+          tone(i) +
+          '">' +
+          v.name +
+          " · " +
+          v.mode +
+          "</h3><p>" +
+          (v.reason || "Latched within 50 mm and 25 mm/s.") +
+          "</p><dl>" +
+          pair("End of control", clock(v.finish)) +
+          pair("Last capture range", a ? unit(a.range * 1000, 1, "mm") : "No attempt") +
+          pair("Speed at attempt", a ? unit(a.speed * 1000, 1, "mm/s") : "—") +
+          pair("Δv used", unit(v.dv, 3, "m/s")) +
+          pair("Lowest charge", unit(v.low, 1, "%")) +
+          pair("Thrust limited", v.limited + " s") +
+          pair("Hold time", v.delay + " s") +
+          "</dl></article>"
+        );
+      })
+      .join("");
+    $("allEvents").innerHTML = events(result.events);
+    $("inputs").innerHTML =
+      T.fields.map(([k, label, u]) => "<div>" + label + "<b>" + p[k] + " " + u + "</b></div>").join("") +
+      "<div>Fault<b>" +
+      T.faults[p.fault] +
+      "</b></div>";
+  }
+  // Keep the full experiment even when a single seeded trial is open for replay.
+  let batch = null;
+  const pct = (v) => (100 * v).toFixed(1) + "%";
+  function table() {
+    const out = batch.rows
+      .map((r, i) => {
+        if ($("failed").checked && r.success) return "";
+        return (
+          "<tr><td>" +
+          (i + 1) +
+          "</td><td>" +
+          r.seed +
+          '</td><td class="' +
+          (r.success ? "good" : "bad") +
+          '">' +
+          r.outcome +
+          "</td><td>" +
+          r.docked +
+          "/2</td><td>" +
+          r.science_s +
+          " s</td><td>" +
+          unit(r.total_dv_m_s, 3, "m/s") +
+          "</td><td>" +
+          unit(r.max_calibration_mm, 1, "mm") +
+          '</td><td><button class="link" data-trial="' +
+          i +
+          '">Replay →</button></td></tr>'
+        );
+      })
+      .join("");
+    $("trials").innerHTML = out || '<tr><td colspan="8">No missed missions in this sample.</td></tr>';
+  }
+  $("failed").onchange = table;
+  $("trials").onclick = (e) => {
+    const btn = e.target.closest("[data-trial]");
+    if (!btn) return;
+    const index = Number(btn.dataset.trial);
+    const plan = X.planFor(batch.selected.plan, index);
+    load(plan, "Trial " + (index + 1), 0, true);
+    const anomaly = result.events.find((e) => e.kind === "bad");
+    jump(anomaly?.t ?? Math.min(plan.outbound, result.summary.duration));
+  };
+  $("trialsCSV").onclick = () =>
+    download(
+      "Trials-" + batch.plan.seed + ".csv",
+      X.csv(batch.bands.flatMap((b) => b.rows.map((row) => ({ sigma_mm: b.plan.bias, ...row })))),
+      "text/csv",
+    );
+  function finishBatch() {
+    if (!batch) return;
+    batch.running = false;
+    $("bar").hidden = true;
+    $("startBatch").textContent = "Run trials";
+    $("progress").textContent =
+      batch.name +
+      " · Initial seed " +
+      batch.plan.seed +
+      " · " +
+      batch.completed +
+      " trials" +
+      (batch.completed < batch.total ? " (stopped early)" : "");
+    const choices = batch.bands.filter((b) => b.rows.length);
+    if (!choices.length) return;
+    $("sweep").hidden = !batch.sweep;
+    $("bands").innerHTML = choices
+      .map((band, i) => {
+        const s = X.summarize(band.rows);
+        return (
+          '<button data-band="' +
+          i +
+          '"><b>' +
+          band.plan.bias +
+          ' mm</b><span class="meter"><i style="width:' +
+          pct(s.rate) +
+          '"></i></span><span>' +
+          pct(s.rate) +
+          "</span><span>" +
+          s.passed +
+          " / " +
+          s.n +
+          "</span></button>"
+        );
+      })
+      .join("");
+    selectBand(
+      Math.max(
+        0,
+        choices.findIndex((b) => b.plan.bias === batch.plan.bias),
+      ),
+    );
+  }
+  $("bands").onclick = (e) => {
+    const b = e.target.closest("[data-band]");
+    if (b) selectBand(+b.dataset.band);
+  };
+  function selectBand(index) {
+    for (const b of all("[data-band]")) b.setAttribute("aria-pressed", Number(b.dataset.band) === index);
+    batch.selected = batch.bands[index];
+    batch.rows = batch.selected.rows;
+    const s = X.summarize(batch.rows);
+    $("stats").innerHTML =
+      '<div class="metrics">' +
+      metric("Success", pct(s.rate)) +
+      metric("Passed", s.passed, "/ " + s.n) +
+      metric("Median Δv", s.p50.toFixed(2), "m/s") +
+      metric("95th pct. Δv", s.p95.toFixed(2), "m/s") +
+      "</div><p>95% Wilson interval for simulated success is " +
+      pct(s.lower) +
+      " to " +
+      pct(s.upper) +
+      ". This describes sampling uncertainty under the chosen model.</p><p>" +
+      Object.entries(s.counts)
+        .map(([k, v]) => k + " (" + v + ")")
+        .join(" · ") +
+      "</p>";
+    $("results").hidden = false;
+    table();
+  }
+  function clearBatch() {
+    batch = null;
+    $("sweep").hidden = true;
+    $("bar").hidden = true;
+    $("stats").replaceChildren();
+    $("results").hidden = true;
+    $("startBatch").textContent = "Run trials";
+    $("progress").textContent = "Ready to test the active mission.";
+  }
+  $("experiment").onchange = () => {
+    for (const opt of $("count").options)
+      opt.textContent = opt.value + ($("experiment").value === "sweep" ? " per setting" : " trials");
+  };
+  $("startBatch").onclick = () => {
+    if (batch?.running) {
+      finishBatch();
+      return;
+    }
+    clearBatch();
+    const sweep = $("experiment").value === "sweep";
+    const bands = X.settings(result.plan, sweep).map((plan) => ({ plan, rows: [] }));
+    const count = +$("count").value;
+    const job = (batch = {
+      plan: result.plan,
+      name: scenario,
+      count,
+      running: true,
+      sweep,
+      bands,
+      total: count * bands.length,
+      completed: 0,
+    });
+    $("failed").checked = false;
+    $("startBatch").textContent = "Stop trials";
+    $("bar").hidden = false;
+    $("bar").max = job.total;
+    $("bar").value = 0;
+    function step() {
+      if (batch !== job || !job.running) return;
+      const start = performance.now();
+      do {
+        const group = job.bands[Math.floor(job.completed / job.count)];
+        group.rows.push(X.assess(X.planFor(group.plan, group.rows.length)));
+        job.completed++;
+      } while (job.completed < job.total && performance.now() - start < 22);
+      $("progress").textContent = "Running " + job.completed + " of " + job.total + " trials…";
+      $("bar").value = job.completed;
+      if (job.completed >= job.total) finishBatch();
+      else setTimeout(step, 0);
+    }
+    step();
+  };
+  function load(plan, name, when, retain = false) {
+    const sim = T.simulate(plan);
+    note("");
+    pause();
+    result = sim;
+    scenario = name;
+    if (!retain) clearBatch();
+    const custom = !Object.hasOwn(T.presets, name);
+    $("presets").innerHTML =
+      (custom ? option("", name) : "") +
+      Object.keys(T.presets)
+        .map((k) => option(k, k))
+        .join("");
+    $("presets").value = custom ? "" : name;
+    $("orbit").innerHTML = [
+      plan.altitude + " km LEO",
+      (sim.orbital.period / 60).toFixed(1) + " min orbit",
+      plan.span + " m span",
+      "Seed " + plan.seed,
+    ]
+      .map((v) => "<span>" + v + "</span>")
+      .join("");
+    $("total").textContent = " / " + clock(result.summary.duration);
+    $("seek").max = result.summary.duration;
+    delete $("log").dataset.rows;
+    scene.reset();
+    $("camera").value = "home";
+    populate();
+    lanes();
+    report();
+    t = when;
+    switchTo("deck");
+  }
+  $("presets").onchange = (e) => {
+    const name = e.target.value;
+    if (name) load(T.presets[name], name, 0);
+  };
+  load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
+})();
+</script>
+  </body>
+</html>

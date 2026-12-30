@@ -1,0 +1,15 @@
+{
+  "name": "tandem-cubesat-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Twin-deputy CubeSat formation flight, fault rehearsal and Monte Carlo analysis",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "simulate": "node cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
