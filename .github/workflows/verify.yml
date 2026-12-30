@@ -1,0 +1,40 @@
+name: Verify Tandem
+
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test
+      - run: node build.js
+      - name: Verify deterministic build
+        run: |
+          cmp dist/Tandem.html Tandem.html
+          sha256sum dist/Tandem.html > "$RUNNER_TEMP/standalone.sha256"
+          node build.js
+          sha256sum --check "$RUNNER_TEMP/standalone.sha256"
+      - name: Record verified source and offline application
+        run: |
+          {
+            echo "### Verified files"
+            echo
+            echo "Git source tree — $(git rev-parse 'HEAD^{tree}')"
+            echo
+            echo "SHA-256 of the offline application"
+            echo
+            echo '~~~text'
+            sha256sum dist/Tandem.html
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
