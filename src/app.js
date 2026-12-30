@@ -1,0 +1,698 @@
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const all = (s) => [...document.querySelectorAll(s)];
+  const X = Experiment,
+    T = Tandem;
+  const glyphs = {
+    deck: "M2 12h5l3-8 4 16 3-8h5",
+    sliders: "M4 6h7m4 0h5M4 18h3m4 0h9M4 12h11m4 0h1M11 4v4h4V4zM7 16v4h4v-4zM15 10v4h4v-4z",
+    bars: "M4 19v-6m5 6V5m6 14V9m5 10V3",
+    report: "M5 3h10l4 4v14H5zM9 11h6M9 15h6M14 3v5h5",
+    up: "M12 16V3M6 9l6-6 6 6M4 15v5h16v-5",
+    down: "M12 3v13M6 10l6 6 6-6M4 16v4h16v-4",
+    help: "M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14M12 17v.1",
+    minus: "M5 12h14",
+    plus: "M5 12h14M12 5v14",
+    paths: "M2 17Q5 3 22 7M3 20Q10 6 20 11",
+    home: "M3 10a9 9 0 1 1 2 8M3 4v6h6",
+    play: "M6 4l13 8-13 8z",
+    pause: "M7 4h3v16H7zM14 4h3v16h-3z",
+    back: "M5 5v14m14-13L8 12l11 6z",
+    next: "M19 5v14M5 6l11 6-11 6z",
+    close: "M6 6l12 12M18 6 6 18",
+  };
+  const icon = (k) =>
+    '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" fill="' +
+    (["play", "pause"].includes(k) ? "currentColor" : "none") +
+    '"><path d="' +
+    glyphs[k] +
+    '"/></svg>';
+  for (const b of all("[data-icon]")) {
+    b.insertAdjacentHTML("afterbegin", icon(b.dataset.icon));
+    if (b.ariaLabel) b.title = b.ariaLabel;
+  }
+  const scene = Scene.create($("view"));
+  const tone = (i) => (i ? "amber" : "ice");
+  const who = (name) => (name === "Aster" ? "ice" : name === "Nova" ? "amber" : "muted");
+  const clock = (t) => [Math.floor(t / 60), t % 60].map((n) => String(n).padStart(2, "0")).join(":");
+  const metric = (name, v, u = "") =>
+    '<div class="metric"><span>' +
+    name +
+    "</span><strong>" +
+    v +
+    "</strong><small>" +
+    u +
+    "</small></div>";
+  const unit = (v, n, u) => v.toFixed(n) + " " + u;
+  const option = (v, name) => '<option value="' + v + '">' + name + "</option>";
+  const note = (message) => {
+    $("error").hidden = !message;
+    $("error").textContent = message;
+  };
+  const active = () => document.body.dataset.tab;
+  let result,
+    t = 0,
+    playing = false,
+    last,
+    raf,
+    elapsed = 0,
+    scenario;
+  function switchTo(tab) {
+    pause();
+    document.body.dataset.tab = tab;
+    for (const el of all(".tab")) el.hidden = el.id !== tab;
+    for (const el of all("[data-tab]")) {
+      el.classList.toggle("active", el.dataset.tab === tab);
+      if (el.dataset.tab === tab) el.setAttribute("aria-current", "page");
+      else el.removeAttribute("aria-current");
+    }
+    if (tab === "deck") render(t);
+    if (tab === "review") plot();
+    window.scrollTo(0, 0);
+  }
+  all("[data-tab],[data-go]").forEach((b) => (b.onclick = () => switchTo(b.dataset.tab || b.dataset.go)));
+  $("help").onclick = () => {
+    pause();
+    $("guide").showModal();
+  };
+  $("dismiss").onclick = () => $("guide").close();
+  const phaseColors = {
+    Deploy: "#68c5ea",
+    Survey: "#74dcb4",
+    Return: "#7395ed",
+    Hold: "#f7d587",
+    Approach: "#f7a459",
+    Capture: "#ff8757",
+    Retreat: "#ee8186",
+    Parked: "#d4a4db",
+    Uncontrolled: "#e3535a",
+    Docked: "#7b8b9e",
+  };
+  function lanes() {
+    let seen = new Set();
+    $("lanes").innerHTML = T.vehicles
+      .map((name, id) => {
+        let seg = "",
+          prev = "",
+          start = 0;
+        const history = result.history;
+        for (let i = 0; i <= history.length; i++) {
+          const mode = history[i]?.craft[id].mode;
+          if (mode === prev) continue;
+          if (prev)
+            seg += '<i style="flex:' + (i - start) + ";background:" + phaseColors[prev] + '"></i>';
+          if (mode) seen.add(mode);
+          prev = mode;
+          start = i;
+        }
+        return '<div aria-label="' + name + ' phases">' + seg + "</div>";
+      })
+      .join("");
+    $("phases").innerHTML = Object.keys(phaseColors)
+      .filter((k) => seen.has(k))
+      .map((k) => '<span><i style="background:' + phaseColors[k] + '"></i>' + k + "</span>")
+      .join("");
+  }
+  function events(list) {
+    return list
+      .map(
+        (e) =>
+          '<button data-at="' +
+          e.t +
+          '"><time>' +
+          clock(e.t) +
+          '</time><b class="' +
+          who(e.who) +
+          '">' +
+          e.who +
+          '</b><span class="' +
+          e.kind +
+          '">' +
+          e.text +
+          "</span></button>",
+      )
+      .join("");
+  }
+  function playLabel() {
+    $("play").innerHTML = icon(playing ? "pause" : "play");
+    $("play").title = $("play").ariaLabel = playing ? "Pause" : "Play";
+  }
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(raf);
+    playLabel();
+  }
+  function jump(when) {
+    pause();
+    render(when);
+  }
+  function inspect(when) {
+    t = when;
+    switchTo("deck");
+  }
+  function tick(now) {
+    if (!playing) return;
+    elapsed += (Math.min(250, now - last) / 1000) * Number($("rate").value);
+    last = now;
+    const amount = Math.floor(elapsed);
+    if (amount) {
+      render(t + amount);
+      elapsed -= amount;
+    }
+    if (t >= result.summary.duration) pause();
+    else raf = requestAnimationFrame(tick);
+  }
+  $("play").onclick = () => {
+    if (playing) return pause();
+    if (t >= result.summary.duration) render(0);
+    playing = true;
+    playLabel();
+    elapsed = 0;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  $("seek").oninput = (e) => jump(+e.target.value);
+  for (const b of all("[data-jump]"))
+    b.onclick = () => {
+      const times = result.events.map((e) => e.t);
+      const cmd = b.dataset.jump;
+      jump(
+        cmd === "back"
+          ? times.filter((v) => v < t).at(-1) || 0
+          : cmd === "next"
+            ? (times.find((v) => v > t) ?? result.summary.duration)
+            : 0,
+      );
+    };
+  for (const list of all(".events"))
+    list.onclick = (e) => {
+      const row = e.target.closest("[data-at]");
+      if (row) inspect(+row.dataset.at);
+    };
+  document.addEventListener("keydown", (e) => {
+    if (
+      active() !== "deck" ||
+      $("guide").open ||
+      e.altKey ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.target.closest("select,input,button")
+    )
+      return;
+    if (!["Space", "ArrowRight", "ArrowLeft"].includes(e.code)) return;
+    e.preventDefault();
+    if (e.code === "Space") $("play").click();
+    else jump(t + (e.code === "ArrowLeft" ? -1 : 1));
+  });
+  $("camera").onchange = (e) => scene.control(e.target.value);
+  all("[data-view]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const v = b.dataset.view;
+        if (v === "home") $("camera").value = "home";
+        if (v === "paths") b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+        scene.control(v);
+      }),
+  );
+  const readout = (label, val) => '<div class="num"><small>' + label + "</small>" + val + "</div>";
+  function render(when) {
+    t = Dynamics.clamp(when, 0, result.summary.duration);
+    const f = result.history[t],
+      p = result.plan;
+    $("seek").value = t;
+    $("time").textContent = "T+" + clock(t);
+    $("sun").textContent = f.light ? "☼ Sunlit" : "◐ Eclipse";
+    $("collection").textContent = f.collecting
+      ? "● Stereo active"
+      : f.science >= p.dwell
+        ? "Survey complete"
+        : "Stereo idle";
+    $("collection").className = f.collecting ? "good" : "";
+    $("liveMetrics").innerHTML =
+      metric("Baseline", f.separation.toFixed(2), "m") +
+      metric("Observation", f.science, "/ " + p.dwell + " s");
+    $("deputies").innerHTML = f.craft
+      .map(
+        (v, i) =>
+          '<div class="deputy ' +
+          tone(i) +
+          '"><div class="row"><h3>' +
+          T.vehicles[i] +
+          '</h3><small>2U</small><span class="phase">' +
+          v.mode +
+          '</span></div><div class="readouts">' +
+          readout("Port range", unit(v.portRange, 3, "m")) +
+          readout("Speed", unit(v.speed, 3, "m/s")) +
+          readout("Δv used", unit(v.dv, 3, "m/s")) +
+          '</div><div class="battery ' +
+          (v.charge <= p.reserve ? "bad" : "") +
+          '"><span>Battery</span><div class="meter"><i style="width:' +
+          v.charge +
+          '%"></i></div>' +
+          v.charge.toFixed(1) +
+          "%</div></div>",
+      )
+      .join("");
+    const current = result.events.filter((e) => e.t <= t);
+    if ($("log").dataset.rows !== String(current.length)) {
+      $("log").innerHTML = events(current.reverse());
+      $("log").dataset.rows = current.length;
+      $("log").scrollTop = 0;
+    }
+    scene.paint(result, t);
+  }
+  // Inputs are generated from the same field definitions used by the simulator.
+  const specs = [
+    ["01", "Orbit & geometry", 0, 4],
+    ["02", "Recovery sequence", 4, 7],
+    ["03", "Vehicle & power", 7, 13],
+    ["04", "Uncertainty & faults", 13, 17],
+  ];
+  const descriptions = {
+    none: "Position noise changes each second. Calibration error and thrust gain stay fixed through each trial.",
+    dropout:
+      "Nova holds for 30 seconds, starting 15 seconds before the approach gate. Its local clock pauses.",
+    offset:
+      "At the approach gate Nova develops a 120 mm radial camera bias. Capture uses its true position.",
+    weak: "When Aster starts its return, its thrust falls to 12% of the realized value.",
+    shade:
+      "The solar arrays provide no power for either deputy, even during sunlit portions of the orbit.",
+  };
+  $("groups").innerHTML = specs
+    .map(
+      ([n, label, a, b]) =>
+        '<article class="panel"><h2><span class="amber">' +
+        n +
+        "</span>" +
+        label +
+        "</h2>" +
+        T.fields
+          .slice(a, b)
+          .map(
+            ([key, name, u, lo, hi, step]) =>
+              "<label>" +
+              name +
+              (u ? " (" + u + ")" : "") +
+              '<input name="' +
+              key +
+              '" id="p-' +
+              key +
+              '" type="number" required min="' +
+              lo +
+              '" max="' +
+              hi +
+              '" step="' +
+              (step === 1 ? 1 : "any") +
+              '"></label>',
+          )
+          .join("") +
+        (a === 4
+          ? "<p>Return spacing delays Nova’s departure from the survey station. Each deputy checks its position and speed at a gate 2 m from the carrier center.</p>"
+          : "") +
+        (a === 13
+          ? '<label class="wide">Fault injection<select id="fault">' +
+            Object.entries(T.faults)
+              .map(([id, txt]) => option(id, txt))
+              .join("") +
+            '</select></label><p id="faultText"></p>'
+          : "") +
+        "</article>",
+    )
+    .join("");
+  $("fault").onchange = () => ($("faultText").textContent = descriptions[$("fault").value]);
+  function populate() {
+    for (const [key] of T.fields) $("p-" + key).value = result.plan[key];
+    $("fault").value = result.plan.fault;
+    $("fault").onchange();
+  }
+  $("undo").onclick = populate;
+  $("editor").onsubmit = (e) => {
+    e.preventDefault();
+    const p = { fault: $("fault").value };
+    for (const [key] of T.fields) p[key] = $("p-" + key).valueAsNumber;
+    load(p, "Custom plan", 0);
+  };
+  function download(file, data, kind) {
+    const a = document.createElement("a"),
+      url = URL.createObjectURL(new Blob([data], { type: kind }));
+    a.href = url;
+    a.download = file;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+  $("export").onclick = () =>
+    download("Tandem-" + result.plan.seed + ".json", X.serialize(result.plan), "application/json");
+  $("import").onclick = () => {
+    pause();
+    $("file").click();
+  };
+  $("file").onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 65536) throw Error("Mission files must be under 64 KB.");
+      load(X.parse(await file.text()), "Imported plan", 0);
+    } catch (err) {
+      note("Import failed. " + err.message);
+    }
+    e.target.value = "";
+  };
+  $("telemetryCSV").onclick = () =>
+    download("Flight-" + result.plan.seed + ".csv", X.csv(X.telemetry(result)), "text/csv");
+  $("print").onclick = () => {
+    const box = $("reviewPlan"),
+      before = box.open;
+    box.open = true;
+    window.addEventListener("afterprint", () => (box.open = before), { once: true });
+    window.print();
+  };
+  const variables = {
+    portRange: ["Port range", "m"],
+    speed: ["Speed", "m/s"],
+    error: ["Tracking error", "m"],
+    dv: ["Δv used", "m/s"],
+    charge: ["Battery", "%"],
+    effort: ["Thrust request", "%"],
+  };
+  $("variable").innerHTML = Object.entries(variables)
+    .map(([key, [label, unit]]) => option(key, label + " (" + unit + ")"))
+    .join("");
+  $("variable").onchange = plot;
+  function plot() {
+    const key = $("variable").value,
+      h = result.history,
+      W = Math.max(310, $("plot").clientWidth - 22),
+      H = 225,
+      x0 = 59,
+      y0 = 12,
+      w = W - x0 - 18,
+      height = H - 43;
+    const max = Math.max(0.001, ...h.flatMap((f) => f.craft.map((v) => v[key]))) * 1.06;
+    let min = key === "charge" ? Math.max(0, Math.floor(result.summary.minCharge) - 1) : 0;
+    const x = (t) => x0 + (w * t) / (h.length - 1),
+      y = (v) => y0 + (height * (max - v)) / (max - min);
+    let svg =
+      '<svg role="img" aria-label="' +
+      variables[key][0] +
+      ' for both deputies over mission time" viewBox="0 0 ' +
+      W +
+      " " +
+      H +
+      '"><g fill="var(--muted)" font-family="monospace" font-size="11">';
+    for (let i = 0; i <= 4; i++) {
+      const v = min + ((max - min) * i) / 4,
+        time = Math.round(((h.length - 1) * i) / 4);
+      svg +=
+        '<path stroke="var(--edge)" d="M' +
+        x0 +
+        " " +
+        y(v) +
+        "h" +
+        w +
+        '"/><text x="' +
+        (x0 - 9) +
+        '" text-anchor="end" y="' +
+        (y(v) + 4) +
+        '">' +
+        Number(v.toPrecision(3)) +
+        '</text><text x="' +
+        x(time) +
+        '" text-anchor="middle" y="' +
+        (H - 5) +
+        '">' +
+        clock(time) +
+        "</text>";
+    }
+    for (const id of [0, 1])
+      svg +=
+        '<polyline fill="none" stroke="var(' +
+        (id ? "--hot" : "--ice") +
+        ')" stroke-width="1.9" ' +
+        (id ? 'stroke-dasharray="5 3"' : "") +
+        ' points="' +
+        h.map((f) => x(f.t).toFixed(2) + "," + y(f.craft[id][key]).toFixed(2)).join(" ") +
+        '"/>';
+    $("plot").innerHTML = svg + "</g></svg>";
+    const el = $("plot").querySelector("svg");
+    el.onclick = (e) => {
+      const rect = el.getBoundingClientRect();
+      inspect(Math.round(((((e.clientX - rect.left) * W) / rect.width - x0) / w) * (h.length - 1)));
+    };
+  }
+  new ResizeObserver(() => {
+    if (active() === "review") plot();
+  }).observe($("plot"));
+  const pair = (key, v) => "<div><dt>" + key + "</dt><dd>" + v + "</dd></div>";
+  function report() {
+    const { summary: s, plan: p } = result;
+    $("verdict").textContent =
+      (s.success ? "Mission achieved. " : "Objective missed. ") +
+      "The goal is to recover both deputies and collect at least " +
+      Math.ceil(0.9 * p.dwell) +
+      " seconds of stereo observations.";
+    $("score").innerHTML =
+      metric("Docked", s.recovered, "/ 2") +
+      metric("Survey", s.coverage.toFixed(1), "%") +
+      metric("Fleet Δv", s.totalDv.toFixed(3), "m/s") +
+      metric("Elapsed", clock(s.duration));
+    $("reports").innerHTML = s.craft
+      .map((v, i) => {
+        const a = v.attempt;
+        return (
+          '<article class="panel"><h3 class="' +
+          tone(i) +
+          '">' +
+          v.name +
+          " · " +
+          v.mode +
+          "</h3><p>" +
+          (v.reason || "Latched within 50 mm and 25 mm/s.") +
+          "</p><dl>" +
+          pair("End of control", clock(v.finish)) +
+          pair("Last capture range", a ? unit(a.range * 1000, 1, "mm") : "No attempt") +
+          pair("Speed at attempt", a ? unit(a.speed * 1000, 1, "mm/s") : "—") +
+          pair("Δv used", unit(v.dv, 3, "m/s")) +
+          pair("Lowest charge", unit(v.low, 1, "%")) +
+          pair("Thrust limited", v.limited + " s") +
+          pair("Hold time", v.delay + " s") +
+          "</dl></article>"
+        );
+      })
+      .join("");
+    $("allEvents").innerHTML = events(result.events);
+    $("inputs").innerHTML =
+      T.fields.map(([k, label, u]) => "<div>" + label + "<b>" + p[k] + " " + u + "</b></div>").join("") +
+      "<div>Fault<b>" +
+      T.faults[p.fault] +
+      "</b></div>";
+  }
+  // Keep the full experiment even when a single seeded trial is open for replay.
+  let batch = null;
+  const pct = (v) => (100 * v).toFixed(1) + "%";
+  function table() {
+    const out = batch.rows
+      .map((r, i) => {
+        if ($("failed").checked && r.success) return "";
+        return (
+          "<tr><td>" +
+          (i + 1) +
+          "</td><td>" +
+          r.seed +
+          '</td><td class="' +
+          (r.success ? "good" : "bad") +
+          '">' +
+          r.outcome +
+          "</td><td>" +
+          r.docked +
+          "/2</td><td>" +
+          r.science_s +
+          " s</td><td>" +
+          unit(r.total_dv_m_s, 3, "m/s") +
+          "</td><td>" +
+          unit(r.max_calibration_mm, 1, "mm") +
+          '</td><td><button class="link" data-trial="' +
+          i +
+          '">Replay →</button></td></tr>'
+        );
+      })
+      .join("");
+    $("trials").innerHTML = out || '<tr><td colspan="8">No missed missions in this sample.</td></tr>';
+  }
+  $("failed").onchange = table;
+  $("trials").onclick = (e) => {
+    const btn = e.target.closest("[data-trial]");
+    if (!btn) return;
+    const index = Number(btn.dataset.trial);
+    const plan = X.planFor(batch.selected.plan, index);
+    load(plan, "Trial " + (index + 1), 0, true);
+    const anomaly = result.events.find((e) => e.kind === "bad");
+    jump(anomaly?.t ?? Math.min(plan.outbound, result.summary.duration));
+  };
+  $("trialsCSV").onclick = () =>
+    download(
+      "Trials-" + batch.plan.seed + ".csv",
+      X.csv(batch.bands.flatMap((b) => b.rows.map((row) => ({ sigma_mm: b.plan.bias, ...row })))),
+      "text/csv",
+    );
+  function finishBatch() {
+    if (!batch) return;
+    batch.running = false;
+    $("bar").hidden = true;
+    $("startBatch").textContent = "Run trials";
+    $("progress").textContent =
+      batch.name +
+      " · Initial seed " +
+      batch.plan.seed +
+      " · " +
+      batch.completed +
+      " trials" +
+      (batch.completed < batch.total ? " (stopped early)" : "");
+    const choices = batch.bands.filter((b) => b.rows.length);
+    if (!choices.length) return;
+    $("sweep").hidden = !batch.sweep;
+    $("bands").innerHTML = choices
+      .map((band, i) => {
+        const s = X.summarize(band.rows);
+        return (
+          '<button data-band="' +
+          i +
+          '"><b>' +
+          band.plan.bias +
+          ' mm</b><span class="meter"><i style="width:' +
+          pct(s.rate) +
+          '"></i></span><span>' +
+          pct(s.rate) +
+          "</span><span>" +
+          s.passed +
+          " / " +
+          s.n +
+          "</span></button>"
+        );
+      })
+      .join("");
+    selectBand(
+      Math.max(
+        0,
+        choices.findIndex((b) => b.plan.bias === batch.plan.bias),
+      ),
+    );
+  }
+  $("bands").onclick = (e) => {
+    const b = e.target.closest("[data-band]");
+    if (b) selectBand(+b.dataset.band);
+  };
+  function selectBand(index) {
+    for (const b of all("[data-band]")) b.setAttribute("aria-pressed", Number(b.dataset.band) === index);
+    batch.selected = batch.bands[index];
+    batch.rows = batch.selected.rows;
+    const s = X.summarize(batch.rows);
+    $("stats").innerHTML =
+      '<div class="metrics">' +
+      metric("Success", pct(s.rate)) +
+      metric("Passed", s.passed, "/ " + s.n) +
+      metric("Median Δv", s.p50.toFixed(2), "m/s") +
+      metric("95th pct. Δv", s.p95.toFixed(2), "m/s") +
+      "</div><p>95% Wilson interval for simulated success is " +
+      pct(s.lower) +
+      " to " +
+      pct(s.upper) +
+      ". This describes sampling uncertainty under the chosen model.</p><p>" +
+      Object.entries(s.counts)
+        .map(([k, v]) => k + " (" + v + ")")
+        .join(" · ") +
+      "</p>";
+    $("results").hidden = false;
+    table();
+  }
+  function clearBatch() {
+    batch = null;
+    $("sweep").hidden = true;
+    $("bar").hidden = true;
+    $("stats").replaceChildren();
+    $("results").hidden = true;
+    $("startBatch").textContent = "Run trials";
+    $("progress").textContent = "Ready to test the active mission.";
+  }
+  $("experiment").onchange = () => {
+    for (const opt of $("count").options)
+      opt.textContent = opt.value + ($("experiment").value === "sweep" ? " per setting" : " trials");
+  };
+  $("startBatch").onclick = () => {
+    if (batch?.running) {
+      finishBatch();
+      return;
+    }
+    clearBatch();
+    const sweep = $("experiment").value === "sweep";
+    const bands = X.settings(result.plan, sweep).map((plan) => ({ plan, rows: [] }));
+    const count = +$("count").value;
+    const job = (batch = {
+      plan: result.plan,
+      name: scenario,
+      count,
+      running: true,
+      sweep,
+      bands,
+      total: count * bands.length,
+      completed: 0,
+    });
+    $("failed").checked = false;
+    $("startBatch").textContent = "Stop trials";
+    $("bar").hidden = false;
+    $("bar").max = job.total;
+    $("bar").value = 0;
+    function step() {
+      if (batch !== job || !job.running) return;
+      const start = performance.now();
+      do {
+        const group = job.bands[Math.floor(job.completed / job.count)];
+        group.rows.push(X.assess(X.planFor(group.plan, group.rows.length)));
+        job.completed++;
+      } while (job.completed < job.total && performance.now() - start < 22);
+      $("progress").textContent = "Running " + job.completed + " of " + job.total + " trials…";
+      $("bar").value = job.completed;
+      if (job.completed >= job.total) finishBatch();
+      else setTimeout(step, 0);
+    }
+    step();
+  };
+  function load(plan, name, when, retain = false) {
+    const sim = T.simulate(plan);
+    note("");
+    pause();
+    result = sim;
+    scenario = name;
+    if (!retain) clearBatch();
+    const custom = !Object.hasOwn(T.presets, name);
+    $("presets").innerHTML =
+      (custom ? option("", name) : "") +
+      Object.keys(T.presets)
+        .map((k) => option(k, k))
+        .join("");
+    $("presets").value = custom ? "" : name;
+    $("orbit").innerHTML = [
+      plan.altitude + " km LEO",
+      (sim.orbital.period / 60).toFixed(1) + " min orbit",
+      plan.span + " m span",
+      "Seed " + plan.seed,
+    ]
+      .map((v) => "<span>" + v + "</span>")
+      .join("");
+    $("total").textContent = " / " + clock(result.summary.duration);
+    $("seek").max = result.summary.duration;
+    delete $("log").dataset.rows;
+    scene.reset();
+    $("camera").value = "home";
+    populate();
+    lanes();
+    report();
+    t = when;
+    switchTo("deck");
+  }
+  $("presets").onchange = (e) => {
+    const name = e.target.value;
+    if (name) load(T.presets[name], name, 0);
+  };
+  load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
+})();
