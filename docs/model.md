@@ -1,0 +1,73 @@
+# Model, units and limits
+
+Tandem is a deterministic teaching model for testing mission logic. The physical parameters, thresholds and vehicle names are illustrative. The only inputs are the selected plan and a pseudorandom seed. No recorded trajectories or telemetry are used.
+
+## Coordinate frame and propagation
+
+Kestrel follows a circular Earth orbit. Position is relative to its center in metres. The right-handed rotating frame uses outward radial x, forward along-track y and orbit normal z. Time is in seconds. The circular mean motion is n = √(μ/r³), with μ = 3.98600435507 × 10¹⁴ m³/s² and r = 6,371,000 m plus altitude in metres. One revolution takes 2π/n seconds.
+
+The linear Hill–Clohessy–Wiltshire equations with acceleration in this frame are
+
+```math
+\begin{aligned}
+\ddot{x} &= 3n^2x + 2n\dot{y} + a_x \\
+\ddot{y} &= -2n\dot{x} + a_y \\
+\ddot{z} &= -n^2z + a_z .
+\end{aligned}
+```
+
+[The transition function](../src/dynamics.js) evaluates the closed-form response to a constant control acceleration over a one-second interval. The implementation uses twice the squared sine of the half angle to evaluate one minus cosine. The analytic step is exact for the linear model and held input. The sampled controller, thresholds and event times have one-second resolution.
+
+[Physics tests](../tests/physics.test.js) check the zero-time limit, step composition, free oscillation, a conserved integral, controller saturation and agreement with a separate fourth-order Runge–Kutta integration under nonzero acceleration. These check implementation consistency. They cannot validate the assumed hardware.
+
+## Targets and guidance
+
+Each deputy starts at rest at an assigned port on the y axis, 0.2 m from the carrier center. Aster uses the positive side and Nova the negative side. Their survey targets are opposite ends of a line of length B. The unit direction toward Aster is (0.24, √(1 − 0.24² − 0.21²), 0.21). The survey phase ends first for Aster. Nova waits an additional return spacing interval.
+
+Each transfer follows the quintic blend 10u³ − 15u⁴ + 6u⁵, with u the fraction of leg time. Reference position, velocity and acceleration are continuous at scheduled leg boundaries. During a hold or retreat, the reference is reset at the current position. The actual velocity remains continuous until latch or idealized parking.
+
+Guidance cancels the HCW drift at the reference state and adds reference acceleration, position error times 0.012 s⁻² and velocity error times 0.205 s⁻¹. Position sensing includes bias and noise. Velocity is assumed exact. The commanded vector is limited by nominal thrust divided by mass, then multiplied by the realized thrust gain and any fault factor. This permits a positive gain error to exceed nominal thrust. The final impulse is capped by remaining Δv. Fleet Δv is the sum of both accumulated acceleration magnitudes integrated over time. It is a comparison metric, not a fuel mass.
+
+## Decision rules
+
+| Event | Condition | Model action |
+| --- | --- | --- |
+| Collect observations | Both in Survey, each tracking error below 0.5 m, baseline error below 1 m | Count one second for the next interval |
+| Approach gate | Within 0.18 m of the assigned ±2 m along-track point, speed at most 0.05 m/s at the scheduled check | Begin final leg, otherwise request retreat |
+| Capture | True port distance at most 0.05 m and total relative speed at most 0.025 m/s | Save pre-latch readings and set the state to the attached port |
+| Capture timeout | Initial capture check and the following 45 seconds all fail | Request retreat |
+| Port-plane violation | After deployment plus 5 seconds, signed along-track position falls below 0.18 m | Request retreat |
+| Reserve or Δv threshold | Battery at or below reserve or Δv budget spent | Request retreat if resources permit |
+| End of retreat | 100 seconds elapsed, battery empty or maneuver budget spent | Park if within 0.25 m of the assigned ±5 m target with speed below 0.05 m/s, otherwise coast uncontrolled |
+| Mission success | Two docked vehicles and at least 90% of the specified observation time | Record a pass |
+
+The decision rules have access to simulated truth. In the biased camera case this represents an independent check on the controller. A real vehicle would need a validated means of measuring the relevant state. No independent sensor hardware is modeled.
+
+## Energy and faults
+
+Each deputy has an illustrative 8 Wh battery. Nominal supply is 7.6 W in sunlight. Demand is 3.8 W plus 3 W in Survey and up to 8.5 W proportional to commanded throttle. A cylindrical shadow at zero solar beta angle gives eclipse fraction asin(R/r)/π centered at 180° of orbital phase. The Earth artwork is decorative and does not encode geography or illumination.
+
+Battery reserve triggers a retreat. Charge can keep falling during that maneuver. Docked and parked states are held, with any continued station-keeping or bus loads omitted. After loss of control, unforced motion continues while the other deputy is active. Charge, tracking error and available impulse accounting stop at the terminal state.
+
+- **Lost contact** pauses Nova's local trajectory clock for 30 seconds beginning 15 seconds before the gate. A local controller holds the entry position.
+- **Biased camera** adds 0.12 m of radial measurement error at Nova's gate. It persists through retreat.
+- **Weak actuator** scales Aster's realized acceleration by 0.12 beginning at return.
+- **Power shortage** disables both arrays throughout the flight.
+
+## Uncertainty and statistics
+
+A seeded 32-bit linear congruential generator and Box–Muller transform generate repeatable Gaussian draws. The two streams start 105013 seed units apart. Each deputy samples a fixed 3D calibration offset with independent axis draws, a constant gain clipped to [0.4, 1.5], and independent position errors for each controlled second. The integer seed of zero-based trial i is 1 + ((seed − 1 + 7919i) mod 999999).
+
+The calibration sweep reuses a seed at the same row index for every setting, so the noise realizations are paired until an early termination changes the length of a run. The reported Wilson bounds are per-setting approximations for a binomial proportion under the input model. They do not account for systematic model error, dependence between paired settings or multiple comparisons. Δv percentiles use nearest rank and include failed runs, which may finish early.
+
+## Interpretation and omissions
+
+Spacecraft meshes are enlarged independently of the grid. In close formation the display suppresses overlapping meshes. The wide-screen port inset projects the true miss onto the radial–normal plane. Positive axial distance is outward from the assigned port. The ring alone cannot establish capture. The numerical range and velocity checks use all three axes.
+
+The simulation omits differential drag, gravity harmonics, third-body effects, orbit-estimation errors, attitude, plume effects, actuator dynamics, thermal effects, detailed communications, finite-size collision detection, capture dynamics, image quality and mechanical packaging. The stereo time is a geometric proxy. A commanded retreat is not guaranteed to clear obstacles. This project cannot establish vehicle feasibility or support real operations.
+
+## Further reading
+
+- [MIT OpenCourseWare, Astrodynamics, lecture 26](https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/e4f0632a9f1c98f7e9b25492e1a30eb1_lec_26.pdf) covers the relative-motion equations.
+- [JPL Solar System Dynamics, astrodynamic parameters](https://ssd.jpl.nasa.gov/astro_par.html) lists Earth's gravitational parameter.
+- [NASA CubeSat Proximity Operations Demonstration](https://www.nasa.gov/smallspacecraft/cpod-project/) provides real-world mission context. Tandem is an independent educational concept.
