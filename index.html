@@ -4,8 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090e15" />
-    <title>Tandem · CubeSat Mission Studio</title>
+    <title>Tandem 2 · CubeSat Mission Studio</title>
     <link rel="stylesheet" href="src/style.css" />
+    <link rel="stylesheet" href="src/studio.css" />
   </head>
   <body>
     <header>
@@ -18,11 +19,15 @@
               <circle cx="40" cy="17" r="4" fill="currentColor" />
             </g>
             <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
-          ><b>TANDEM</b>
+          ><b>TANDEM</b><small class="release">02</small>
         </div>
         <nav aria-label="Workspace">
           <button data-tab="deck" data-icon="deck">Flight deck</button>
           <button data-tab="plan" data-icon="sliders">Mission plan</button>
+          <button data-tab="pilot" data-icon="pilot">Docking</button>
+          <button data-tab="ground" data-icon="globe">Ground</button>
+          <button data-tab="systems" data-icon="pulse">Systems</button>
+          <button data-tab="design" data-icon="grid">Design lab</button>
           <button data-tab="batch" data-icon="bars">Stress test</button>
           <button data-tab="review" data-icon="report">Review</button>
         </nav>
@@ -43,15 +48,29 @@
           <select id="presets"></select>
         </div>
         <div id="orbit" class="tags"></div>
+        <button id="archive" data-icon="archive">Missions</button>
         <button class="edit" data-go="plan" data-icon="sliders">Edit plan</button>
       </section>
       <div role="alert" id="error" hidden></div>
+      <article hidden id="exercise" class="panel">
+        <div class="row wrap">
+          <h2 id="assignment"></h2>
+          <button id="hintTask">Hint</button><button id="resetTask">Restart</button
+          ><button id="nextTask" class="primary">Next</button><button id="endTask">End challenge</button>
+        </div>
+        <p id="taskGoal"></p>
+        <div id="taskChecks" class="row wrap" role="status"></div>
+        <p id="taskHint" hidden></p>
+        <div id="taskWarning" class="amber"></div>
+      </article>
       <section id="deck" class="tab">
+        <div class="ribbon" id="ribbon"></div>
         <div class="split">
           <div class="stack">
             <article class="viewer">
               <div class="strip">
                 <h2><i class="live"></i>Formation view</h2>
+                <button id="inject" class="command" data-icon="pulse">Command</button>
                 <div class="toolbar">
                   <select id="camera" aria-label="Camera">
                     <option value="home">Free orbit</option>
@@ -140,12 +159,290 @@
               ><button type="submit" class="primary" data-icon="play">Run mission</button>
             </div>
           </div>
+          <div id="timelinePlan" class="inset"></div>
           <div id="groups"></div>
+          <div class="barfoot">
+            <span class="muted">Commands stay on the same mission clock when leg times change.</span
+            ><button class="primary" type="submit">Run mission</button>
+          </div>
           <p>
             Edits take effect when you run the mission. Saving a plan exports the last simulation.
             Selecting another scenario replaces pending edits.
           </p>
         </form>
+      </section>
+      <section id="pilot" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Docking trainer</h1>
+            <p>
+              Practice final approach from the gate. The exercise has its own clock and leaves the mission
+              unchanged.
+            </p>
+          </div>
+          <div class="row">
+            <select id="pilotWho" aria-label="Trainee">
+              <option value="0">Aster · A</option>
+              <option value="1">Nova · B</option>
+            </select>
+            <select id="lesson" aria-label="Starting position">
+              <option value="standard">Offset approach</option>
+              <option value="drift">Lateral drift</option>
+              <option value="flight">Use flight at gate</option>
+            </select>
+          </div>
+        </div>
+        <div class="split">
+          <div class="stack">
+            <article>
+              <div class="strip">
+                <select id="trainingView" aria-label="Training camera">
+                  <option value="scope">Port alignment</option>
+                  <option value="external">Exterior view</option>
+                  <option value="top">Top view</option></select
+                ><span id="pilotStatus" class="kicker" role="status"></span>
+              </div>
+              <div class="simView">
+                <canvas hidden id="exterior" aria-label="Exterior practice camera"></canvas
+                ><canvas id="port" aria-label="Projected port alignment display"></canvas>
+              </div>
+              <div class="strip wrap">
+                <div class="row">
+                  <button id="fly" class="primary">Start</button><button id="newAttempt">Reset</button
+                  ><button id="pAbort">Abort</button>
+                </div>
+                <div class="row">
+                  <select id="pSpeed" aria-label="Training speed">
+                    <option value="1">1×</option>
+                    <option value="2">2×</option>
+                    <option value="5" selected>5×</option>
+                    <option value="10">10×</option></select
+                  ><button id="flightCSV" data-icon="down">Trace CSV</button>
+                </div>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Instructor</h2>
+              <p id="cameraNote" hidden>
+                Drag to rotate. The other satellite stays attached as a reference in this exercise.
+              </p>
+              <p id="instructor"></p>
+              <p>
+                Keep the dot inside the 50 mm ring, bring the full distance within 50 mm and reduce speed
+                to 25 mm/s or less for 3 seconds. Practice covers translation only. Main flight attitude,
+                latch faults and dwell are separate.
+              </p>
+            </article>
+          </div>
+          <div class="stack">
+            <article>
+              <div class="strip">
+                <h2>Flight controls</h2>
+                <select id="steering" aria-label="Control mode">
+                  <option value="auto">Autopilot</option>
+                  <option value="assist">Assisted</option>
+                  <option value="manual">Manual</option>
+                  <option value="brake">Brake</option>
+                </select>
+              </div>
+              <div class="panel">
+                <div class="pad">
+                  <button data-key="w">W ↑</button><button data-key="a">A ←</button
+                  ><button data-key="s">S ↓</button><button data-key="d">D →</button>
+                  <button data-key="q">Q · Close</button><button data-key="e">E · Back</button
+                  ><button id="brake">Space · Brake</button>
+                </div>
+                <p id="pilotHelp"></p>
+              </div>
+            </article>
+            <article class="panel">
+              <h2>Approach telemetry</h2>
+              <dl id="pilotRead"></dl>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="ground" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Ground network</h1>
+            <p>
+              Explore the carrier’s subpoint, upcoming station access and the path of the survey data.
+            </p>
+          </div>
+          <div class="row">
+            <button id="tracking">Follow</button><button id="mapToggle">Flat map</button
+            ><button id="linkCSV" data-icon="down">Link CSV</button>
+          </div>
+        </div>
+        <div class="split">
+          <div class="stack">
+            <article>
+              <div class="planet">
+                <canvas
+                  id="earth"
+                  aria-label="Earth, carrier ground track and receiver locations"
+                ></canvas>
+              </div>
+              <div class="strip wrap">
+                <button id="orbitPlay">Play</button
+                ><input
+                  type="range"
+                  id="groundTime"
+                  min="0"
+                  value="0"
+                  aria-label="Forecast time"
+                /><select id="orbitRate" aria-label="Forecast speed">
+                  <option value="10">10×</option>
+                  <option value="60" selected>60×</option>
+                  <option value="240">240×</option></select
+                ><button id="sync">Mission time</button>
+              </div>
+            </article>
+            <div class="metrics wideStats" id="groundKPIs"></div>
+          </div>
+          <div class="stack">
+            <article class="panel">
+              <h2>Station contact</h2>
+              <dl id="contact"></dl>
+              <p id="groundHint"></p>
+            </article>
+            <article class="panel">
+              <h2>Station configuration</h2>
+              <p>
+                Use an illustrative city location or enter coordinates in Mission plan. Drag the globe to
+                rotate.
+              </p>
+              <div class="row wrap">
+                <select id="sites" aria-label="Primary station"></select
+                ><button id="applySite">Set primary</button>
+              </div>
+              <label class="check"><input type="checkbox" id="useFleet" /> Include other stations</label>
+              <button data-go="plan" class="link">Edit orbit and radio →</button>
+            </article>
+          </div>
+        </div>
+        <article class="extra">
+          <div class="strip wrap">
+            <h2>Contact forecast</h2>
+            <div class="row">
+              <select id="hours" aria-label="Forecast duration">
+                <option value="6">6 hours</option>
+                <option value="12">12 hours</option>
+                <option value="24">24 hours</option></select
+              ><button id="passCSV" data-icon="down">Passes CSV</button>
+            </div>
+          </div>
+          <p class="inset">
+            Windows use the simulated orbit and a rotating spherical Earth. Each capacity assumes
+            exclusive access. Selecting a pass moves the globe to its peak.
+          </p>
+          <div id="passes" class="scroll"></div>
+        </article>
+      </section>
+      <section id="systems" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Spacecraft systems</h1>
+            <p>
+              Inspect energy balance, thermal limits, pointing, data return and recorded commands at each
+              second.
+            </p>
+          </div>
+          <div class="row">
+            <button id="sysCommand" data-icon="pulse">Command</button
+            ><button id="sysJump">Open in deck →</button>
+          </div>
+        </div>
+        <article class="strip wrap">
+          <b id="sysTime"></b
+          ><input id="sysRange" type="range" min="0" value="0" aria-label="Systems time" /><select
+            id="sysMetric"
+            aria-label="Systems variable"
+          ></select>
+        </article>
+        <div id="sysCharts"></div>
+        <div id="sysCards" class="duo"></div>
+        <article class="extra">
+          <div class="strip wrap">
+            <h2>Flight recorder</h2>
+            <div class="row wrap">
+              <select id="filterWho" aria-label="Filter vehicle">
+                <option value="">All vehicles</option>
+                <option>Aster</option>
+                <option>Nova</option></select
+              ><select id="filterMode" aria-label="Filter mode"></select
+              ><button id="filtered" data-icon="down">CSV</button>
+            </div>
+          </div>
+          <div class="scroll" id="records"></div>
+          <div class="strip">
+            <button id="prevRows">Previous</button><small id="rowCount"></small
+            ><button id="nextRows">Next</button>
+          </div>
+        </article>
+      </section>
+      <section id="design" class="tab" hidden>
+        <div class="heading">
+          <div>
+            <h1>Design lab</h1>
+            <p>
+              Test two variables against the same seeds. Apply a candidate, then compare the new flight
+              with the original.
+            </p>
+          </div>
+          <button id="tradeExport" data-icon="down">Study CSV</button>
+        </div>
+        <article class="strip wrap" id="axes">
+          <label
+            >Columns
+            <select id="axisX"></select></label
+          ><label
+            >Rows
+            <select id="axisY"></select
+          ></label>
+          <select id="dimension" aria-label="Grid dimensions">
+            <option value="3">3 × 3</option>
+            <option value="5" selected>5 × 5</option>
+            <option value="7">7 × 7</option>
+          </select>
+          <select id="repeats" aria-label="Replications">
+            <option value="3">3 per cell</option>
+            <option value="10" selected>10 per cell</option>
+            <option value="25">25 per cell</option>
+          </select>
+          <button id="tradeRun" class="primary">Run study</button>
+        </article>
+        <div class="split extra">
+          <article class="panel">
+            <div class="row wrap">
+              <h2 id="studyTitle">Design space</h2>
+              <select id="target" aria-label="Study metric">
+                <option value="rate">Success</option>
+                <option value="dv">Fleet Δv</option>
+                <option value="time">Duration</option>
+                <option value="science">Survey time</option>
+              </select>
+            </div>
+            <p id="studyStatus" role="status"></p>
+            <progress hidden id="studyProgress"></progress>
+            <div class="scroll"><div id="heat"></div></div>
+            <p>
+              ★ marks a non-dominated design across success, survey time, duration and Δv. Cost and time
+              averages use successful trials only.
+            </p>
+          </article>
+          <article class="panel" id="candidate"></article>
+        </div>
+        <article class="extra">
+          <div class="strip wrap">
+            <h2>Flight comparison</h2>
+            <div class="row">
+              <button id="pinBase">Pin current</button><button id="selectBase">Saved missions</button>
+            </div>
+          </div>
+          <div id="compare"></div>
+        </article>
       </section>
       <section id="batch" class="tab" hidden>
         <div class="heading">
@@ -244,6 +541,17 @@
             <div id="allEvents" class="events"></div>
           </article>
         </div>
+        <article class="extra">
+          <div class="strip wrap">
+            <h2>Engineering checks</h2>
+            <button data-icon="down" id="dossier">Mission report JSON</button>
+          </div>
+          <div id="verifications"></div>
+          <p class="inset">
+            These engineering checks complement the primary docking and survey objectives. Data delivery
+            is evaluated at the end of the flight.
+          </p>
+        </article>
         <details id="reviewPlan">
           <summary>Simulation inputs</summary>
           <div id="inputs"></div>
@@ -254,6 +562,65 @@
         ><span>Educational simulation · No flight data</span>
       </footer>
     </main>
+    <dialog id="commands">
+      <div class="strip">
+        <h2>Command console</h2>
+        <button data-close="commands">Close</button>
+      </div>
+      <form class="panel" id="schedule">
+        <p>Branch the active simulation at any second. Changes also update the review and exports.</p>
+        <div class="duo">
+          <label
+            >Vehicle<select id="cmdId">
+              <option value="0">Aster</option>
+              <option value="1">Nova</option>
+            </select></label
+          >
+          <label
+            >Mission second<input id="cmdAt" required type="number" min="0" max="3600" step="1"
+          /></label>
+        </div>
+        <label>Action<select id="cmd"></select></label>
+        <p id="cmdDesc"></p>
+        <div class="row wrap">
+          <button class="primary" type="submit">Apply and replay</button
+          ><button id="clearOps" type="button">Clear timeline</button>
+        </div>
+        <p id="cmdError" role="alert"></p>
+        <h3>Command timeline</h3>
+        <div id="timelineOps"></div>
+      </form>
+    </dialog>
+    <dialog id="saved">
+      <div class="strip">
+        <h2>Saved missions</h2>
+        <button data-close="saved">Close</button>
+      </div>
+      <div class="panel">
+        <details id="exercises">
+          <summary>Guided challenges · <span id="challengeCount"></span></summary>
+          <p>
+            Start loads the original plan. Save any work you want to keep first. Each challenge requires
+            the flight objective and all listed checks.
+          </p>
+          <div id="taskList"></div>
+        </details>
+        <h3>Snapshots</h3>
+        <p>
+          Save up to 20 plans in this browser, reopen a mission or pin one for comparison. Use Save in the
+          header to export portable JSON.
+        </p>
+        <form class="row wrap" id="saveFlight">
+          <input id="caseName" type="text" required maxlength="48" aria-label="Mission name" /><button
+            class="primary"
+          >
+            Save snapshot
+          </button>
+        </form>
+        <p id="saveNote" role="status"></p>
+        <div id="saves"></div>
+      </div>
+    </dialog>
     <dialog id="guide">
       <div class="strip">
         <h2>Quick guide</h2>
@@ -287,16 +654,30 @@
           ring marks a 50 mm lateral radius. Capture also requires the full 3D range and speed checks.
         </p>
         <p>
-          This model uses linear relative motion, idealized control, simplified batteries and a discrete
-          latch. Bodies are enlarged for visibility. It does not resolve contact, attitude or collision
-          safety. For education only.
+          Under Missions, open Guided challenges to solve six graded exercises. Open Command to inject a
+          fault or reset one. In Systems, scrub past the fault and inspect the battery and temperature.
+          The Ground clock also explores future passes. Docking is a separate translation exercise. Design
+          lab tests paired alternatives. Use Missions to pin a reference.
+        </p>
+        <p>
+          Models use linear relative motion, simplified angular channels, an idealized power budget and a
+          discrete latch. Enlarged bodies and illustrative ground stations support learning. No contact
+          mechanics or collision certification.
         </p>
       </div>
     </dialog>
     <script src="src/dynamics.js"></script>
+    <script src="src/avionics.js"></script>
     <script src="src/mission.js"></script>
     <script src="src/analysis.js"></script>
     <script src="src/scene.js"></script>
+    <script src="src/network.js"></script>
+    <script src="src/trades.js"></script>
+    <script src="src/pilot.js"></script>
+    <script src="src/coast.js"></script>
+    <script src="src/instruments.js"></script>
+    <script src="src/challenges.js"></script>
+    <script src="src/studio.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>
