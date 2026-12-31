@@ -1,6 +1,7 @@
 "use strict";
 const Tandem = (() => {
   const D = typeof require === "function" ? require("./dynamics") : Dynamics;
+  const A = typeof require === "function" ? require("./avionics") : Avionics;
   const { norm, distance, clamp, leg } = D;
   const vehicles = ["Aster", "Nova"];
   const limits = {
@@ -9,7 +10,6 @@ const Tandem = (() => {
     position: 0.05,
     speed: 0.025,
     timeout: 45,
-    capacity: 8,
     retreat: 100,
   };
   const fields = [
@@ -31,7 +31,10 @@ const Tandem = (() => {
     ["scatter", "Thrust variation σ", "%", 0, 30, 1],
     ["seed", "Run seed", "", 1, 999999, 1],
   ];
+  fields.push(...A.fields);
   const baseline = {
+    ...A.defaults,
+    ops: [],
     altitude: 510,
     span: 56,
     outbound: 210,
@@ -60,6 +63,47 @@ const Tandem = (() => {
   };
   const presets = {
     "Stereo survey": baseline,
+    "Precision capture": { ...baseline, settle: 8, alignment: 0.5, turn: 0.08, bias: 4, stagger: 40 },
+    "Gyro recovery": {
+      ...baseline,
+      settle: 6,
+      ops: [
+        { id: 0, at: 632, action: "wheel" },
+        { id: 0, at: 654, action: "restore" },
+      ],
+    },
+    "Jammed collar": { ...baseline, settle: 5, ops: [{ id: 1, at: 685, action: "jam" }] },
+    "Camera recovery": {
+      ...baseline,
+      settle: 6,
+      fault: "offset",
+      ops: [{ id: 1, at: 689, action: "restore" }],
+    },
+    "Simultaneous return": { ...baseline, normal: 0, radial: 0, stagger: 0, settle: 4 },
+    "Polar mapping": {
+      ...baseline,
+      inclination: 97.4,
+      anomaly: 54,
+      node: 8,
+      altitude: 625,
+      latitude: 78.2,
+      longitude: 15.6,
+      dwell: 300,
+      span: 65,
+      normal: 48,
+      storage: 160,
+    },
+    "Recorder overflow": { ...baseline, storage: 48, payload: 18, radio: 2, network: 0 },
+    "Thermal limit": { ...baseline, temperature: 41, hot: 44, solar: 19 },
+    "No ground contact": { ...baseline, latitude: -80, longitude: -20, network: 0 },
+    "Long eclipse": { ...baseline, phase: 172, capacity: 3, dwell: 420, charge: 52, reserve: 25 },
+    "Coordinated holds": {
+      ...baseline,
+      ops: [
+        { id: 0, at: 498, action: "hold" },
+        { id: 1, at: 532, action: "hold" },
+      ],
+    },
     "Lost contact": { ...baseline, fault: "dropout" },
     "Biased camera": { ...baseline, fault: "offset" },
     "Weak actuator": { ...baseline, fault: "weak", span: 78 },
@@ -77,7 +121,7 @@ const Tandem = (() => {
   };
   function validate(p) {
     if (!p || typeof p !== "object" || Array.isArray(p)) throw TypeError("Expected a mission plan.");
-    const keys = fields.map((f) => f[0]).concat("fault");
+    const keys = fields.map((f) => f[0]).concat("fault", "ops");
     if (Object.keys(p).some((k) => !keys.includes(k))) throw Error("Unknown plan field.");
     for (const [key, name, unit, lo, hi, step] of fields) {
       const v = p[key];
@@ -96,7 +140,7 @@ const Tandem = (() => {
         );
     }
     if (typeof p.fault !== "string" || !Object.hasOwn(faults, p.fault)) throw Error("Unknown fault.");
-    return { ...p };
+    return { ...p, ops: A.validateCommands(p.ops) };
   }
   function geometry(p, index) {
     const sign = index ? -1 : 1;
@@ -105,9 +149,9 @@ const Tandem = (() => {
     const half = p.span / 2;
     // Opposed, non-coplanar sampling positions with exactly the requested baseline.
     const station = [
-      0.24 * half * sign,
-      Math.sqrt(1 - 0.24 ** 2 - 0.21 ** 2) * half * sign,
-      0.21 * half * sign,
+      (p.radial / 100) * half * sign,
+      Math.sqrt(1 - (p.radial / 100) ** 2 - (p.normal / 100) ** 2) * half * sign,
+      (p.normal / 100) * half * sign,
     ];
     const start = p.outbound + p.dwell + index * p.stagger;
     return {
@@ -147,6 +191,7 @@ const Tandem = (() => {
       const calibration = Array.from({ length: 3 }, () => (draw() * p.bias) / 1000);
       const gain = clamp(1 + (draw() * p.scatter) / 100, 0.4, 1.5);
       return {
+        ...A.initial(id, p),
         name,
         id,
         g,
@@ -168,7 +213,12 @@ const Tandem = (() => {
         limited: 0,
       };
     });
-    const maxT = fleet[1].g.capture + limits.timeout + limits.retreat + 60;
+    const maxT =
+      fleet[1].g.capture +
+      limits.timeout +
+      limits.retreat +
+      60 +
+      30 * p.ops.filter((o) => o.action === "hold").length;
     const maxAccel = p.thrust / 1000 / p.mass;
     let science = 0,
       peakSpan = 0,
@@ -188,7 +238,21 @@ const Tandem = (() => {
       v.abortFrom = v.state.slice(0, 3);
       say(t, v.name, reason + " · retreat requested", "bad");
     }
+    let nextOp = 0,
+      ignored = 0;
     for (let t = 0; t <= maxT; t++) {
+      while (nextOp < p.ops.length && p.ops[nextOp].at === t) {
+        const op = p.ops[nextOp++],
+          v = fleet[op.id];
+        if (v.finish !== null) {
+          ignored++;
+          say(t, v.name, "Command ignored · terminal state", "warn");
+          continue;
+        }
+        say(t, v.name, A.actions[op.action], op.action === "restore" ? "good" : "warn");
+        A.apply(v, op, t);
+        if (op.action === "abort") abort(v, t, "Operator abort");
+      }
       const light = sunlight(t, p, orbital);
       if (light !== lastLight) say(t, "Orbit", light ? "Sunlight" : "Eclipse");
       lastLight = light;
@@ -197,11 +261,15 @@ const Tandem = (() => {
         const { id, g, state } = v,
           range = distance(state, g.dock),
           speed = Math.hypot(...state.slice(3));
-        const outage = p.fault === "dropout" && id === 1 && t >= g.gateTime - 15 && t < g.gateTime + 15;
-        if (t === g.start && p.fault === "weak" && !id) say(t, v.name, "Thrust falls to 12%", "warn");
-        if (t === g.gateTime && p.fault === "offset" && id)
+        const active = v.override ? "none" : p.fault;
+        const outage =
+          t < v.holdUntil ||
+          (active === "dropout" && id === 1 && t >= g.gateTime - 15 && t < g.gateTime + 15);
+        if (t === g.start && active === "weak" && !id) say(t, v.name, "Thrust falls to 12%", "warn");
+        if (t === g.gateTime && active === "offset" && id)
           say(t, v.name, "Camera shifts by 12 cm", "warn");
-        if (t === 0 && p.fault === "shade" && !id) say(t, "Array", "Solar panels disconnected", "warn");
+        if (t === 0 && active === "shade") say(t, v.name, "Solar panels disconnected", "warn");
+        if (v.temperature >= p.hot) abort(v, t, "Thermal trip");
         if (v.charge <= p.reserve) abort(v, t, "Battery reserve reached");
         if (v.dv >= p.budget - 1e-10) abort(v, t, "Δv exhausted");
         if (!v.reason && t > p.outbound + 5 && state[1] * (id ? -1 : 1) < limits.port - 0.02)
@@ -209,14 +277,18 @@ const Tandem = (() => {
         let target;
         if (!v.reason) {
           if (outage) {
-            if (!v.held) v.holdPoint = state.slice(0, 3);
+            if (!v.held) {
+              v.holdPoint = state.slice(0, 3);
+              v.heldAt = t;
+            }
+            v.qualified = null;
             v.held = true;
             v.delay++;
             target = stay(v.holdPoint);
             setMode(v, t, "Hold");
           } else {
             if (v.held) {
-              say(t, v.name, "Link restored after 30 s", "good");
+              say(t, v.name, "Hold released after " + (t - v.heldAt) + " s", "good");
               v.held = false;
             }
             const local = t - v.delay;
@@ -224,10 +296,22 @@ const Tandem = (() => {
             target = goal;
             if (local === g.gateTime && (distance(state, g.gate) > 0.18 || speed > 0.05))
               abort(v, t, "Gate check failed");
-            if (!v.reason) setMode(v, t, mode);
+            if (!v.reason && mode !== "Capture") setMode(v, t, mode);
             if (!v.reason && local >= g.capture) {
-              v.attempt = { range, speed, t };
-              if (range <= limits.position && speed <= limits.speed) {
+              const check = A.conditions(v, p, range, speed, limits);
+              v.attempt = { range, speed, t, ...check };
+              if (check.reason) {
+                v.qualified = null;
+                setMode(v, t, "Capture");
+              } else {
+                v.qualified ??= t;
+                setMode(v, t, p.settle ? "Settling" : "Capture");
+              }
+              if (v.qualified !== null && t - v.qualified >= p.settle) {
+                v.angle = [0, 0, 0];
+                v.rate = [0, 0, 0];
+                v.watts = 0;
+                v.production = 0;
                 // Docking is a discrete latch event. Preserve pre-latch errors in attempt.
                 v.state = [...g.dock, 0, 0, 0];
                 v.finish = t;
@@ -245,6 +329,8 @@ const Tandem = (() => {
           target = leg(v.abortFrom, [0, id ? -5 : 5, 0], elapsed, limits.retreat);
           if (v.dv >= p.budget - 1e-10 || v.charge <= 0 || elapsed >= limits.retreat) {
             v.finish = t;
+            v.watts = 0;
+            v.production = 0;
             v.effort = 0;
             const parked = distance(state, [0, id ? -5 : 5, 0]) < 0.25 && speed < 0.05;
             setMode(v, t, parked ? "Parked" : "Uncontrolled");
@@ -255,14 +341,16 @@ const Tandem = (() => {
           (b, j) =>
             b +
             (v.draw() * p.noise) / 1000 +
-            (id && p.fault === "offset" && t >= g.gateTime && j === 0 ? 0.12 : 0),
+            ((v.flags.offset || (id && active === "offset" && t >= g.gateTime)) && j === 0 ? 0.12 : 0),
         );
         const request = D.controller(state, target, orbital.n, maxAccel, sensor);
-        const scale = v.gain * (p.fault === "weak" && !id && t >= g.start ? 0.12 : 1);
+        const scale = v.gain * (v.flags.weak || (active === "weak" && !id && t >= g.start) ? 0.12 : 1);
         const actual = norm(request) * scale;
         const applied = Math.min(actual, Math.max(0, p.budget - v.dv));
         v.command = request.map((value) => value * scale * (actual ? applied / actual : 0));
         v.effort = (100 * norm(request)) / maxAccel;
+        v.watts = 3.8 + (v.mode === "Survey" ? 3 : 0) + 0.085 * v.effort;
+        v.production = light && active !== "shade" && !v.flags.shade ? p.solar : 0;
         v.error = distance(state, target);
         peakError = Math.max(peakError, v.error);
       }
@@ -280,6 +368,19 @@ const Tandem = (() => {
           collecting,
           craft: fleet.map((v) => ({
             mode: v.mode,
+            angle: v.angle.slice(),
+            rate: v.rate.slice(),
+            attitude: Math.hypot(...v.angle),
+            spin: Math.hypot(...v.rate),
+            temp: v.temperature,
+            watts: v.watts,
+            production: v.production,
+            net: v.production - v.watts,
+            powerUsed: v.used,
+            powerMade: v.generated,
+            lockedOut: !!v.flags.jam,
+            dwell: v.mode === "Settling" ? t - v.qualified : v.mode === "Docked" ? p.settle : 0,
+            applied: v.finish === null ? v.command.slice() : [0, 0, 0],
             state: v.state.slice(),
             error: v.error,
             dv: v.dv,
@@ -301,14 +402,35 @@ const Tandem = (() => {
         v.state = next(v.state, v.command);
         v.dv = Math.min(p.budget, v.dv + norm(v.command));
         if (v.effort >= 99.999) v.limited++;
-        const load = 3.8 + (v.mode === "Survey" ? 3 : 0) + 0.085 * v.effort;
-        const supply = light && p.fault !== "shade" ? 7.6 : 0;
-        v.charge = clamp(v.charge + ((supply - load) / 3600 / limits.capacity) * 100, 0, 100);
+        A.advance(v, p);
         v.low = Math.min(v.low, v.charge);
       }
     }
     const craft = fleet.map(
-      ({ name, mode, dv, low, charge, finish, reason, attempt, gain, limited, delay, calibration }) => ({
+      ({
+        name,
+        mode,
+        dv,
+        low,
+        charge,
+        finish,
+        reason,
+        attempt,
+        gain,
+        limited,
+        delay,
+        calibration,
+        high,
+        cold,
+        used,
+        generated,
+        spilled,
+      }) => ({
+        high,
+        cold,
+        used,
+        generated,
+        spilled,
         name,
         mode,
         dv,
@@ -325,6 +447,8 @@ const Tandem = (() => {
     );
     const recovered = craft.filter((v) => v.mode === "Docked").length;
     const summary = {
+      pending: p.ops.length - nextOp,
+      ignored,
       success: recovered === 2 && science >= 0.9 * p.dwell,
       recovered,
       science,

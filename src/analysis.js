@@ -78,6 +78,19 @@ const Experiment = (() => {
           battery_pct: v.charge,
           baseline_m: r.separation,
           observation_s: r.science,
+          attitude_deg: v.attitude,
+          angular_rate_deg_s: v.spin,
+          temperature_C: v.temp,
+          input_W: v.production,
+          load_W: v.watts,
+          net_W: v.net,
+          draw_Wh: v.powerUsed,
+          harvest_Wh: v.powerMade,
+          ax_m_s2: v.applied[0],
+          ay_m_s2: v.applied[1],
+          az_m_s2: v.applied[2],
+          dwell_s: v.dwell,
+          latch_inhibited: v.lockedOut,
         };
       }),
     );
@@ -97,11 +110,25 @@ const Experiment = (() => {
     );
   }
   const serialize = (plan) =>
-    JSON.stringify({ version: 1, vehicle: "tandem-8u", plan: T.validate(plan) }, null, 2) + "\n";
+    JSON.stringify({ version: 2, vehicle: "tandem-8u", plan: T.validate(plan) }, null, 2) + "\n";
   function parse(text) {
     if (text.length > 65536) throw Error("Mission files must be under 64 KB.");
     const data = JSON.parse(text);
-    if (data?.version !== 1 || data.vehicle !== "tandem-8u") throw Error("Select a Tandem v1 plan.");
+    if (![1, 2].includes(data?.version) || data.vehicle !== "tandem-8u")
+      throw Error("Select a Tandem v1 or v2 plan.");
+    if (data.version === 1) {
+      const required = T.fields
+        .slice(0, 17)
+        .map((f) => f[0])
+        .concat("fault");
+      if (
+        !data.plan ||
+        required.some((k) => !Object.hasOwn(data.plan, k)) ||
+        Object.keys(data.plan).some((k) => !required.includes(k))
+      )
+        throw Error("Incomplete or unknown v1 field.");
+      return T.validate({ ...T.baseline, ...data.plan });
+    }
     return T.validate(data.plan);
   }
   return { assess, planFor, settings, summarize, run, telemetry, csv, serialize, parse };

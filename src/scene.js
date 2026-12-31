@@ -295,7 +295,7 @@ const Scene = (() => {
       .filter(
         (v) =>
           (focus < 0 || v.i === focus) &&
-          ["Approach", "Capture", "Retreat"].includes(v.mode) &&
+          ["Approach", "Capture", "Settling", "Retreat"].includes(v.mode) &&
           v.portRange <= 2.5,
       );
     if (!candidates.length) return;
@@ -371,7 +371,14 @@ const Scene = (() => {
         const to = next.craft[id];
         const state = v.state.map((x, k) => x + (to.state[k] - x) * fraction);
         const pullIn = v.mode !== "Docked" && to.mode === "Docked" ? smooth(fraction) : 0;
-        return { ...v, state, portRange: v.portRange + (to.portRange - v.portRange) * fraction, pullIn };
+        const angle = v.angle.map((value, j) => value + (to.angle[j] - value) * fraction);
+        return {
+          ...v,
+          state,
+          angle,
+          portRange: v.portRange + (to.portRange - v.portRange) * fraction,
+          pullIn,
+        };
       }),
     };
   }
@@ -482,13 +489,27 @@ const Scene = (() => {
       if (frame.collecting) stroke(c, positions.slice(1), "#9bf0c8", 1.5, [7, 6]);
       // Never cull a vehicle by range, capture state or selected camera.
       const list = positions.map((pt, j) => ({ pt, j })).sort((a, b) => a.pt[2] - b.pt[2]);
-      for (const { pt, j } of list) model(c, j, pt, j ? unit : size, basis);
+      for (const { pt, j } of list) {
+        if (!j) {
+          model(c, j, pt, size, basis);
+          continue;
+        }
+        const [ax, ay, az] = frame.craft[j - 1].angle.map((a) => (a * pi) / 180);
+        const rotate = ([x, y, z]) => {
+          const y1 = y * cos(ax) - z * sin(ax),
+            z1 = y * sin(ax) + z * cos(ax);
+          const x1 = x * cos(ay) + z1 * sin(ay),
+            z2 = -x * sin(ay) + z1 * cos(ay);
+          return basis([x1 * cos(az) - y1 * sin(az), x1 * sin(az) + y1 * cos(az), z2]);
+        };
+        model(c, j, pt, unit, rotate);
+      }
       for (const o of layouts) if (o.locked) drawJoint(c, screen([0, o.socket, 0]), size, basis);
       function tag(pt, title, sub, color, dx, dy) {
         const [x, y] = pt;
         if (x < -10 || x > w + 10 || y < -10 || y > h + 10) return;
         const tx = clamp(x + dx, 10, span - 109),
-          ty = clamp(y + dy, 45, h - 63);
+          ty = clamp(y + dy, 45, h - (tx < 140 || tx + 98 > w - 110 ? 96 : 65));
         stroke(
           c,
           [
@@ -530,9 +551,11 @@ const Scene = (() => {
         const locked = layouts[k].locked;
         const status = locked
           ? "LOCKED  " + port
-          : v.mode === "Capture"
-            ? "NO LATCH"
-            : v.portRange.toFixed(2) + " m";
+          : v.mode === "Settling"
+            ? "SETTLING"
+            : v.mode === "Capture"
+              ? "NO LATCH"
+              : v.portRange.toFixed(2) + " m";
         tag(
           pt,
           names[k] + "  /  2U",

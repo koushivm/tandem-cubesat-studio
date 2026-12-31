@@ -5,6 +5,11 @@
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    pilot: "M12 2v6m0 8v6M2 12h6m8 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
+    globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20",
+    pulse: "M4 4h16v16H4zM4 12h4l2-5 4 10 2-5h4",
+    grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    archive: "M3 6h7l2 2h9v12H3zM3 10h18",
     deck: "M2 12h5l3-8 4 16 3-8h5",
     sliders: "M4 6h7m4 0h5M4 18h3m4 0h9M4 12h11m4 0h1M11 4v4h4V4zM7 16v4h4v-4zM15 10v4h4v-4z",
     bars: "M4 19v-6m5 6V5m6 14V9m5 10V3",
@@ -67,13 +72,14 @@
       if (el.dataset.tab === tab) el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
     }
+    studio.tab(tab);
     if (tab === "deck") render(t);
     if (tab === "review") plot();
     window.scrollTo(0, 0);
   }
   all("[data-tab],[data-go]").forEach((b) => (b.onclick = () => switchTo(b.dataset.tab || b.dataset.go)));
   $("help").onclick = () => {
-    pause();
+    studio.freeze();
     $("guide").showModal();
   };
   $("dismiss").onclick = () => $("guide").close();
@@ -84,6 +90,7 @@
     Hold: "#f7d587",
     Approach: "#f7a459",
     Capture: "#ff8757",
+    Settling: "#b394ff",
     Retreat: "#ee8186",
     Parked: "#d4a4db",
     Uncontrolled: "#e3535a",
@@ -210,7 +217,7 @@
   document.addEventListener("keydown", (e) => {
     if (
       active() !== "deck" ||
-      $("guide").open ||
+      document.querySelector("dialog[open]") ||
       e.altKey ||
       e.metaKey ||
       e.ctrlKey ||
@@ -249,6 +256,8 @@
     if (locks === 2) $("collection").textContent = "Both ports locked · 2/2";
     else if (locks === 1)
       $("collection").textContent = (f.craft[0].mode === "Docked" ? "Aster" : "Nova") + " locked · 1/2";
+    else if (f.craft.some((v) => v.mode === "Settling"))
+      $("collection").textContent = "Checking capture dwell";
     else if (f.craft.some((v) => v.mode === "Approach" || v.mode === "Capture"))
       $("collection").textContent = "Final approach";
     $("collection").className = f.collecting || locks > 0 ? "good" : "";
@@ -283,6 +292,7 @@
       $("log").dataset.rows = current.length;
       $("log").scrollTop = 0;
     }
+    studio.frame(t);
     scene.paint(result, t, fraction);
   }
   // Inputs are generated from the same field definitions used by the simulator.
@@ -291,6 +301,10 @@
     ["02", "Recovery sequence", 4, 7],
     ["03", "Vehicle & power", 7, 13],
     ["04", "Uncertainty & faults", 13, 17],
+    ["05", "Formation & capture", 17, 23],
+    ["06", "Power & thermal", 23, 27],
+    ["07", "Orbit & receiver", 27, 33],
+    ["08", "Payload & communications", 33, 37],
   ];
   const descriptions = {
     none: "Position noise changes each second. Calibration error and thrust gain stay fixed through each trial.",
@@ -333,6 +347,18 @@
         (a === 4
           ? "<p>Return spacing delays Nova’s departure from the survey station. Each deputy checks its position and speed at a gate 2 m from the carrier center.</p>"
           : "") +
+        (a === 17
+          ? "<p>The radial and normal percentages set the direction of the baseline. The along-track component preserves its length. Dwell requires all capture checks to stay green continuously.</p>"
+          : "") +
+        (a === 23
+          ? "<p>Array output applies in sunlight. Crossing the high temperature limit triggers a retreat even with a full battery.</p>"
+          : "") +
+        (a === 27
+          ? "<p>The ascending node is measured from the Greenwich meridian at launch. Eclipse phase is a separate experiment control.</p>"
+          : "") +
+        (a === 33
+          ? "<p>Rates use megabits per second. The carrier stores megabytes and uses the highest visible station. Unsent data beyond capacity is lost.</p>"
+          : "") +
         (a === 13
           ? '<label class="wide">Fault injection<select id="fault">' +
             Object.entries(T.faults)
@@ -352,7 +378,7 @@
   $("undo").onclick = populate;
   $("editor").onsubmit = (e) => {
     e.preventDefault();
-    const p = { fault: $("fault").value };
+    const p = { fault: $("fault").value, ops: result.plan.ops };
     for (const [key] of T.fields) p[key] = $("p-" + key).valueAsNumber;
     load(p, "Custom plan", 0);
   };
@@ -367,7 +393,7 @@
   $("export").onclick = () =>
     download("Tandem-" + result.plan.seed + ".json", X.serialize(result.plan), "application/json");
   $("import").onclick = () => {
-    pause();
+    studio.freeze();
     $("file").click();
   };
   $("file").onchange = async (e) => {
@@ -391,6 +417,13 @@
     window.print();
   };
   const variables = {
+    temp: ["Temperature", "°C"],
+    net: ["Net power", "W"],
+    watts: ["Load", "W"],
+    production: ["Generation", "W"],
+    attitude: ["Pointing error", "°"],
+    spin: ["Angular rate", "°/s"],
+    dwell: ["Capture dwell", "s"],
     portRange: ["Port range", "m"],
     speed: ["Speed", "m/s"],
     error: ["Tracking error", "m"],
@@ -401,6 +434,7 @@
   $("variable").innerHTML = Object.entries(variables)
     .map(([key, [label, unit]]) => option(key, label + " (" + unit + ")"))
     .join("");
+  $("variable").value = "portRange";
   $("variable").onchange = plot;
   function plot() {
     const key = $("variable").value,
@@ -412,7 +446,10 @@
       w = W - x0 - 18,
       height = H - 43;
     const max = Math.max(0.001, ...h.flatMap((f) => f.craft.map((v) => v[key]))) * 1.06;
-    let min = key === "charge" ? Math.max(0, Math.floor(result.summary.minCharge) - 1) : 0;
+    let min =
+      key === "charge"
+        ? Math.max(0, Math.floor(result.summary.minCharge) - 1)
+        : Math.min(0, ...h.flatMap((f) => f.craft.map((v) => v[key])));
     const x = (t) => x0 + (w * t) / (h.length - 1),
       y = (v) => y0 + (height * (max - v)) / (max - min);
     let svg =
@@ -495,6 +532,10 @@
           pair("End of control", clock(v.finish)) +
           pair("Last capture range", a ? unit(a.range * 1000, 1, "mm") : "No attempt") +
           pair("Speed at attempt", a ? unit(a.speed * 1000, 1, "mm/s") : "—") +
+          pair("Final alignment", a ? unit(a.angle, 3, "°") : "—") +
+          pair("Final angular rate", a ? unit(a.rate, 3, "°/s") : "—") +
+          pair("Latch blocker", a?.reason || "—") +
+          pair("Peak temperature", unit(v.high, 1, "°C")) +
           pair("Δv used", unit(v.dv, 3, "m/s")) +
           pair("Lowest charge", unit(v.low, 1, "%")) +
           pair("Thrust limited", v.limited + " s") +
@@ -508,7 +549,19 @@
       T.fields.map(([k, label, u]) => "<div>" + label + "<b>" + p[k] + " " + u + "</b></div>").join("") +
       "<div>Fault<b>" +
       T.faults[p.fault] +
-      "</b></div>";
+      "</b></div>" +
+      p.ops
+        .map(
+          (o) =>
+            "<div>" +
+            clock(o.at) +
+            " · " +
+            T.vehicles[o.id] +
+            "<b>" +
+            Avionics.actions[o.action] +
+            "</b></div>",
+        )
+        .join("");
   }
   // Keep the full experiment even when a single seeded trial is open for replay.
   let batch = null;
@@ -712,6 +765,7 @@
     delete $("log").dataset.rows;
     scene.reset();
     $("camera").value = "home";
+    studio.bind(sim, name);
     populate();
     lanes();
     report();
@@ -722,5 +776,18 @@
     const name = e.target.value;
     if (name) load(T.presets[name], name, 0);
   };
+  const studio = Studio.create({
+    load,
+    switchTo,
+    inspect,
+    jump,
+    pause,
+    download,
+    clock,
+    metric,
+    pair,
+    option,
+    now: () => t,
+  });
   load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
 })();
