@@ -22,11 +22,11 @@ The linear Hill–Clohessy–Wiltshire equations with acceleration in this frame
 
 ## Targets and guidance
 
-Each deputy starts at rest at an assigned port on the y axis, 0.2 m from the carrier center. Aster uses the positive side and Nova the negative side. Their survey targets are opposite ends of a line of length B. The unit direction toward Aster is (0.24, √(1 − 0.24² − 0.21²), 0.21). The survey phase ends first for Aster. Nova waits an additional return spacing interval.
+Each deputy starts at rest at an assigned port on the y axis, 0.2 m from the carrier center. Aster uses the positive side and Nova the negative side. Their survey targets are opposite ends of a line of length B. The default unit direction toward Aster is (0.24, √(1 − 0.24² − 0.21²), 0.21). The radial and normal fractions are editable. The along-track component preserves unit length. With a positive return spacing the survey phase ends first for Aster. Nova waits an additional return spacing interval.
 
 Each transfer follows the quintic blend 10u³ − 15u⁴ + 6u⁵, with u the fraction of leg time. Reference position, velocity and acceleration are continuous at scheduled leg boundaries. During a hold or retreat, the reference is reset at the current position. The actual velocity remains continuous until latch or idealized parking.
 
-Guidance cancels the HCW drift at the reference state and adds reference acceleration, position error times 0.012 s⁻² and velocity error times 0.205 s⁻¹. Position sensing includes bias and noise. Velocity is assumed exact. The commanded vector is limited by nominal thrust divided by mass, then multiplied by the realized thrust gain and any fault factor. This permits a positive gain error to exceed nominal thrust. The final impulse is capped by remaining Δv. Fleet Δv is the sum of both accumulated acceleration magnitudes integrated over time. It is a comparison metric, not a fuel mass.
+Guidance cancels the HCW drift at the reference state and adds reference acceleration, position error times 0.012 s⁻² and velocity error times 0.205 s⁻¹. Position sensing includes bias and noise. Velocity is assumed exact. The commanded vector is limited by nominal thrust divided by mass, then multiplied by the realized thrust gain and any fault factor. This permits a positive gain error to exceed nominal thrust. The final impulse is capped by remaining Δv. Fleet Δv is the sum of both accumulated acceleration magnitudes integrated over time. It is a comparison metric. No fuel mass is inferred.
 
 ## Decision rules
 
@@ -34,10 +34,10 @@ Guidance cancels the HCW drift at the reference state and adds reference acceler
 | --- | --- | --- |
 | Collect observations | Both in Survey, each tracking error below 0.5 m, baseline error below 1 m | Count one second for the next interval |
 | Approach gate | Within 0.18 m of the assigned ±2 m along-track point, speed at most 0.05 m/s at the scheduled check | Begin final leg, otherwise request retreat |
-| Capture | True port distance at most 0.05 m and total relative speed at most 0.025 m/s | Save pre-latch readings and set the state to the attached port |
-| Capture timeout | Initial capture check and the following 45 seconds all fail | Request retreat |
+| Capture | True port distance at most 0.05 m and total relative speed at most 0.025 m/s, angle and rate within limits and latch available for the requested dwell | Save pre-latch readings and set the state to the attached port |
+| Capture timeout | Capture remains incomplete 45 local seconds after the first scheduled check | Request retreat |
 | Port-plane violation | After deployment plus 5 seconds, signed along-track position falls below 0.18 m | Request retreat |
-| Reserve or Δv threshold | Battery at or below reserve or Δv budget spent | Request retreat if resources permit |
+| Resource threshold | Battery at or below reserve, thermal trip or Δv budget spent | Request retreat if resources permit |
 | End of retreat | 100 seconds elapsed, battery empty or maneuver budget spent | Park if within 0.25 m of the assigned ±5 m target with speed below 0.05 m/s, otherwise coast uncontrolled |
 | Mission success | Two docked vehicles and at least 90% of the specified observation time | Record a pass |
 
@@ -45,7 +45,7 @@ The decision rules have access to simulated truth. In the biased camera case thi
 
 ## Energy and faults
 
-Each deputy has an illustrative 8 Wh battery. Nominal supply is 7.6 W in sunlight. Demand is 3.8 W plus 3 W in Survey and up to 8.5 W proportional to commanded throttle. A cylindrical shadow at zero solar beta angle gives eclipse fraction asin(R/r)/π centered at 180° of orbital phase. The Earth artwork is decorative and does not encode geography or illumination.
+Each deputy starts with a configurable battery rated at 8 Wh by default. Nominal supply is 7.6 W in sunlight. Demand is 3.8 W plus 3 W in Survey and up to 8.5 W proportional to commanded throttle. A cylindrical shadow at zero solar beta angle gives eclipse fraction asin(R/r)/π centered at 180° of orbital phase. The flight-deck horizon is decorative. The Ground workspace uses the geographic projection below. Eclipse phase is an independent scenario setting.
 
 Battery reserve triggers a retreat. Charge can keep falling during that maneuver. Docked and parked states are held, with any continued station-keeping or bus loads omitted. After loss of control, unforced motion continues while the other deputy is active. Charge, tracking error and available impulse accounting stop at the terminal state.
 
@@ -60,6 +60,32 @@ A seeded 32-bit linear congruential generator and Box–Muller transform generat
 
 The calibration sweep reuses a seed at the same row index for every setting, so the noise realizations are paired until an early termination changes the length of a run. The reported Wilson bounds are per-setting approximations for a binomial proportion under the input model. They do not account for systematic model error, dependence between paired settings or multiple comparisons. Δv percentiles use nearest rank and include failed runs, which may finish early.
 
+## Attitude and thermal channels
+
+Each vehicle has three independent angular errors in degrees relative to its assigned docking orientation. Survey commands an offset of (±7, −4, ±3) degrees. The other modes command zero. The angular acceleration is 0.035 times the angle error minus 0.34 times the rate, clipped per axis to the configured authority in °/s². Integration holds that acceleration constant for one second. A wheel trip adds drift by setting the angular velocity to (0.7, −0.48, 0.4) °/s and disabling feedback until reset. Large excursions flag a failed tracking exercise. The linear angle model is unsuitable for reconstructing physical tumbling.
+
+The capture gate uses the norms of the relative angles and angular rates. Defaults are 2° and 0.25°/s. Each failed test or hold clears the continuous dwell timer. A valid first check starts the timer at zero. A five-second dwell starting at 710 s can close at 715 s. The attempt record preserves the final measurements before state alignment. Battery, heat and Δv checks run before capture.
+
+Stored energy integrates (array watts minus load watts) divided by 3600 over each simulated second. Charge is clipped to 0–100%. Energy beyond full capacity is counted as spill. The thermal model updates temperature once per second using
+
+```math
+T_{k+1} = T_k + [0.71P_{load}+0.90P_{array}-0.18(T_k+7)]/265.
+```
+
+The illustrative thermal capacitance is 265 J/K. The coefficients, linearized heat loss against a −7 °C reference and temperature trip are scenario assumptions. There is no radiation geometry, panel attitude coupling or flight hardware calibration.
+
+## Ground, visibility and data flow
+
+The carrier's circular orbit has argument of latitude increasing by nt. The ascending node relative to Greenwich moves west at 2π/86164.1 radians per second. Rotate a unit circle by the inclination and this node to obtain the Earth-fixed position direction. The model uses a spherical Earth with radius R = 6371 km. With carrier radius r and the dot product c of station and spacecraft unit vectors, slant range is √(r² + R² − 2rRc) and elevation is asin((rc − R)/range). The clock starts at an arbitrary launch epoch.
+
+Any site above or on the elevation mask can receive. The highest site gets the whole downlink. At elevation e the available rate is the peak setting times (0.18 + 0.82 sin(e)). Rates below the mask are zero. The 1 Hz forecast reports each station independently on half-open intervals [start, end). Overlapping capacity figures cannot simply be added to estimate delivery.
+
+During each collecting second the carrier accepts payload rate divided by eight megabytes. The radio may transmit newly collected data and any backlog in that same interval. The recorder clips the remaining queue to its capacity and records any excess as lost. Each time sample reports totals up to the beginning of the interval. Generated = sent + queued + lost. Data accounting ends at mission termination, even when a later pass is forecast.
+
+The eight city locations are illustrative. The scenario can use one custom location alone or add it to the preset network. Ground reception is independent of the deputy-control outage fault. The access model omits terrain, atmospheric and radio propagation, scheduling conflicts and modulation details.
+
+The map is made with [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), using the countries layer in the [QGIS world map GeoPackage](https://github.com/qgis/QGIS/blob/master/resources/data/README_world_map.md). The land polygons were merged, simplified with a 0.24° tolerance, filtered to omit small features and rounded to 0.01° in [coast.js](../src/coast.js). Only the background uses this data. Orbit and elevation calculations are independent of the map resolution.
+
 ## Interpretation and omissions
 
 The rendered carrier has two opposing collars. Aster uses port A on the positive along-track side and Nova uses port B on the negative side. Each deputy's graphical center includes the length of its nose and the carrier collar. At a latch the two faces coincide, the retaining jaws turn green and both meshes remain on screen. A small illustrative clearance distinguishes an unlatched approach from contact. A failed approach leaves the jaws open.
@@ -68,7 +94,7 @@ The camera magnifies the assembly on approach. The grid measures the local dista
 
 When there is room beside the formation, the wide-screen port inset projects the true miss onto the radial–normal plane. Positive axial distance is outward from the assigned port. The ring alone cannot establish capture. The numerical range and velocity checks use all three axes.
 
-The simulation omits differential drag, gravity harmonics, third-body effects, orbit-estimation errors, attitude, plume effects, actuator dynamics, thermal effects, detailed communications, finite-size collision detection, capture dynamics, image quality and mechanical packaging. The stereo time is a geometric proxy. A commanded retreat is not guaranteed to clear obstacles. This project cannot establish vehicle feasibility or support real operations.
+The simulation omits differential drag, gravity harmonics, third-body effects, orbit-estimation errors, coupled rigid-body attitude dynamics, plume effects, detailed actuator and thermal models, full radio link budgets, finite-size collision detection, capture dynamics, image quality and mechanical packaging. The stereo time is a geometric proxy. A commanded retreat is not guaranteed to clear obstacles. This project cannot establish vehicle feasibility or support real operations.
 
 ## Further reading
 

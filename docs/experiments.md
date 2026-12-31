@@ -1,6 +1,6 @@
 # Reproducible experiments
 
-All examples use the first version of Tandem. Reported pass counts describe this model and seed sequence. For repeatability, save the active JSON plan and keep the source revision with the CSV.
+These original calibration experiments were rerun in Tandem 2. The defaults preserve the same ten pass counts. See [operations](operations.md) for additional studies. Reported pass counts describe this model and seed sequence. For repeatability, save the active JSON plan and keep the source revision with the CSV.
 
 ## A controlled calibration sweep
 
