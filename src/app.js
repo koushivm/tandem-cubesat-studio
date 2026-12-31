@@ -151,14 +151,19 @@
     t = when;
     switchTo("deck");
   }
+  let lastPaint = 0;
   function tick(now) {
     if (!playing) return;
     elapsed += (Math.min(250, now - last) / 1000) * Number($("rate").value);
     last = now;
     const amount = Math.floor(elapsed);
     if (amount) {
-      render(t + amount);
       elapsed -= amount;
+      render(t + amount, elapsed);
+      lastPaint = now;
+    } else if (now - lastPaint >= 1000 / 30) {
+      scene.paint(result, t, elapsed);
+      lastPaint = now;
     }
     if (t >= result.summary.duration) pause();
     else raf = requestAnimationFrame(tick);
@@ -171,6 +176,18 @@
     elapsed = 0;
     last = performance.now();
     raf = requestAnimationFrame(tick);
+  };
+  $("dockReplay").onclick = () => {
+    const finalLeg = result.events.find((e) => e.text === "Approach");
+    const abort = result.events.find((e) => e.kind === "bad");
+    const when = finalLeg
+      ? finalLeg.t + Math.floor(0.33 * result.plan.final)
+      : (abort?.t ?? result.summary.duration) - 35;
+    $("rate").value = "5";
+    $("camera").value = "home";
+    scene.reset();
+    jump(Math.max(0, Math.min(when, result.summary.duration - 1)));
+    $("play").click();
   };
   $("seek").oninput = (e) => jump(+e.target.value);
   for (const b of all("[data-jump]"))
@@ -216,7 +233,7 @@
       }),
   );
   const readout = (label, val) => '<div class="num"><small>' + label + "</small>" + val + "</div>";
-  function render(when) {
+  function render(when, fraction = 0) {
     t = Dynamics.clamp(when, 0, result.summary.duration);
     const f = result.history[t],
       p = result.plan;
@@ -228,7 +245,13 @@
       : f.science >= p.dwell
         ? "Survey complete"
         : "Stereo idle";
-    $("collection").className = f.collecting ? "good" : "";
+    const locks = f.craft.filter((v) => v.mode === "Docked").length;
+    if (locks === 2) $("collection").textContent = "Both ports locked · 2/2";
+    else if (locks === 1)
+      $("collection").textContent = (f.craft[0].mode === "Docked" ? "Aster" : "Nova") + " locked · 1/2";
+    else if (f.craft.some((v) => v.mode === "Approach" || v.mode === "Capture"))
+      $("collection").textContent = "Final approach";
+    $("collection").className = f.collecting || locks > 0 ? "good" : "";
     $("liveMetrics").innerHTML =
       metric("Baseline", f.separation.toFixed(2), "m") +
       metric("Observation", f.science, "/ " + p.dwell + " s");
@@ -260,7 +283,7 @@
       $("log").dataset.rows = current.length;
       $("log").scrollTop = 0;
     }
-    scene.paint(result, t);
+    scene.paint(result, t, fraction);
   }
   // Inputs are generated from the same field definitions used by the simulator.
   const specs = [
@@ -679,6 +702,11 @@
     ]
       .map((v) => "<span>" + v + "</span>")
       .join("");
+    $("dockReplay").textContent = sim.summary.recovered
+      ? "Replay docking"
+      : sim.events.some((e) => e.text === "Approach")
+        ? "Replay approach"
+        : "Replay abort";
     $("total").textContent = " / " + clock(result.summary.duration);
     $("seek").max = result.summary.duration;
     delete $("log").dataset.rows;

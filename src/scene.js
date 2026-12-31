@@ -1,11 +1,11 @@
 "use strict";
-// A small orthographic 3D renderer. Distances between model centers are physical.
-// Spacecraft meshes are enlarged so details remain legible at survey distances.
+// Orthographic illustration. The grid and telemetry use metres. The spacecraft
+// have enlarged rigid bodies with separate, face-to-face mating surfaces.
 const Scene = (() => {
   const cos = Math.cos,
     sin = Math.sin,
     pi = Math.PI,
-    clamp = Dynamics.clamp;
+    clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
   const colors = ["#7de2ff", "#ffab63"],
     names = ["ASTER", "NOVA"];
   const add = (a, b) => a.map((v, i) => v + b[i]);
@@ -101,6 +101,35 @@ const Scene = (() => {
     c.drawImage(earth, 0, 0, w, h);
     return buf;
   }
+  // Distance from each mesh center to the outer flat face of its collar.
+  const carrierFace = 1.23,
+    deputyFace = 1.32;
+  const smooth = (x) => {
+    const u = clamp(x, 0, 1);
+    return u * u * (3 - 2 * u);
+  };
+  // s is pixels per metre outside the illustrated bodies. Both mating faces
+  // coincide exactly when latched, independently of zoom, focus or camera yaw.
+  function placement(v, id, port, size, unit, s) {
+    const side = id === 0 ? 1 : -1;
+    const locked = v.mode === "Docked";
+    const [x, y, z] = v.state;
+    const delta = side * y - port;
+    const socket = side * carrierFace * size;
+    // The guide sleeve is open until the simulation actually accepts capture.
+    // A miss can have negative axial error. Never infer capture from proximity.
+    const clearance =
+      0.16 * unit * (v.mode === "Deploy" ? smooth(v.portRange / 0.5) : 1) * (1 - (v.pullIn || 0));
+    const gap = locked ? 0 : Math.max(0, delta) * s + clearance;
+    const center = [x * s, socket + side * (deputyFace * unit + gap), z * s];
+    // A vehicle coasting across the orbital plane must remain free to pass.
+    if (!locked && delta < -0.02) {
+      const cross = smooth((-delta - 0.02) / 0.45);
+      center[1] += cross * (y * s - center[1]);
+    }
+    return { center, socket, locked, gap };
+  }
+
   function mesh(carrier, sign) {
     const faces = [];
     function surface(points, fill, edge = "#0b1428", detail = 0) {
@@ -132,6 +161,25 @@ const Scene = (() => {
     const steel = ["#64778c", "#acbed2", "#8898aa", "#d8dfe4", "#526886", "#edf4f5"],
       gold = ["#8a5d2c", "#cd8943", "#a06c35", "#ffbb65", "#714629", "#f9d18b"],
       dark = ["#172942", "#1d3654", "#253655", "#374c68", "#102137", "#435e77"];
+    // Raised bezels and a color-coded identification stripe at the two ports.
+    function collar(side) {
+      const face = carrier ? carrierFace : deputyFace;
+      const paint =
+        side * (carrier ? 1 : -1) > 0
+          ? ["#186581", "#3098b5", "#7de2ff", "#7de2ff", "#28667c", "#9beaff"]
+          : ["#904518", "#d66c24", "#ffab63", "#ffab63", "#ae581b", "#ffc989"];
+      const center = side * (face - 0.145);
+      box([0, center, 0], [0.81, 0.15, 0.81], dark);
+      box([0, side * (face - 0.073), 0], [0.76, 0.076, 0.76], paint);
+      box([0, side * (face - 0.026), 0], [0.64, 0.052, 0.64], steel);
+      for (const x of [-1, 1])
+        for (const z of [-1, 1])
+          box([x * 0.34, side * (face - 0.075), z * 0.34], [0.095, 0.145, 0.095], steel);
+      if (!carrier) {
+        box([0, -side * 0.48, 0], [1.065, 0.145, 1.07], paint);
+        box([0, -side * 0.61, 0.65], [0.84, 0.115, 0.08], paint);
+      }
+    }
     const size = carrier ? 1.8 : 1,
       half = size / 2,
       depth = carrier ? 1.78 : 1.95;
@@ -144,6 +192,7 @@ const Scene = (() => {
       box([0, y * 1.07, 0], [size * 0.74, 0.08, size * 0.74], dark);
       const port = carrier || sign * y < 0;
       if (port) {
+        collar(Math.sign(y));
         for (let k = 0; k < 10; k++) {
           const r = half * 0.52;
           box(
@@ -196,6 +245,25 @@ const Scene = (() => {
     return faces;
   }
   const meshes = [mesh(true, 0), mesh(false, 1), mesh(false, -1)];
+  // A locked joint has four green retaining jaws spanning both contact faces.
+  function drawJoint(c, point, size, project) {
+    const at = (x, y, z) => add(point, project([x * size, y * size, z * size]));
+    for (const sign of [-1, 1]) {
+      for (const [x, z] of [
+        [sign * 0.395, 0],
+        [0, sign * 0.395],
+      ]) {
+        if (project([x, 0, z])[2] < -1e-6) continue;
+        const ends = [at(x, -0.18, z), at(x, 0.18, z)];
+        c.lineCap = "round";
+        stroke(c, ends, "#061b24", Math.max(3, size * 0.145));
+        stroke(c, ends, "#67efb9", Math.max(1.7, size * 0.08));
+        const latch = at(x, 0, z);
+        dot(c, latch[0], latch[1], Math.max(1.25, 0.04 * size), "#d7fff0");
+      }
+    }
+    c.lineCap = "butt";
+  }
   function model(c, id, pos, scale, project) {
     const ordered = [];
     for (const face of meshes[id]) {
@@ -220,8 +288,8 @@ const Scene = (() => {
     c.restore();
   }
   // A port-plane inset separates the true radial / normal miss from the along-track gap.
-  function portScope(c, frame, width, height, focus) {
-    if (width < 660) return;
+  function portScope(c, frame, width, height, focus, opacity) {
+    if (opacity <= 0) return;
     const candidates = frame.craft
       .map((v, i) => ({ ...v, i }))
       .filter(
@@ -238,6 +306,7 @@ const Scene = (() => {
     const factor = 52 / r,
       gate = Tandem.limits.position * factor;
     c.save();
+    c.globalAlpha = opacity;
     c.translate(width - 178, Math.max(60, height / 2 - 107));
     c.fillStyle = "#081422f5";
     c.strokeStyle = "#334762";
@@ -290,22 +359,47 @@ const Scene = (() => {
     c.fillText("Ring radius 50 mm", 81, 204);
     c.restore();
   }
+  // Interpolate the meshes between the recorded seconds. Never interpolate a
+  // latch flag: the jaws engage only on the accepted integer capture sample.
+  function sample(history, index, fraction = 0) {
+    const now = history[index],
+      next = history[index + 1];
+    if (!next || fraction <= 0) return now;
+    return {
+      ...now,
+      craft: now.craft.map((v, id) => {
+        const to = next.craft[id];
+        const state = v.state.map((x, k) => x + (to.state[k] - x) * fraction);
+        const pullIn = v.mode !== "Docked" && to.mode === "Docked" ? smooth(fraction) : 0;
+        return { ...v, state, portRange: v.portRange + (to.portRange - v.portRange) * fraction, pullIn };
+      }),
+    };
+  }
   function create(canvas) {
-    let yaw = -0.48,
+    let autoAngle = true,
+      yaw = -0.48,
       pitch = 0.57,
       zoom = 1,
       focus = -1,
       sky = null,
       travel = true,
       drag = null;
-    let current, selection;
+    let current,
+      selection,
+      previousFraction = 0;
     const reset = () => {
+      autoAngle = true;
       yaw = -0.48;
       pitch = 0.57;
       zoom = 1;
       focus = -1;
     };
-    function paint(result = current, index = selection) {
+    function paint(
+      result = current,
+      index = selection,
+      fraction = arguments.length ? 0 : previousFraction,
+    ) {
+      previousFraction = fraction;
       current = result;
       selection = index;
       if (!result) return;
@@ -321,23 +415,46 @@ const Scene = (() => {
       c.setTransform(res, 0, 0, res, 0, 0);
       sky ??= background(Math.round(w), Math.round(h));
       c.drawImage(sky, 0, 0, w, h);
-      const frame = result.history[index],
-        p = result.plan;
-      const pivot = focus < 0 ? [0, 0, 0] : frame.craft[focus].state;
+      const p = result.plan;
+      const frame = sample(result.history, index, fraction);
+      const distances = frame.craft.map((v) => v.portRange);
+      const outer = Math.max(...distances);
+      const tracked = focus >= 0 ? distances[focus] : outer;
+      const far = Math.max(6, p.span * 0.5);
+      // Frame the entire attached assembly at the end of a pass, including in
+      // tracking mode. Position and magnification depend only on the current
+      // sample so that scrubbing backwards exactly reverses the approach.
+      const close = 1 - smooth((tracked - 2.1) / (Math.min(14, far) - 2.1));
+      const span = w;
+      const mix = (a, b) => a + (b - a) * close;
+      const bearing = yaw + close * 0.255 * (autoAngle ? 1 : 0);
       const basis = (v) => {
-        const depth = -v[0] * cos(yaw) + v[1] * sin(yaw);
+        const depth = -v[0] * cos(bearing) + v[1] * sin(bearing);
         return [
-          v[1] * cos(yaw) + v[0] * sin(yaw),
+          v[1] * cos(bearing) + v[0] * sin(bearing),
           -v[2] * cos(pitch) + depth * sin(pitch),
           depth * cos(pitch) + v[2] * sin(pitch),
         ];
       };
-      const extent = Math.max(10, p.span * 0.5, ...frame.craft.map((v) => Dynamics.norm(v.state)));
-      const scale = (Math.min(w * 0.39, h * 0.479) / extent) * zoom * (focus < 0 ? 1 : 2.4);
-      const at = (v) => {
+      const overview = clamp(Math.min(w, h) * 0.049, 11, 25);
+      const bodyScale = Math.min(span * 0.078, h * 0.12);
+      const size = mix(overview, bodyScale) * Math.min(1.55, Math.sqrt(zoom));
+      const unit = size * mix(0.78, 1);
+      const mount = carrierFace * size + deputyFace * unit;
+      const available = Math.max(20, span * 0.475 - mount - 1.65 * unit - (w >= 720 ? 95 : 0));
+      const formationScale = Math.max(16, Math.min(w * 0.404, h * 0.505) - mount) / Math.max(far, outer);
+      const scale = mix(formationScale * (focus < 0 ? 1 : 2.4), available / Math.max(1.84, outer)) * zoom;
+      const layouts = frame.craft.map((v, k) => placement(v, k, Tandem.limits.port, size, unit, scale));
+      const pivot =
+        focus < 0 ? [0, 0, 0] : layouts[focus].center.map((component) => component * (1 - close));
+      const screen = (v) => {
         const a = basis(minus(v, pivot));
-        return [w * 0.5 + a[0] * scale, h * 0.49 + a[1] * scale, a[2]];
+        return [span * 0.5 + a[0], h * 0.49 + a[1], a[2]];
       };
+      const at = (v) => screen(v.slice(0, 3).map((a) => a * scale));
+      const origin = screen([0, 0, 0]);
+      const positions = [origin, ...layouts.map((o) => screen(o.center))];
+      const pathPoint = (v, k) => screen(placement(v, k, Tandem.limits.port, size, unit, scale).center);
       const gridStep =
         10 ** Math.floor(Math.log10(65 / scale)) *
         (65 / scale / 10 ** Math.floor(Math.log10(65 / scale)) > 4 ? 5 : 2);
@@ -348,45 +465,29 @@ const Scene = (() => {
         }
       }
       if (travel) {
+        c.save();
+        c.globalAlpha = 1 - 0.79 * close;
         for (let k = 0; k < 2; k++) {
-          const pts = result.history.map((f) => at(f.craft[k].state));
+          const pts = result.history.map((f) => pathPoint(f.craft[k], k));
           stroke(c, pts, colors[k] + "85", 1.35, [3, 5]);
           stroke(c, pts.slice(0, index + 1), colors[k] + "df", 1.55);
-          const goal = at(Tandem.geometry(p, k).station);
+          const goal = pathPoint({ state: Tandem.geometry(p, k).station, mode: "Survey" }, k);
           c.strokeStyle = colors[k] + "aa";
           c.beginPath();
           c.arc(goal[0], goal[1], 6, 0, 2 * pi);
           c.stroke();
         }
+        c.restore();
       }
-      if (frame.collecting)
-        stroke(
-          c,
-          frame.craft.map((v) => at(v.state)),
-          "#9bf0c8",
-          1.5,
-          [7, 6],
-        );
-      const positions = [at([0, 0, 0]), ...frame.craft.map((v) => at(v.state))];
-      const size = clamp(Math.min(w, h) * 0.049, 11, 25) * Math.min(1.55, Math.sqrt(zoom));
+      if (frame.collecting) stroke(c, positions.slice(1), "#9bf0c8", 1.5, [7, 6]);
+      // Never cull a vehicle by range, capture state or selected camera.
       const list = positions.map((pt, j) => ({ pt, j })).sort((a, b) => a.pt[2] - b.pt[2]);
-      for (const { pt, j } of list) {
-        if (j && frame.craft[j - 1].mode === "Docked" && focus !== j - 1) continue;
-        if (j && focus < 0 && Math.hypot(positions[0][0] - pt[0], positions[0][1] - pt[1]) < size * 1.55)
-          continue;
-        if (
-          !j &&
-          focus >= 0 &&
-          Math.hypot(positions[focus + 1][0] - pt[0], positions[focus + 1][1] - pt[1]) <= 95
-        )
-          continue;
-        if (j && focus >= 0 && j !== focus + 1) continue;
-        model(c, j, pt, size * (j === 0 ? 1 : 0.78) * (focus === j - 1 && focus !== -1 ? 1.6 : 1), basis);
-      }
+      for (const { pt, j } of list) model(c, j, pt, j ? unit : size, basis);
+      for (const o of layouts) if (o.locked) drawJoint(c, screen([0, o.socket, 0]), size, basis);
       function tag(pt, title, sub, color, dx, dy) {
         const [x, y] = pt;
         if (x < -10 || x > w + 10 || y < -10 || y > h + 10) return;
-        const tx = clamp(x + dx, 10, w - 109),
+        const tx = clamp(x + dx, 10, span - 109),
           ty = clamp(y + dy, 45, h - 63);
         stroke(
           c,
@@ -409,31 +510,50 @@ const Scene = (() => {
         c.fillStyle = "#dae6ee";
         c.fillText(sub, tx + 9, ty + 30);
       }
-      const small = w < 530;
-      if (
-        focus < 0 ||
-        Math.hypot(positions[focus + 1][0] - positions[0][0], positions[focus + 1][1] - positions[0][1]) >
-          95
-      )
-        tag(positions[0], "KESTREL", "8U carrier", "#e9edf4", small ? -46 : -78, small ? 55 : 77);
+      const small = span < 530;
+      const carrier = frame.craft.filter((v) => v.mode === "Docked").length;
+      const near = close > 0.53;
+      tag(
+        origin,
+        "KESTREL",
+        carrier ? carrier + " / 2 locked" : "8U carrier",
+        "#e9edf4",
+        near ? -49 : small ? -46 : -78,
+        near ? Math.min(3.25 * size, h * 0.38) : small ? 55 : 77,
+      );
       for (let k = 0; k < 2; k++) {
-        const v = frame.craft[k];
-        if ((v.mode === "Docked" && focus !== k) || (focus >= 0 && k !== focus)) continue;
-        const pt = positions[k + 1];
-        const side = pt[0] >= w / 2 ? 1 : -1;
-        const close = Math.hypot(positions[0][0] - pt[0], positions[0][1] - pt[1]) < 100;
+        const v = frame.craft[k],
+          pt = positions[k + 1];
+        const side = pt[0] >= origin[0] ? 1 : -1;
+        const alongside = Math.hypot(pt[0] - origin[0], pt[1] - origin[1]) < 115;
+        const port = k ? "B" : "A";
+        const locked = layouts[k].locked;
+        const status = locked
+          ? "LOCKED  " + port
+          : v.mode === "Capture"
+            ? "NO LATCH"
+            : v.portRange.toFixed(2) + " m";
         tag(
           pt,
           names[k] + "  /  2U",
-          v.portRange.toFixed(2) + " m",
+          status,
           colors[k],
-          close ? (side > 0 ? 27 : -125) : side > 0 ? 10 : -102,
-          close ? -100 : pt[1] < h / 2 ? -64 : 38,
+          near ? (side > 0 ? -29 : -69) : alongside ? (side > 0 ? 20 : -118) : side > 0 ? 10 : -102,
+          near ? 58 - pt[1] : alongside ? -100 : pt[1] < h / 2 ? -64 : 38,
         );
       }
+      canvas.setAttribute(
+        "aria-label",
+        frame.craft
+          .map((v, k) => Tandem.vehicles[k] + " at port " + (k ? "B" : "A") + " · " + v.mode)
+          .join(", "),
+      );
       c.font = "11px monospace";
       c.fillStyle = "#b7cddd";
-      portScope(c, frame, w, h, focus);
+      // Fade in the precision instrument only when the right margin is free.
+      // Opening or closing the instrument must never move the carrier.
+      const free = w - Math.max(...positions.map((pt) => pt[0])) - 1.72 * unit;
+      if (w >= 720) portScope(c, frame, w, h, focus, close * smooth((free - 158) / 25));
       const ruler = gridStep * scale;
       stroke(
         c,
@@ -483,6 +603,7 @@ const Scene = (() => {
       if (cmd === "home") reset();
       if (cmd === "top") {
         reset();
+        autoAngle = false;
         yaw = 0;
         pitch = 1.565;
       }
@@ -498,5 +619,7 @@ const Scene = (() => {
     new ResizeObserver(() => paint()).observe(canvas);
     return { paint, control, reset };
   }
-  return { create };
+  return { create, placement, carrierFace, deputyFace, sample };
 })();
+
+if (typeof module === "object") module.exports = Scene;

@@ -1087,3 +1087,22 @@ dialog h3:not(:first-child) {
     gap: 5px;
   }
 }
+
+#dockReplay {
+  color: var(--ice);
+  border: 1px solid #314d61;
+  background: #152938;
+  font-size: 12px;
+}
+#dockReplay:hover {
+  background: #213d50;
+}
+@media (max-width: 640px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+  #dockReplay {
+    order: 4;
+    width: 100%;
+  }
+}
