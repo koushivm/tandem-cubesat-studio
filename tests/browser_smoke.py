@@ -31,7 +31,47 @@ def smoke(page, html):
         select("#camera", cam)
     for tool in ("plus", "minus", "paths", "paths", "home"):
         click("[data-view=" + tool + "]")
+    # Count actual rendered body faces and green jaw strokes, independent of HUD text.
+    page.evaluate("""() => {
+        const c=document.querySelector('#view').getContext('2d');
+        const replace=(key,fn)=>{
+            const original=c[key].bind(c);
+            c[key]=(...args)=>{fn(...args);return original(...args)};
+        };
+        replace("drawImage",()=>{window.rendered={labels:[],locks:0,meshes:0}});
+        replace("fillText",text=>window.rendered.labels.push(text));
+        replace("stroke",()=>{if(c.strokeStyle==="#67efb9")window.rendered.locks++});
+        replace("translate",()=>window.rendered.meshes++);
+    }""")
+    def view_at(t):
+        return page.evaluate("""t=>{
+            const slider=document.getElementById('seek');
+            slider.value=t;
+            slider.dispatchEvent(new Event('input'));
+            return window.rendered;
+        }""", t)
+    click("#dockReplay")
+    assert find("#rate").input_value() == "5"
+    assert int(find("#seek").input_value()) >= 589
+    click("#play")
+    for width in (390, 1440):
+        page.set_viewport_size({"width": width, "height": 906})
+        for cam in ("top", "aster", "nova", "home"):
+            select("#camera", cam)
+            for t, count in ((649, 0), (650, 1), (704, 1), (705, 2), (649, 0)):
+                out = view_at(t)
+                assert out["meshes"] >= 3, out
+                assert sum("LOCKED" in label for label in out["labels"]) == count, out
+                assert (out["locks"] > 0) == (count > 0), out
+                for name in ("ASTER", "NOVA", "KESTREL"):
+                    assert any(name in label for label in out["labels"]), out
+    assert "Both ports locked" not in find("#collection").inner_text()
+    view_at(705)
+    assert "2/2" in find("#collection").inner_text()
     select("#presets", "Biased camera")
+    missed = view_at(705)
+    assert "NO LATCH" in missed["labels"]
+    assert "LOCKED  B" not in missed["labels"]
     click("[data-tab=review]")
     assert "120.6 mm" in find("#reports").inner_text()
     select("#variable", "error")
