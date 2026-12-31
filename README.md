@@ -20,6 +20,14 @@ Kestrel, a simulated 8U carrier, releases two 2U satellites called Aster and Nov
 
 The app runs entirely on your machine. No API keys, accounts, build step or external assets are needed. Use **Save plan** to keep an experiment before closing the tab.
 
+## Watch both ports latch
+
+In **Stereo survey**, press **Replay docking**. The camera returns to the formation and starts at T+09:49 at 5× speed. Aster attaches to port A at T+10:50 and stays visible as Nova closes on port B at T+11:45. Green retaining jaws appear only when the simulator accepts a capture. The final frame shows both satellites attached to the outside of Kestrel. Drag to inspect the connection or select **Top view**.
+
+![Aster and Nova attached at opposite ends of Kestrel with both ports locked](docs/docked.png)
+
+The spacecraft are enlarged to make the mating surfaces visible. Use the numeric range and speed for measurements. For a missed latch, try **Biased camera** and inspect T+11:45. Nova remains separate while Aster stays attached.
+
 ## Two ways a return can fail
 
 In **Biased camera**, the controller steers toward a false center. The simulated vehicle slows down to about 0.1 mm/s but is still 120.6 mm from its port on the last attempt. The latch requires a three-dimensional distance of at most 50 mm and a speed of at most 25 mm/s. Nova times out and retreats.
