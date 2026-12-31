@@ -62,7 +62,11 @@ The calibration sweep reuses a seed at the same row index for every setting, so 
 
 ## Interpretation and omissions
 
-Spacecraft meshes are enlarged independently of the grid. In close formation the display suppresses overlapping meshes. The wide-screen port inset projects the true miss onto the radial–normal plane. Positive axial distance is outward from the assigned port. The ring alone cannot establish capture. The numerical range and velocity checks use all three axes.
+The rendered carrier has two opposing collars. Aster uses port A on the positive along-track side and Nova uses port B on the negative side. Each deputy's graphical center includes the length of its nose and the carrier collar. At a latch the two faces coincide, the retaining jaws turn green and both meshes remain on screen. A small illustrative clearance distinguishes an unlatched approach from contact. A failed approach leaves the jaws open.
+
+The camera magnifies the assembly on approach. The grid measures the local distance scale. Meshes and open clearance are enlarged to keep the interfaces readable, so measuring center-to-center pixels will not reproduce the telemetry. Intermediate display frames interpolate between one-second samples. The contact flag changes only at the recorded latch event. The jaws illustrate the discrete latch decision. No contact forces or mechanical actuation are solved.
+
+When there is room beside the formation, the wide-screen port inset projects the true miss onto the radial–normal plane. Positive axial distance is outward from the assigned port. The ring alone cannot establish capture. The numerical range and velocity checks use all three axes.
 
 The simulation omits differential drag, gravity harmonics, third-body effects, orbit-estimation errors, attitude, plume effects, actuator dynamics, thermal effects, detailed communications, finite-size collision detection, capture dynamics, image quality and mechanical packaging. The stereo time is a geometric proxy. A commanded retreat is not guaranteed to clear obstacles. This project cannot establish vehicle feasibility or support real operations.
 
