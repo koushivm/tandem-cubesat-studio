@@ -115,7 +115,7 @@ const Experiment = (() => {
     if (text.length > 65536) throw Error("Mission files must be under 64 KB.");
     const data = JSON.parse(text);
     if (![1, 2].includes(data?.version) || data.vehicle !== "tandem-8u")
-      throw Error("Select a Tandem v1 or v2 plan.");
+      throw Error("Select a compatible Tandem mission plan.");
     if (data.version === 1) {
       const required = T.fields
         .slice(0, 17)
@@ -126,7 +126,7 @@ const Experiment = (() => {
         required.some((k) => !Object.hasOwn(data.plan, k)) ||
         Object.keys(data.plan).some((k) => !required.includes(k))
       )
-        throw Error("Incomplete or unknown v1 field.");
+        throw Error("The older plan has a missing or unrecognized field.");
       return T.validate({ ...T.baseline, ...data.plan });
     }
     return T.validate(data.plan);

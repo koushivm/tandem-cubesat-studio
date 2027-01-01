@@ -1,12 +1,4 @@
-/* Tandem 2 — shared control surfaces */
-.release {
-  color: #ffb06b;
-  font: 12px var(--mono);
-  letter-spacing: 0;
-  border: 1px solid #865636;
-  padding: 2px 4px;
-  border-radius: 5px;
-}
+/* Tandem shared controls */
 .bar {
   gap: 14px;
 }
@@ -514,9 +506,6 @@ button:disabled {
   #deck .timeline {
     padding: 12px;
   }
-  .release {
-    font-size: 10px;
-  }
   .toolbar select {
     max-width: 88px;
   }
@@ -550,7 +539,6 @@ button:disabled {
   }
 }
 @media (max-width: 375px) {
-  .release,
   .tools svg:not(#help svg) {
     display: none;
   }
