@@ -1,4 +1,4 @@
-# Tandem 2 · CubeSat Mission Studio
+# Tandem 2.1 · CubeSat Mission Studio
 
 [![Verify Tandem](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-73dcbc)](LICENSE)
@@ -9,7 +9,9 @@ Kestrel, a simulated 8U carrier, releases two 2U satellites called Aster and Nov
 
 [**Open the standalone file on GitHub**](Tandem.html) · [Mission exercises](docs/operations.md) · [Model and assumptions](docs/model.md) · [Reproduction guide](docs/experiments.md)
 
-![Tandem flight deck showing the two deputies at their survey stations above Earth](docs/flight-deck.png)
+![Accelerated docking replay with Earth passing from daylight to night below both ports](docs/orbital-docking.gif)
+
+**New in 2.1** · Press **Replay docking** on the [flight deck](docs/flight-deck.png). Watch the ground move beneath Aster and Nova as the formation enters eclipse. The preview above is sped up. In the app you can slow either approach to quarter speed.
 
 ## Try it in one minute
 
@@ -28,6 +30,19 @@ In **Stereo survey**, press **Replay docking**. The camera returns to the format
 ![Aster and Nova attached at opposite ends of Kestrel with both ports locked](docs/docked.png)
 
 The spacecraft are enlarged to make the mating surfaces visible. Use the numeric range and speed for measurements. For a missed latch, try **Biased camera** and inspect T+11:45. Nova remains separate while Aster stays attached.
+
+## Direct a replay
+
+| Control | Effect |
+| --- | --- |
+| Port A / Port B | Replay the last 12 seconds before the selected vehicle's final capture check. The clip includes a second after that check when available. A disabled button means the vehicle never reached the check. |
+| Earth | Choose the horizon height, lighting, clouds, stars and instrument overlays. The default follows the flight clock, including fractional seconds between telemetry samples. |
+| Flyaround / Side view | Sweep past the assembly or inspect both collars from the side. Drag to take manual control. |
+| Expand | Fill the window while keeping the flight controls. Press Escape to leave. |
+| Clean view | Hide the instrument overlays and trajectories. The physical latch indicators remain visible. |
+| Save frame / Record | Download a PNG or up to 90 seconds of silent canvas video in supported browsers. Start playback, press Record and press Stop to save. |
+
+Earth motion pauses with the simulation. Moving the slider back to the same time restores the same view. The trainer opens on its exterior camera and runs on a separate clock. See [camera and recording notes](docs/operations.md#camera-and-recording) for performance and accessibility settings.
 
 ## Two ways a return can fail
 
@@ -110,11 +125,12 @@ node tests/randomized.js 1000
 
 The build creates `dist/Tandem.html`. After changing the source, copy the rebuilt file to `Tandem.html` in the repository root. CI runs the numerical and command-line tests on both Node versions and checks the bundled application byte for byte against a fresh build.
 
-The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run both scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline at eight viewport widths.
+The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run all three scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline at eight viewport widths.
 
 ```sh
 python tests/browser_smoke.py
 python tests/studio_smoke.py
+python tests/cinema_smoke.py
 ```
 
 | Module | Responsibility |
@@ -122,7 +138,9 @@ python tests/studio_smoke.py
 | [Dynamics](src/dynamics.js) | Closed-form relative motion, reference trajectories, feedback and seeded noise |
 | [Mission](src/mission.js) | Vehicle state machines, power, faults, event recorder and success criteria |
 | [Analysis](src/analysis.js) | Trials, paired settings, Wilson interval, serialization and CSV |
-| [Scene](src/scene.js) | Procedural Earth, spacecraft meshes, camera projection and port-plane instrument |
+| [Scene](src/scene.js) | Spacecraft meshes, camera projection and port-plane instrument |
+| [Horizon](src/horizon.js) and [WebGL renderer](src/planet-gl.js) | Spherical Earth, moving geography, cloud layers, atmospheric glow and eclipse lighting |
+| [Camera controls](src/cinema.js) | Motion preferences, expanded view, frame downloads and local video recording |
 | [Interface](src/app.js) | Playback, plan editing, experiments, plots and downloads |
 | [Avionics](src/avionics.js) | Command rules, relative angles, battery and thermal accounting |
 | [Pilot](src/pilot.js) | Fixed-step translation trainer, capture logic and trace |

@@ -45,7 +45,7 @@ The decision rules have access to simulated truth. In the biased camera case thi
 
 ## Energy and faults
 
-Each deputy starts with a configurable battery rated at 8 Wh by default. Nominal supply is 7.6 W in sunlight. Demand is 3.8 W plus 3 W in Survey and up to 8.5 W proportional to commanded throttle. A cylindrical shadow at zero solar beta angle gives eclipse fraction asin(R/r)/π centered at 180° of orbital phase. The flight-deck horizon is decorative. The Ground workspace uses the geographic projection below. Eclipse phase is an independent scenario setting.
+Each deputy starts with a configurable battery rated at 8 Wh by default. Nominal supply is 7.6 W in sunlight. Demand is 3.8 W plus 3 W in Survey and up to 8.5 W proportional to commanded throttle. A cylindrical shadow at zero solar beta angle gives eclipse fraction asin(R/r)/π centered at 180° of orbital phase. The exterior view uses the same orbital geometry as Ground. Artistic lighting and weather have no effect on the power model. Eclipse phase is an independent scenario setting.
 
 Battery reserve triggers a retreat. Charge can keep falling during that maneuver. Docked and parked states are held, with any continued station-keeping or bus loads omitted. After loss of control, unforced motion continues while the other deputy is active. Charge, tracking error and available impulse accounting stop at the terminal state.
 
@@ -85,6 +85,16 @@ During each collecting second the carrier accepts payload rate divided by eight 
 The eight city locations are illustrative. The scenario can use one custom location alone or add it to the preset network. Ground reception is independent of the deputy-control outage fault. The access model omits terrain, atmospheric and radio propagation, scheduling conflicts and modulation details.
 
 The map is made with [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), using the countries layer in the [QGIS world map GeoPackage](https://github.com/qgis/QGIS/blob/master/resources/data/README_world_map.md). The land polygons were merged, simplified with a 0.24° tolerance, filtered to omit small features and rounded to 0.01° in [coast.js](../src/coast.js). Only the background uses this data. Orbit and elevation calculations are independent of the map resolution.
+
+## Exterior Earth camera
+
+The spacecraft and Earth use separate projections. The formation uses an orthographic camera and enlarged meshes so the collars remain legible. The background uses a perspective camera at the chief altitude. The camera faces across the orbit with a small forward component. A gentle bank tied to argument of latitude changes the apparent horizon independently of the spacecraft view.
+
+For each image ray, the renderer solves for the nearer intersection with a sphere of radius 6371 km. The horizon depression angle is acos(R / (R + altitude)). A hit is transformed from the rotating radial, along-track and orbit-normal frame into Earth-fixed latitude and longitude. The transformation uses orbital argument of latitude, inclination and sidereal rotation, just like the Ground map. At nadir the two projections return the same coordinates. The test suite checks that identity and the location of the tangent ray.
+
+The coastline layer comes from the same offline polygons as the globe. Cloud patterns, weather drift, terrain colors, star positions, aurora and night lights are synthetic. In Mission light, a smooth blend around the cylindrical shadow boundary illustrates twilight. Solar input and the Sunlit / Eclipse indicator use the original discrete rule. The other lighting choices override appearance only. The source contains no imagery or observations from a live satellite.
+
+The renderer uses WebGL 2 when available without a major performance caveat. The Canvas 2D fallback precomputes ground intersections and interpolates geographic coordinates over short strips. It also runs if the graphics context is lost. The renderers can differ slightly in sharpness, filtering and atmospheric color. Both consume the same clock. The display is illustrative and unsuitable for camera calibration or navigation.
 
 ## Interpretation and omissions
 

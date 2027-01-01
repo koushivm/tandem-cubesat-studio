@@ -1,4 +1,4 @@
-# Tandem 2 mission exercises
+# Tandem 2.1 mission exercises
 
 Start with [Tandem.html](../Tandem.html) saved locally. The scenario menu loads a deterministic flight. **Missions** opens snapshots and challenges. Export the active plan before loading another scenario if you want to keep your work.
 
@@ -40,6 +40,20 @@ The trainer is a separate translation exercise. Choose a satellite and a startin
 - In **Manual**, W/S command normal acceleration, A/D command radial acceleration and Q/E command translation toward or away from the port. Release to coast. Space selects sustained braking. Select a steering mode again to resume motion. Touch users can hold the corresponding buttons.
 - The reticle shows the lateral plane. Watch axial gap and speed as well. Stay within 50 mm of the port in three dimensions and at or below 25 mm/s for three seconds. Practice failures include excess speed, off-axis entry, crossing the port, exceeding 4 m from the port, spending the budget or reaching 180 seconds.
 - Download **Trace CSV** before resetting. It includes the control inputs, applied accelerations and pre-latch measurements every 0.1 seconds. Training has no effect on the main mission.
+
+## Camera and recording
+
+**Flight deck** opens at T+03:50. **Replay docking** starts both return sequences at T+09:49 in the default scenario. Select **Port A** or **Port B** to replay a specific attempt at 1×, then switch to 0.25× or 0.5× for slow motion. These controls also work on a failed attempt, where the jaws stay open. After a clip stops you can press Play to continue or scrub to another instant.
+
+Open **Earth** below either exterior camera. The settings are shared for this session. The camera dialog pauses playback so you can compare settings at one instant.
+
+- **Mission light** follows eclipse phase. **Blue daylight**, **Sunrise** and **Aurora night** are artistic alternatives. **Deep space** removes the Earth. Turn off clouds to see the underlying coastline.
+- **Stationary** freezes the background at its current orbital time. **Follow orbit** restores synchronization. The app starts in Stationary if the browser requests reduced motion.
+- Choose **Performance** for a smaller Canvas 2D background or **High detail** for a larger rendering budget. The spacecraft and their port labels keep the display resolution.
+- Open **Expand** before recording for a larger composition. **Clean view** removes the grid, tags, precision inset, scale and guides. Green locking jaws stay visible. Select the same control again to restore the instruments.
+- **Save frame** downloads the active canvas. **Record** uses the browser's local canvas stream, without screen capture, microphone or webcam. Start the simulation first. Press Stop to save WebM or MP4 according to browser support. Changing workspaces, entering the reticle or reaching 90 seconds ends the recording. Use PNG if video recording is unavailable. HTML controls and telemetry outside the canvas are excluded.
+
+Training starts on the exterior view. For a practice state the orbital clock begins at the selected vehicle's planned gate time. **Use flight at gate** starts at the actual approach timestamp, including prior holds. Pausing the exercise freezes both its vehicle and its sky.
 
 ## Recover the payload
 

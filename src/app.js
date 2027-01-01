@@ -37,7 +37,7 @@
     b.insertAdjacentHTML("afterbegin", icon(b.dataset.icon));
     if (b.ariaLabel) b.title = b.ariaLabel;
   }
-  const scene = Scene.create($("view"));
+  const scene = Scene.create($("view"), Cinema.settings);
   const tone = (i) => (i ? "amber" : "ice");
   const who = (name) => (name === "Aster" ? "ice" : name === "Nova" ? "amber" : "muted");
   const clock = (t) => [Math.floor(t / 60), t % 60].map((n) => String(n).padStart(2, "0")).join(":");
@@ -65,6 +65,9 @@
     scenario;
   function switchTo(tab) {
     pause();
+    Cinema.leave();
+    elapsed = 0;
+    stopAt = null;
     document.body.dataset.tab = tab;
     for (const el of all(".tab")) el.hidden = el.id !== tab;
     for (const el of all("[data-tab]")) {
@@ -152,36 +155,51 @@
   }
   function jump(when) {
     pause();
+    stopAt = null;
+    elapsed = 0;
     render(when);
   }
   function inspect(when) {
+    stopAt = null;
+    elapsed = 0;
     t = when;
     switchTo("deck");
   }
-  let lastPaint = 0;
+  let lastPaint = 0,
+    stopAt = null;
   function tick(now) {
     if (!playing) return;
-    elapsed += (Math.min(250, now - last) / 1000) * Number($("rate").value);
+    elapsed += (Math.max(0, Math.min(250, now - last)) / 1000) * Number($("rate").value);
     last = now;
+    const end = stopAt ?? result.summary.duration;
+    if (t + elapsed >= end) {
+      render(end);
+      stopAt = null;
+      elapsed = 0;
+      pause();
+      return;
+    }
     const amount = Math.floor(elapsed);
     if (amount) {
       elapsed -= amount;
       render(t + amount, elapsed);
       lastPaint = now;
-    } else if (now - lastPaint >= 1000 / 30) {
+    } else if (now - lastPaint >= 1000 / 50) {
       scene.paint(result, t, elapsed);
       lastPaint = now;
     }
-    if (t >= result.summary.duration) pause();
-    else raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   }
   $("play").onclick = () => {
     if (playing) return pause();
-    if (t >= result.summary.duration) render(0);
+    if (t >= result.summary.duration) {
+      render(0);
+      elapsed = 0;
+    }
     playing = true;
     playLabel();
-    elapsed = 0;
     last = performance.now();
+    lastPaint = last;
     raf = requestAnimationFrame(tick);
   };
   $("dockReplay").onclick = () => {
@@ -196,6 +214,17 @@
     jump(Math.max(0, Math.min(when, result.summary.duration - 1)));
     $("play").click();
   };
+  function replayPort(id) {
+    const craft = result.summary.craft[id];
+    if (!craft.attempt) return;
+    const end = craft.attempt.t;
+    scene.reset();
+    $("camera").value = "home";
+    $("rate").value = "1";
+    jump(Math.max(0, end - 12));
+    stopAt = Math.min(end + 1, result.summary.duration);
+    $("play").click();
+  }
   $("seek").oninput = (e) => jump(+e.target.value);
   for (const b of all("[data-jump]"))
     b.onclick = () => {
@@ -735,6 +764,8 @@
   };
   function load(plan, name, when, retain = false) {
     const sim = T.simulate(plan);
+    stopAt = null;
+    elapsed = 0;
     note("");
     pause();
     result = sim;
@@ -764,11 +795,14 @@
     $("seek").max = result.summary.duration;
     delete $("log").dataset.rows;
     scene.reset();
+    Cinema.mission(sim);
     $("camera").value = "home";
     studio.bind(sim, name);
     populate();
     lanes();
     report();
+    stopAt = null;
+    elapsed = 0;
     t = when;
     switchTo("deck");
   }
@@ -788,6 +822,13 @@
     pair,
     option,
     now: () => t,
+  });
+  Cinema.connect({
+    scene,
+    practice: studio.practiceCamera,
+    replayPort,
+    now: () => t,
+    freeze: studio.freeze,
   });
   load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
 })();

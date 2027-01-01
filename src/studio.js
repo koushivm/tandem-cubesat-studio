@@ -958,13 +958,15 @@ const Studio = (() => {
       stamp = 0,
       bank = 0;
     const keys = new Set();
-    const practiceCamera = Scene.create($("exterior"));
+    const practiceCamera = Scene.create($("exterior"), Cinema.settings);
     practiceCamera.control("paths");
     $("trainingView").onchange = () => {
       const mode = $("trainingView").value;
       $("exterior").hidden = $("cameraNote").hidden = mode === "scope";
       $("port").hidden = mode !== "scope";
-      practiceCamera.control(mode === "top" ? "top" : "home");
+      if (mode === "scope") Cinema.stopRecording();
+      $("practicebar").hidden = mode === "scope";
+      practiceCamera.control(["top", "profile", "sweep"].includes(mode) ? mode : "home");
       paintFlight();
     };
     function paintPractice(v, a) {
@@ -984,7 +986,8 @@ const Studio = (() => {
           speed: controlled ? a.speed : 0,
         };
       });
-      practiceCamera.paint({ plan: p, history: [{ craft }] }, 0);
+      const t = (v.source ?? T.geometry(p, v.id).gateTime) + a.elapsed + (running ? bank : 0);
+      practiceCamera.paint({ plan: p, history: [{ craft, t }] }, 0);
     }
     function stopFlight() {
       running = false;
@@ -1174,7 +1177,7 @@ const Studio = (() => {
       }
       if (id === "design") compare();
     }
-    return { bind, frame, tab, freeze };
+    return { bind, frame, tab, freeze, practiceCamera };
   }
   return { create };
 })();
