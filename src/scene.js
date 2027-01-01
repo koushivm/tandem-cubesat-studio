@@ -25,82 +25,6 @@ const Scene = (() => {
     c.fillStyle = fill;
     c.fill();
   }
-  function background(w, h) {
-    const buf = document.createElement("canvas");
-    buf.width = w;
-    buf.height = h;
-    const c = buf.getContext("2d");
-    const rnd = Dynamics.gaussian(1781);
-    const sky = c.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, "#050a14");
-    sky.addColorStop(0.75, "#101f35");
-    sky.addColorStop(1, "#102d48");
-    c.fillStyle = sky;
-    c.fillRect(0, 0, w, h);
-    for (let i = 0; i < (w * h) / 430; i++) {
-      const x = Math.abs(rnd() * w) % w,
-        y = Math.abs(rnd() * h) % h;
-      dot(c, x, y, i % 16 === 0 ? 1 : 0.48, "rgba(206,227,251," + (0.15 + Math.abs(rnd()) * 0.23) + ")");
-    }
-    // Shaded, procedural Earth limb. This art layer has no geographic meaning.
-    const s = Math.min(1, 1100 / w),
-      W = Math.round(w * s),
-      H = Math.round(h * s);
-    const earth = document.createElement("canvas");
-    earth.width = W;
-    earth.height = H;
-    const ctx = earth.getContext("2d"),
-      img = ctx.createImageData(W, H);
-    const random = new Float32Array(65536);
-    for (let i = 0; i < random.length; i++) random[i] = rnd();
-    function noise(x, y) {
-      const X = Math.floor(x),
-        Y = Math.floor(y),
-        a = x - X,
-        b = y - Y;
-      const i = X + Y * 256;
-      return (
-        (random[i & 65535] * (1 - a) + random[(i + 1) & 65535] * a) * (1 - b) +
-        (random[(i + 256) & 65535] * (1 - a) + random[(i + 257) & 65535] * a) * b
-      );
-    }
-    const radius = 2.3 * W;
-    for (let x = 0; x < W; x++) {
-      const tangent = 0.76 * H + radius - Math.sqrt(radius ** 2 - (x - W * 0.73) ** 2);
-      for (let y = Math.max(0, Math.floor(tangent) - 80); y < H; y++) {
-        const d = y - tangent,
-          idx = 4 * (y * W + x),
-          light = 0.28 + (0.72 * x) / W;
-        let r,
-          g,
-          b,
-          a = 255;
-        if (d < 0) {
-          const t = Math.exp(d / 13);
-          r = 36 + 135 * t ** 4;
-          g = 114 + 120 * t * t;
-          b = 244;
-          a = (t * 172 + 66 * t ** 3) * light;
-        } else {
-          const u = x * 0.031,
-            v = Math.sqrt(d + 1) * 1.47;
-          let detail = 0;
-          for (let k = 1; k <= 32; k *= 2)
-            detail += noise(k * (u + 0.43 * v), k * (v + 0.15 * Math.sin(u))) / Math.pow(k, 0.63);
-          const cloud = clamp((detail + 0.18) * 0.8, 0, 1),
-            fade = Math.exp(-d / (H * 0.19)),
-            shine = Math.exp(-d / 6);
-          r = (12 + cloud * 56 + 136 * shine) * light * fade;
-          g = (49 + cloud * 76 + 112 * shine) * light * fade;
-          b = (96 + cloud * 74 + 94 * shine) * light * fade;
-        }
-        img.data.set([r, g, b, a], idx);
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    c.drawImage(earth, 0, 0, w, h);
-    return buf;
-  }
   // Distance from each mesh center to the outer flat face of its collar.
   const carrierFace = 1.23,
     deputyFace = 1.32;
@@ -382,19 +306,21 @@ const Scene = (() => {
       }),
     };
   }
-  function create(canvas) {
+  function create(canvas, settings = { ...Horizon.defaults }) {
+    const backdrop = Horizon.create();
+    let director = false;
     let autoAngle = true,
       yaw = -0.48,
       pitch = 0.57,
       zoom = 1,
       focus = -1,
-      sky = null,
       travel = true,
       drag = null;
     let current,
       selection,
       previousFraction = 0;
     const reset = () => {
+      director = false;
       autoAngle = true;
       yaw = -0.48;
       pitch = 0.57;
@@ -416,13 +342,13 @@ const Scene = (() => {
       if (canvas.width !== Math.round(w * res) || canvas.height !== Math.round(h * res)) {
         canvas.width = Math.round(w * res);
         canvas.height = Math.round(h * res);
-        sky = null;
       }
       const c = canvas.getContext("2d");
       c.setTransform(res, 0, 0, res, 0, 0);
-      sky ??= background(Math.round(w), Math.round(h));
-      c.drawImage(sky, 0, 0, w, h);
       const p = result.plan;
+      const time = (result.history[index].t ?? index) + (result.history[index + 1] ? fraction : 0);
+      backdrop.draw(c, w, h, p, time, settings);
+      const clean = settings.clean;
       const frame = sample(result.history, index, fraction);
       const distances = frame.craft.map((v) => v.portRange);
       const outer = Math.max(...distances);
@@ -434,13 +360,16 @@ const Scene = (() => {
       const close = 1 - smooth((tracked - 2.1) / (Math.min(14, far) - 2.1));
       const span = w;
       const mix = (a, b) => a + (b - a) * close;
-      const bearing = yaw + close * 0.255 * (autoAngle ? 1 : 0);
+      const bearing = director
+        ? -0.22 + 0.28 * sin(time * 0.031)
+        : yaw + close * 0.255 * (autoAngle ? 1 : 0);
+      const elevation = director ? 0.48 + 0.18 * cos(time * 0.047) : pitch;
       const basis = (v) => {
         const depth = -v[0] * cos(bearing) + v[1] * sin(bearing);
         return [
           v[1] * cos(bearing) + v[0] * sin(bearing),
-          -v[2] * cos(pitch) + depth * sin(pitch),
-          depth * cos(pitch) + v[2] * sin(pitch),
+          -v[2] * cos(elevation) + depth * sin(elevation),
+          depth * cos(elevation) + v[2] * sin(elevation),
         ];
       };
       const overview = clamp(Math.min(w, h) * 0.049, 11, 25);
@@ -465,13 +394,14 @@ const Scene = (() => {
       const gridStep =
         10 ** Math.floor(Math.log10(65 / scale)) *
         (65 / scale / 10 ** Math.floor(Math.log10(65 / scale)) > 4 ? 5 : 2);
-      for (let j = -9; j <= 9; j++) {
-        for (const swap of [true, false]) {
-          const pts = [-9, 9].map((k) => at([gridStep * (swap ? k : j), gridStep * (swap ? j : k), 0]));
-          stroke(c, pts, j ? "#97c7f012" : "#97c7f03d", 0.9, j ? [] : [5, 5]);
+      if (!clean && settings.grid)
+        for (let j = -9; j <= 9; j++) {
+          for (const swap of [true, false]) {
+            const pts = [-9, 9].map((k) => at([gridStep * (swap ? k : j), gridStep * (swap ? j : k), 0]));
+            stroke(c, pts, j ? "#97c7f012" : "#97c7f03d", 0.9, j ? [] : [5, 5]);
+          }
         }
-      }
-      if (travel) {
+      if (travel && !clean) {
         c.save();
         c.globalAlpha = 1 - 0.79 * close;
         for (let k = 0; k < 2; k++) {
@@ -486,7 +416,7 @@ const Scene = (() => {
         }
         c.restore();
       }
-      if (frame.collecting) stroke(c, positions.slice(1), "#9bf0c8", 1.5, [7, 6]);
+      if (frame.collecting && !clean) stroke(c, positions.slice(1), "#9bf0c8", 1.5, [7, 6]);
       // Never cull a vehicle by range, capture state or selected camera.
       const list = positions.map((pt, j) => ({ pt, j })).sort((a, b) => a.pt[2] - b.pt[2]);
       for (const { pt, j } of list) {
@@ -534,36 +464,38 @@ const Scene = (() => {
       const small = span < 530;
       const carrier = frame.craft.filter((v) => v.mode === "Docked").length;
       const near = close > 0.53;
-      tag(
-        origin,
-        "KESTREL",
-        carrier ? carrier + " / 2 locked" : "8U carrier",
-        "#e9edf4",
-        near ? -49 : small ? -46 : -78,
-        near ? Math.min(3.25 * size, h * 0.38) : small ? 55 : 77,
-      );
-      for (let k = 0; k < 2; k++) {
-        const v = frame.craft[k],
-          pt = positions[k + 1];
-        const side = pt[0] >= origin[0] ? 1 : -1;
-        const alongside = Math.hypot(pt[0] - origin[0], pt[1] - origin[1]) < 115;
-        const port = k ? "B" : "A";
-        const locked = layouts[k].locked;
-        const status = locked
-          ? "LOCKED  " + port
-          : v.mode === "Settling"
-            ? "SETTLING"
-            : v.mode === "Capture"
-              ? "NO LATCH"
-              : v.portRange.toFixed(2) + " m";
+      if (!clean && settings.labels) {
         tag(
-          pt,
-          names[k] + "  /  2U",
-          status,
-          colors[k],
-          near ? (side > 0 ? -29 : -69) : alongside ? (side > 0 ? 20 : -118) : side > 0 ? 10 : -102,
-          near ? 58 - pt[1] : alongside ? -100 : pt[1] < h / 2 ? -64 : 38,
+          origin,
+          "KESTREL",
+          carrier ? carrier + " / 2 locked" : "8U carrier",
+          "#e9edf4",
+          near ? -49 : small ? -46 : -78,
+          near ? Math.min(3.25 * size, h * 0.38) : small ? 55 : 77,
         );
+        for (let k = 0; k < 2; k++) {
+          const v = frame.craft[k],
+            pt = positions[k + 1];
+          const side = pt[0] >= origin[0] ? 1 : -1;
+          const alongside = Math.hypot(pt[0] - origin[0], pt[1] - origin[1]) < 115;
+          const port = k ? "B" : "A";
+          const locked = layouts[k].locked;
+          const status = locked
+            ? "LOCKED  " + port
+            : v.mode === "Settling"
+              ? "SETTLING"
+              : v.mode === "Capture"
+                ? "NO LATCH"
+                : v.portRange.toFixed(2) + " m";
+          tag(
+            pt,
+            names[k] + "  /  2U",
+            status,
+            colors[k],
+            near ? (side > 0 ? -29 : -69) : alongside ? (side > 0 ? 20 : -118) : side > 0 ? 10 : -102,
+            near ? 58 - pt[1] : alongside ? -100 : pt[1] < h / 2 ? -64 : 38,
+          );
+        }
       }
       canvas.setAttribute(
         "aria-label",
@@ -573,10 +505,12 @@ const Scene = (() => {
       );
       c.font = "11px monospace";
       c.fillStyle = "#b7cddd";
+      if (clean) return;
       // Fade in the precision instrument only when the right margin is free.
       // Opening or closing the instrument must never move the carrier.
       const free = w - Math.max(...positions.map((pt) => pt[0])) - 1.72 * unit;
-      if (w >= 720) portScope(c, frame, w, h, focus, close * smooth((free - 158) / 25));
+      if (w >= 720 && settings.scope !== false)
+        portScope(c, frame, w, h, focus, close * smooth((free - 158) / 25));
       const ruler = gridStep * scale;
       stroke(
         c,
@@ -612,6 +546,13 @@ const Scene = (() => {
       }
     }
     canvas.onpointerdown = (e) => {
+      if (director) {
+        const time = current?.history[selection]?.t ?? 0;
+        yaw = -0.22 + 0.28 * sin(time * 0.031);
+        pitch = 0.48 + 0.18 * cos(time * 0.047);
+        autoAngle = director = false;
+        canvas.dispatchEvent(new Event("manualcamera"));
+      }
       drag = [e.clientX, e.clientY, yaw, pitch];
       canvas.setPointerCapture(e.pointerId);
     };
@@ -624,6 +565,16 @@ const Scene = (() => {
     canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = () => (drag = null);
     function control(cmd) {
       if (cmd === "home") reset();
+      if (cmd === "sweep") {
+        reset();
+        director = true;
+      }
+      if (cmd === "profile") {
+        reset();
+        autoAngle = false;
+        yaw = 0;
+        pitch = 0.19;
+      }
       if (cmd === "top") {
         reset();
         autoAngle = false;
@@ -631,6 +582,7 @@ const Scene = (() => {
         pitch = 1.565;
       }
       if (cmd === "aster" || cmd === "nova") {
+        reset();
         focus = cmd === "aster" ? 0 : 1;
         zoom = 1;
       }

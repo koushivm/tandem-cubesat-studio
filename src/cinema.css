@@ -1,0 +1,232 @@
+.filmbar,
+.clipBtns,
+.filmbar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filmbar {
+  padding: 6px 14px;
+  border-top: 1px solid var(--edge);
+  background: #0e1723;
+  justify-content: flex-end;
+  min-height: 47px;
+}
+.clipBtns {
+  margin-right: auto;
+}
+.filmbar button {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 5px 9px;
+  background: transparent;
+  border-color: transparent;
+  color: #bfd1e4;
+  white-space: nowrap;
+}
+.filmbar button[aria-pressed="true"],
+.filmbar button:hover {
+  background: #1d3145;
+  color: var(--ice);
+}
+.filmbar svg {
+  width: 16px;
+  height: 16px;
+}
+.clipBtns button {
+  font: 12px var(--mono);
+  background: #102537;
+  border: 1px solid #25455b;
+  color: var(--ice);
+}
+.clipBtns button + button {
+  color: #ffbc81;
+  background: #261e1a;
+  border-color: #624427;
+}
+.filmselect,
+.filmchecks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.filmselect select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.filmchecks {
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+  gap: 10px;
+}
+.filmchecks label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filmchecks input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ice);
+}
+#filmSettings .row {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+#filmSettings {
+  width: 510px;
+}
+.cleanFrame :is(.hud, .drag) {
+  display: none;
+}
+body.cinema {
+  overflow: hidden;
+}
+.cinema #screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--bg);
+  padding: 10px;
+  gap: 8px;
+  overflow: auto;
+}
+.cinema #deck .stage {
+  min-height: 200px;
+}
+.cinema #deck .timeline {
+  padding-block: 10px;
+  flex-shrink: 0;
+}
+.cinema #deck .viewer {
+  min-height: 308px;
+}
+.cinema .viewer .strip h2 {
+  display: flex;
+}
+#screen {
+  container-type: inline-size;
+}
+@container (max-width:730px) {
+  .filmbar {
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  .filmbar button {
+    padding-inline: 7px;
+  }
+  .filmbar button:not([data-film="earth"]) span {
+    display: none;
+  }
+  #screen .viewer .strip h2 {
+    display: none;
+  }
+}
+@container (max-width:395px) {
+  #screen .filmbar {
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  #screen .filmbar button {
+    padding-inline: 5px;
+  }
+  #screen .filmbar button[data-film] span {
+    display: none;
+  }
+  #screen .toolbar {
+    gap: 1px;
+  }
+  #screen .toolbar select {
+    max-width: 85px;
+  }
+}
+@media (max-width: 500px) {
+  .filmselect {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .filmchecks {
+    font-size: 12px;
+    column-gap: 6px;
+  }
+  #practicebar {
+    padding-inline: 4px;
+    gap: 2px;
+    justify-content: space-evenly;
+  }
+  #practicebar button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  #practicebar svg {
+    width: 14px;
+  }
+}
+@media (max-height: 540px) {
+  .cinema #screen {
+    padding: 2px;
+    gap: 2px;
+  }
+  .cinema #deck .viewer {
+    min-height: 196px;
+  }
+  .cinema #deck .stage {
+    min-height: 80px;
+  }
+  .cinema .legend,
+  .cinema .drag {
+    display: none;
+  }
+  .cinema #deck .timeline {
+    padding: 5px 10px;
+  }
+  .cinema .filmbar,
+  .cinema #deck .viewer .strip {
+    padding-block: 0;
+    min-height: 38px;
+  }
+}
+#filmNotice {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 12px;
+  border-radius: 8px;
+  border: 1px solid #526475;
+  box-shadow: 0 4px 22px #01050bd6;
+  background: #172635;
+  padding: 10px 16px;
+  font-size: 13px;
+  z-index: 90;
+  pointer-events: none;
+  max-width: 90vw;
+  width: max-content;
+}
+.filmbar [data-film="record"] svg {
+  color: #ff9982;
+}
+.filmbar [data-film="record"][aria-pressed="true"] {
+  background: #60252a;
+  color: #fff;
+}
+.filmbar [data-film="record"][aria-pressed="true"] svg {
+  fill: #ff6c5c;
+}
+@media (max-width: 550px) {
+  #practicebar [data-film="snapshot"] span,
+  #practicebar [data-film="clean"] span {
+    display: none;
+  }
+}
+@container (max-width:335px) {
+  #screen .filmbar button {
+    padding-inline: 4px;
+  }
+  #screen .clipBtns {
+    gap: 3px;
+  }
+}
