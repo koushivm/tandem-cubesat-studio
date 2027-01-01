@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090e15" />
-    <title>Tandem 2.1 · CubeSat Mission Studio</title>
+    <title>Tandem</title>
     <style>
 :root {
   color-scheme: dark;
@@ -1116,15 +1116,7 @@ dialog h3:not(:first-child) {
 }
 </style>
     <style>
-/* Tandem 2 — shared control surfaces */
-.release {
-  color: #ffb06b;
-  font: 12px var(--mono);
-  letter-spacing: 0;
-  border: 1px solid #865636;
-  padding: 2px 4px;
-  border-radius: 5px;
-}
+/* Tandem shared controls */
 .bar {
   gap: 14px;
 }
@@ -1632,9 +1624,6 @@ button:disabled {
   #deck .timeline {
     padding: 12px;
   }
-  .release {
-    font-size: 10px;
-  }
   .toolbar select {
     max-width: 88px;
   }
@@ -1668,7 +1657,6 @@ button:disabled {
   }
 }
 @media (max-width: 375px) {
-  .release,
   .tools svg:not(#help svg) {
     display: none;
   }
@@ -2044,7 +2032,7 @@ SOFTWARE.
               <circle cx="40" cy="17" r="4" fill="currentColor" />
             </g>
             <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
-          ><b>TANDEM</b><small class="release">2.1</small>
+          ><b>TANDEM</b>
         </div>
         <nav aria-label="Workspace">
           <button data-tab="deck" data-icon="deck">Flight deck</button>
@@ -3594,7 +3582,7 @@ const Experiment = (() => {
     if (text.length > 65536) throw Error("Mission files must be under 64 KB.");
     const data = JSON.parse(text);
     if (![1, 2].includes(data?.version) || data.vehicle !== "tandem-8u")
-      throw Error("Select a Tandem v1 or v2 plan.");
+      throw Error("Select a compatible Tandem mission plan.");
     if (data.version === 1) {
       const required = T.fields
         .slice(0, 17)
@@ -3605,7 +3593,7 @@ const Experiment = (() => {
         required.some((k) => !Object.hasOwn(data.plan, k)) ||
         Object.keys(data.plan).some((k) => !required.includes(k))
       )
-        throw Error("Incomplete or unknown v1 field.");
+        throw Error("The older plan has a missing or unrecognized field.");
       return T.validate({ ...T.baseline, ...data.plan });
     }
     return T.validate(data.plan);
