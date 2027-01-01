@@ -4,9 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090e15" />
-    <title>Tandem 2 · CubeSat Mission Studio</title>
+    <title>Tandem 2.1 · CubeSat Mission Studio</title>
     <link rel="stylesheet" href="src/style.css" />
     <link rel="stylesheet" href="src/studio.css" />
+    <link rel="stylesheet" href="src/cinema.css" />
   </head>
   <body>
     <header>
@@ -19,7 +20,7 @@
               <circle cx="40" cy="17" r="4" fill="currentColor" />
             </g>
             <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
-          ><b>TANDEM</b><small class="release">02</small>
+          ><b>TANDEM</b><small class="release">2.1</small>
         </div>
         <nav aria-label="Workspace">
           <button data-tab="deck" data-icon="deck">Flight deck</button>
@@ -66,7 +67,7 @@
       <section id="deck" class="tab">
         <div class="ribbon" id="ribbon"></div>
         <div class="split">
-          <div class="stack">
+          <div class="stack" id="screen">
             <article class="viewer">
               <div class="strip">
                 <h2><i class="live"></i>Formation view</h2>
@@ -74,6 +75,8 @@
                 <div class="toolbar">
                   <select id="camera" aria-label="Camera">
                     <option value="home">Free orbit</option>
+                    <option value="sweep">Flyaround</option>
+                    <option value="profile">Side view</option>
                     <option value="top">Top view</option>
                     <option value="aster">Track Aster</option>
                     <option value="nova">Track Nova</option>
@@ -97,6 +100,7 @@
                 <div class="hud"><span id="sun"></span><span id="collection"></span></div>
                 <div class="drag">Drag to rotate · Models enlarged</div>
               </div>
+              <div class="filmbar" id="filmbar"></div>
             </article>
             <article class="timeline">
               <div class="controls">
@@ -111,6 +115,8 @@
                   Replay docking
                 </button>
                 <select id="rate" aria-label="Playback speed">
+                  <option value="0.25">0.25×</option>
+                  <option value="0.5">0.5×</option>
                   <option value="1">1×</option>
                   <option value="5">5×</option>
                   <option value="10" selected>10×</option>
@@ -198,14 +204,17 @@
               <div class="strip">
                 <select id="trainingView" aria-label="Training camera">
                   <option value="scope">Port alignment</option>
-                  <option value="external">Exterior view</option>
+                  <option value="external" selected>Exterior view</option>
+                  <option value="sweep">Flyaround</option>
+                  <option value="profile">Side view</option>
                   <option value="top">Top view</option></select
                 ><span id="pilotStatus" class="kicker" role="status"></span>
               </div>
               <div class="simView">
-                <canvas hidden id="exterior" aria-label="Exterior practice camera"></canvas
-                ><canvas id="port" aria-label="Projected port alignment display"></canvas>
+                <canvas id="exterior" aria-label="Exterior practice camera"></canvas
+                ><canvas hidden id="port" aria-label="Projected port alignment display"></canvas>
               </div>
+              <div class="filmbar" id="practicebar"></div>
               <div class="strip wrap">
                 <div class="row">
                   <button id="fly" class="primary">Start</button><button id="newAttempt">Reset</button
@@ -223,7 +232,7 @@
             </article>
             <article class="panel">
               <h2>Instructor</h2>
-              <p id="cameraNote" hidden>
+              <p id="cameraNote">
                 Drag to rotate. The other satellite stays attached as a reference in this exercise.
               </p>
               <p id="instructor"></p>
@@ -562,6 +571,61 @@
         ><span>Educational simulation · No flight data</span>
       </footer>
     </main>
+    <div id="filmNotice" role="status" hidden></div>
+    <dialog id="filmSettings">
+      <div class="strip">
+        <h2>Orbital camera</h2>
+        <button type="button" id="closeFilm" aria-label="Close orbital camera" data-icon="close"></button>
+      </div>
+      <div class="panel">
+        <div class="filmselect">
+          <label
+            >Earth view<select id="framing">
+              <option value="orbit">Orbital horizon</option>
+              <option value="wide">Earth below</option>
+              <option value="low">Low horizon</option>
+              <option value="space">Deep space</option>
+            </select></label
+          >
+          <label
+            >Lighting<select id="lighting">
+              <option value="flight">Mission light</option>
+              <option value="blue">Blue daylight</option>
+              <option value="dawn">Sunrise</option>
+              <option value="night">Aurora night</option>
+            </select></label
+          >
+          <label
+            >Rendering<select id="detail">
+              <option value="auto">Balanced</option>
+              <option value="eco">Performance</option>
+              <option value="high">High detail</option>
+            </select></label
+          >
+          <label
+            >Earth motion<select id="earthMotion">
+              <option value="1">Follow orbit</option>
+              <option value="0">Stationary</option>
+            </select></label
+          >
+        </div>
+        <div class="filmchecks">
+          <label><input type="checkbox" id="showClouds" /> Cloud bands</label>
+          <label><input type="checkbox" id="showStars" /> Star field</label>
+          <label><input type="checkbox" id="showGrid" /> Orbital grid</label>
+          <label><input type="checkbox" id="showLabels" /> Vehicle labels</label>
+          <label><input type="checkbox" id="showScope" /> Port inset</label>
+        </div>
+        <p>
+          Mission light follows the eclipse clock. Other lighting modes are visual effects. All camera
+          settings apply to both exterior views and leave flight data unchanged.
+        </p>
+        <div class="row wrap">
+          <button id="resetFilm">Restore defaults</button
+          ><button id="doneFilm" class="primary">Done</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="commands">
       <div class="strip">
         <h2>Command console</h2>
@@ -640,6 +704,18 @@
           Restart at zero, press Space to play or pause, and use the arrow keys to step by a second.
           Select any event to inspect that instant. Drag to orbit or track a deputy with the camera menu.
         </p>
+        <h3>Watch Earth move</h3>
+        <p>
+          In Flight deck, press Replay docking. Use Port A or Port B for the last seconds of one attempt.
+          Earth opens the lighting and motion settings. Expand fills the window and Escape returns. Clean
+          view hides the overlays. Save frame exports the canvas as PNG. Record saves up to 90 seconds of
+          silent canvas video in supported browsers. Start playback, click Record, then Stop to download.
+        </p>
+        <p>
+          Docking opens on the exterior camera. Select Port alignment for the reticle, or Flyaround for a
+          changing angle. The Earth advances on the trainer clock. In practice, the other vehicle is
+          already attached.
+        </p>
         <h3>Break the plan</h3>
         <p>
           Choose Biased camera, then open Review. Nova sees a 12 cm offset on approach. Inspect its actual
@@ -675,8 +751,11 @@
     <script src="src/trades.js"></script>
     <script src="src/pilot.js"></script>
     <script src="src/coast.js"></script>
+    <script src="src/planet-gl.js"></script>
+    <script src="src/horizon.js"></script>
     <script src="src/instruments.js"></script>
     <script src="src/challenges.js"></script>
+    <script src="src/cinema.js"></script>
     <script src="src/studio.js"></script>
     <script src="src/app.js"></script>
   </body>
