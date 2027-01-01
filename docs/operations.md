@@ -1,4 +1,4 @@
-# Tandem 2.1 mission exercises
+# Tandem mission exercises
 
 Start with [Tandem.html](../Tandem.html) saved locally. The scenario menu loads a deterministic flight. **Missions** opens snapshots and challenges. Export the active plan before loading another scenario if you want to keep your work.
 

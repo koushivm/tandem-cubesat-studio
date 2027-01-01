@@ -1,4 +1,4 @@
-# Tandem 2.1 · CubeSat Mission Studio
+# Tandem
 
 [![Verify Tandem](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-73dcbc)](LICENSE)
@@ -11,7 +11,7 @@ Kestrel, a simulated 8U carrier, releases two 2U satellites called Aster and Nov
 
 ![Accelerated docking replay with Earth passing from daylight to night below both ports](docs/orbital-docking.gif)
 
-**New in 2.1** · Press **Replay docking** on the [flight deck](docs/flight-deck.png). Watch the ground move beneath Aster and Nova as the formation enters eclipse. The preview above is sped up. In the app you can slow either approach to quarter speed.
+Press **Replay docking** on the [flight deck](docs/flight-deck.png). Watch the ground move beneath Aster and Nova as the formation enters eclipse. The preview above is sped up. In the app you can slow either approach to quarter speed.
 
 ## Try it in one minute
 
@@ -57,7 +57,7 @@ In **Stereo survey**, trial 85 reaches the port plane limit *before* its planned
 | Workspace | What to try |
 | --- | --- |
 | Flight deck | Scrub both return paths, branch the mission with a command and follow either deputy through capture. |
-| Mission plan | Change any of 37 numeric inputs, select a preset fault and rerun the current timeline. Import version 1 or 2 plans. |
+| Mission plan | Change any of 37 numeric inputs, select a preset fault and rerun the current timeline. Import current or older mission plans. |
 | Docking | Fly with keyboard or touch controls, switch to assisted flight, inspect a top view and download the 10 Hz training trace. |
 | Ground | Rotate the globe or follow the flat map. Check elevation, handovers and actual data delivery. Jump to any forecast peak up to 24 hours ahead. |
 | Systems | Scrub nine channels, read thermal and battery margins, filter the flight recorder and export selected samples. |
@@ -122,6 +122,8 @@ node --test
 node build.js
 node tests/randomized.js 1000
 ```
+
+Keep the name **Tandem** and the download filenames `Tandem.html` and `Tandem.zip` unchanged across updates.
 
 The build creates `dist/Tandem.html`. After changing the source, copy the rebuilt file to `Tandem.html` in the repository root. CI runs the numerical and command-line tests on both Node versions and checks the bundled application byte for byte against a fresh build.
 
