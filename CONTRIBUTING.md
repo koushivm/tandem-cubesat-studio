@@ -20,6 +20,10 @@ You can contribute a repeatable mission, a failed prediction, a clearer explanat
 
 Use public or fictional coordinates. Remove personal details, private locations, tokens and unrelated files from attachments. For data from another source, identify its origin, license, units, epoch and reference frame.
 
+## Share a scenario or external model
+
+Start with the [automation guide](docs/automation.md). Save a scenario and the script used to calculate a curve. Include the sample count, unit, reference frame and one numerical check. Provide a small repeatable case with expected outputs. Keep session URLs, local file paths and private coordinates out of the contribution. Run `python tests/integration.py` when changing the bridge. The [MATLAB test](tests/test_tandem.m) uses a fresh local session.
+
 ## Develop a change
 
 Fork the repository, create a branch from the latest main and keep one reviewable question per pull request. Open `index.html` while working on the source. Node.js 22 or 24 is enough for the build, numerical tests and sample study. There is no npm install step.
@@ -35,7 +39,7 @@ git diff --check
 
 Use `Copy-Item dist/Tandem.html Tandem.html` for the copy step in PowerShell. Keep generated study results out of the commit unless they are a deliberate small test fixture. Edit the source modules and regenerate the standalone file. Keep the application name **Tandem** and preserve offline operation.
 
-For interface changes, install Playwright in a Python environment with `python -m pip install playwright` and `python -m playwright install chromium`. Run the [four browser suites](README.md#develop-and-verify) and check narrow screens, keyboard access, imports, downloads and both offline entry points. You can set `CHROMIUM_PATH` to a local Chromium executable.
+For interface changes, install Playwright in a Python environment with `python -m pip install playwright` and `python -m playwright install chromium`. Run the [five browser suites](README.md#develop-and-verify) and check narrow screens, keyboard access, imports, downloads and both offline entry points. You can set `CHROMIUM_PATH` to a local Chromium executable.
 
 ## Review criteria
 

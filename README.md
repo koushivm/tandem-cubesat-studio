@@ -1,19 +1,53 @@
 # Tandem
 
 [![Verify Tandem](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml)
+[![Scripting clients](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/clients.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/clients.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-73dcbc)](LICENSE)
 
-**Fly a two-satellite docking mission. Test a recovery command. Find out when the last image from a six-satellite survey reaches Earth.**
+**Explore satellite orbits, fly a docking mission and automate a study with Python or MATLAB.**
 
 Kestrel, a simulated 8U carrier, releases two 2U satellites called Aster and Nova. Fly them to opposite viewpoints in low Earth orbit, collect simultaneous observations and bring each back to its own port. Rehearse a jammed latch, recover a drifting spacecraft or work out how much data will reach Earth before the flight ends. Tandem runs offline, in a browser or from a command line.
 
-[**Download Tandem.html**](https://github.com/koushivm/tandem-cubesat-studio/raw/refs/heads/main/Tandem.html) · [Mission exercises](docs/operations.md) · [Model](docs/model.md) · [Experiments](docs/experiments.md) · [Research guide](docs/research.md) · [Contribute](CONTRIBUTING.md)
+[**Download Tandem.html**](https://github.com/koushivm/tandem-cubesat-studio/raw/refs/heads/main/Tandem.html) · [Python and MATLAB](docs/automation.md) · [Mission exercises](docs/operations.md) · [Model](docs/model.md) · [Experiments](docs/experiments.md) · [Research guide](docs/research.md) · [Contribute](CONTRIBUTING.md)
 
 ![Accelerated docking replay with Earth passing from daylight to night below both ports](docs/orbital-docking.gif)
 
 Press **Replay docking** on the [flight deck](docs/flight-deck.png). Watch the ground move beneath Aster and Nova as the formation enters eclipse. The preview above is sped up. In the app you can slow either approach to quarter speed.
 
-## Try it in one minute
+## Build an orbital scenario
+
+Choose **Scenario** to open a six-hour survey over the Indian Ocean. Change the orbits, ground sites and observation constraints. Select a pass to inspect its sky track, range, Doppler shift and link margin. Use the globe for the orbital geometry or the [map](docs/ground-tracks.png) for surface tracks.
+
+![Tandem showing Kestrel over Chennai, the ground track, sky plot and access lanes](docs/scenario.png)
+
+**Try a custom calculation.** In **Scenario → Python & MATLAB**, download an editable script. Run it locally and open the JSON it produces to plot one-way delay. The script contains all the samples it needs. The browser runs offline.
+
+**Control the browser from code.** Download the source, open a terminal in the project folder and run `node connect.js`. Open the private local URL it prints. In a second terminal in that folder, run Python, then paste the following.
+
+```python
+from tandem import Tandem
+t = Tandem(input("Session URL: "))
+t.select("Kestrel", "Chennai")
+r = t.analyze()
+print(r["pair"]["covered_s"])
+t.channel("One way delay", "ms", [v["range_km"] / 299.792458 for v in r["samples"]])
+t.publish()
+```
+
+In MATLAB, set the current folder to the project and run these commands with the same session URL.
+
+```matlab
+t = TandemClient(input('Session URL: ', 's'));
+t.select('Kestrel', 'Chennai');
+r = t.analyze();
+disp(r.pair.covered_s)
+t.channel('One way delay', 'ms', [r.samples.range_km] ./ 299.792458);
+t.publish();
+```
+
+The demo gives **450.023 seconds of access** for Kestrel and Chennai. See [the automation guide](docs/automation.md) for the object model, private parameter sweeps, docking commands, report fields, assumptions and independent checks. [Download the example scenario](docs/indian-ocean.json) to reproduce the inputs.
+
+## Try docking in one minute
 
 1. Open [Tandem.html](Tandem.html), click **Download raw file** in the GitHub file toolbar and open the downloaded HTML in a modern browser. It works offline. You can also clone this repository and open `index.html`.
 2. The first view opens 20 seconds into the survey. Drag the formation to rotate. Click restart to see deployment, then play at 25×. The top timeline follows Aster and the lower one follows Nova.
@@ -71,6 +105,7 @@ In **Stereo survey**, trial 85 reaches the port plane limit *before* its planned
 | Workspace | What to try |
 | --- | --- |
 | Flight deck | Scrub both return paths, branch the mission with a command and follow either deputy through capture. |
+| Scenario | Edit individual orbital elements, track facilities and sensor targets, inspect access windows, export Earth-fixed ephemerides and connect Python or MATLAB. |
 | Mission plan | Change any of 37 numeric inputs, select a preset fault and rerun the current timeline. Import current or older mission plans. |
 | Docking | Fly with keyboard or touch controls, switch to assisted flight, inspect a top view and download the 10 Hz training trace. |
 | Fleet | Schedule up to 12 satellites and 24 targets over 1–24 hours. Try outages, sunlight limits and one-hop relays. |
@@ -144,19 +179,21 @@ The recovery command tests the top-ranked intervention. The [replication script]
 node --test
 node build.js
 node tests/randomized.js 1000
+python tests/integration.py
 ```
 
 Keep the name **Tandem** and the download filenames `Tandem.html` and `Tandem.zip` unchanged across updates.
 
 The build creates `dist/Tandem.html`. After changing the source, copy the rebuilt file to `Tandem.html` in the repository root. CI runs the numerical and command-line tests on both Node versions and checks the bundled application byte for byte against a fresh build.
 
-The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run all four scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline. The operations suite checks eleven viewport widths from 320 to 1650 pixels.
+The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run all five scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline. The operations suite checks eleven viewport widths from 320 to 1650 pixels.
 
 ```sh
 python tests/browser_smoke.py
 python tests/studio_smoke.py
 python tests/cinema_smoke.py
 python tests/operations_smoke.py
+python tests/scenario_smoke.py
 ```
 
 | Module | Responsibility |
@@ -178,6 +215,8 @@ python tests/operations_smoke.py
 | [Recovery](src/recovery.js) | Intervention construction, ranking and held-out comparisons |
 | [Verification](src/verification.js) | Independent integration, step refinement, accounting residuals and event checks |
 | [Operations](src/operations.js) | Fleet editor, synchronized replays, research notebook and exports |
+| [Scenario](src/scenario.js) and [interface](src/scenario-ui.js) | Orbital propagation, access search, coverage, radio geometry, plots and scenario editing |
+| [Session server](connect.js), [Python](tandem.py), [MATLAB](TandemClient.m) and [script exports](src/scripts.js) | Local automation, custom numeric channels and file exchange |
 | [Tests](tests) | Independent numerical cross-checks, regression cases, CLI and browser exercises |
 
 ## Scope and license

@@ -1,0 +1,82 @@
+{
+  "type": "Tandem scenario",
+  "scenario": {
+    "name": "Indian Ocean survey",
+    "minutes": 360,
+    "step_s": 30,
+    "frequency_mhz": 2200,
+    "eirp_dbw": 12,
+    "gain_dbi": 24,
+    "loss_db": 3,
+    "threshold_dbm": -105,
+    "epoch": "2027-01-02T04:30:00Z",
+    "satellites": [
+      {
+        "name": "Kestrel",
+        "perigee_km": 510,
+        "apogee_km": 530,
+        "inclination_deg": 51.6,
+        "raan_deg": 238.0925772865303,
+        "argument_deg": 0,
+        "mean_deg": 4,
+        "sensor_deg": 52,
+        "model": "J2"
+      },
+      {
+        "name": "Meridian",
+        "perigee_km": 640,
+        "apogee_km": 780,
+        "inclination_deg": 97.6,
+        "raan_deg": 298.0925772865303,
+        "argument_deg": 0,
+        "mean_deg": 49,
+        "sensor_deg": 52,
+        "model": "J2"
+      },
+      {
+        "name": "Lyra",
+        "perigee_km": 430,
+        "apogee_km": 1380,
+        "inclination_deg": 32,
+        "raan_deg": 196.0925772865303,
+        "argument_deg": 0,
+        "mean_deg": 15,
+        "sensor_deg": 52,
+        "model": "J2"
+      }
+    ],
+    "sites": [
+      {
+        "name": "Chennai",
+        "lat_deg": 13.08,
+        "lon_deg": 80.27,
+        "mask_deg": 10,
+        "kind": "Facility"
+      },
+      {
+        "name": "Canberra",
+        "lat_deg": -35.3,
+        "lon_deg": 149.1,
+        "mask_deg": 10,
+        "kind": "Facility"
+      },
+      {
+        "name": "Cape Town",
+        "lat_deg": -33.93,
+        "lon_deg": 18.42,
+        "mask_deg": 10,
+        "kind": "Facility"
+      },
+      {
+        "name": "Cauvery delta",
+        "lat_deg": 10.83,
+        "lon_deg": 79.81,
+        "mask_deg": 10,
+        "kind": "Target"
+      }
+    ]
+  },
+  "satellite": 0,
+  "site": 0,
+  "channel": null
+}
