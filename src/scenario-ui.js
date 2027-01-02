@@ -63,6 +63,7 @@ const ScenarioUI = (() => {
       focusGroup = "satellites";
     let editCount = 0,
       readGeneration = 0,
+      pendingImport = null,
       mode = "globe",
       first = true;
     const note = (message, bad = false) => {
@@ -757,6 +758,7 @@ const ScenarioUI = (() => {
       e.target.value = "";
       if (!file) return;
       const request = ++readGeneration;
+      pendingImport = request;
       try {
         if (file.size > 1500000) throw Error("Choose a scenario under 1.5 MB.");
         const raw = await file.text();
@@ -767,6 +769,8 @@ const ScenarioUI = (() => {
         if (doc.channel) $("Result").scrollIntoView({ block: "center" });
       } catch (err) {
         if (request === readGeneration) note("Cannot open file. " + err.message, true);
+      } finally {
+        if (pendingImport === request) pendingImport = null;
       }
     };
     on("Demo", () => {
@@ -796,6 +800,9 @@ const ScenarioUI = (() => {
     }
     async function synchronize(action) {
       if (busy || $("Editor").open || !active) return;
+      // A background refresh may announce a change, but only an explicit pull
+      // may supersede a file the user is currently opening.
+      if (action === "pull") readGeneration++;
       busy = true;
       $("Push").disabled = $("Pull").disabled = true;
       $("Session").setAttribute("aria-busy", "true");
@@ -807,6 +814,10 @@ const ScenarioUI = (() => {
           const v = await api("/revision");
           if (v.revision === revision) {
             text("Sync", dirty ? "Local edits · publish to share them" : "Following session");
+            return;
+          }
+          if (pendingImport === readGeneration) {
+            text("Sync", "Session update deferred while opening a file.");
             return;
           }
           if (dirty) {

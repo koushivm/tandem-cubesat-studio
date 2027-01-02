@@ -153,6 +153,30 @@ def live(page):
             page.wait_for_function("document.querySelector('#scRevision').textContent === 'LIVE · 2'")
             assert p.pull().document["satellite"] == 2
             assert p.document["channel"] is None
+            # Hold the local import open through a real newer server revision.
+            page.evaluate("""() => {
+                const read = File.prototype.text;
+                File.prototype.text = function() {
+                    File.prototype.text = read;
+                    return new Promise(resolve => {
+                        window.finishFile = async () => resolve(await read.call(this));
+                    });
+                };
+            }""")
+            p.scenario["name"] = "Local scenario"
+            page.locator("#scFile").set_input_files(dict(
+                name="local.json", mimeType="application/json", buffer=json.dumps(p.document).encode()))
+            page.wait_for_function("typeof window.finishFile === 'function'")
+            p.scenario["name"] = "Concurrent edit"
+            p.publish()
+            page.wait_for_function("document.querySelector('#scSync').textContent.includes('deferred')")
+            page.evaluate("window.finishFile()")
+            page.wait_for_function("document.querySelector('#scName').textContent === 'Local scenario'")
+            page.wait_for_function("document.querySelector('#scSync').textContent.includes('New revision')")
+            assert page.inner_text("#scName") == "Local scenario"
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.click("#scPull")
+            page.wait_for_function("document.querySelector('#scName').textContent === 'Concurrent edit'")
             assert not errors, errors
             print("Bidirectional browser and Python session passed", flush=True)
         finally:
