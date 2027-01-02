@@ -10,6 +10,7 @@ const T = require("../src/mission"),
   N = require("../src/network"),
   R = require("../src/recovery"),
   V = require("../src/verification"),
+  A = require("../src/avionics"),
   X = require("../src/analysis");
 const flight = T.simulate(T.baseline),
   run = F.run(flight),
@@ -196,6 +197,40 @@ test("residuals detect perturbed state, charge, thermal history, latch, storage 
     "Latch logic",
   ])
     assert.equal(v.checks.find((c) => c.name === label).pass, false, label);
+});
+test("zero-thrust coasting remains in the motion audit after loss of control", () => {
+  for (const name of ["Weak actuator", "Power shortage", "Long eclipse"]) {
+    const f = T.simulate(T.presets[name]);
+    const t = f.history.findIndex((r) => r.craft.some((v) => v.mode === "Uncontrolled"));
+    assert.ok(t >= 0 && t < f.summary.duration, name);
+    const id = f.history[t].craft.findIndex((v) => v.mode === "Uncontrolled");
+    const expected = V.audit(f);
+    assert.ok(expected.pass, name);
+    for (const frame of f.history.slice(t + 1)) frame.craft[id].state[0] += 100;
+    const changed = V.audit(f);
+    const position = changed.checks.find((r) => r.name === "RK4 position");
+    assert.equal(changed.pass, false, name);
+    assert.equal(position.pass, false);
+    assert.equal(position.time_s, t);
+    assert.ok(position.value > 99);
+    assert.ok(changed.checks.filter((r) => ["Thermal step", "Battery"].includes(r.name)).every((r) => r.pass));
+  }
+});
+test("non-finite capture readings fail the gate and the independent audit", () => {
+  for (const key of ["range", "speed", "angle", "rate"]) {
+    const m = { range: 0, speed: 0, angle: 0, rate: 0, [key]: NaN };
+    const v = { angle: [m.angle, 0, 0], rate: [m.rate, 0, 0], flags: {} };
+    assert.ok(A.conditions(v, T.baseline, m.range, m.speed, T.limits).reason, key);
+    const f = T.simulate(T.baseline);
+    f.summary.craft[0].attempt[key] = NaN;
+    const audit = V.audit(f);
+    assert.equal(audit.pass, false, key);
+    for (const label of ["Finite state", "Latch logic"])
+      assert.equal(audit.checks.find((q) => q.name === label).pass, false, label);
+  }
+  const settled = T.simulate(T.presets["Precision capture"]);
+  settled.history[settled.summary.craft[0].finish - 1].craft[0].portRange = NaN;
+  assert.equal(V.audit(settled).pass, false);
 });
 test("no observed latch means not applicable, never an automatic latch pass", () => {
   const v = V.audit(T.simulate(T.presets["Thermal limit"]));

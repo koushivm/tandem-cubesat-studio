@@ -114,9 +114,9 @@ y″ = −2nx′ + aᵧ
 z″ = −n²z + a_z
 ```
 
-Classical fourth-order Runge–Kutta (RK4) starts each comparison from the recorded state. Its four slopes sample the start, two midpoints and the end, with weights (1, 2, 2, 1)/6. The result is a local one-step residual. Exclude discrete latch resets and frozen terminal states from that comparison. Check latch rules separately. Both paths use the recorded control input, so agreement cannot detect an incorrect controller shared by both paths.
+Classical fourth-order Runge–Kutta (RK4) starts each comparison from the recorded state. Its four slopes sample the start, two midpoints and the end, with weights (1, 2, 2, 1)/6. The result is a local one-step residual. Exclude discrete latch resets and frozen terminal states from that comparison. Continue checking coasting motion after a loss of control, when the power and thermal states are frozen. Check the retained pre-latch readings for finite values and enforce the latch rules separately. Both paths use the recorded control input, so agreement cannot detect an incorrect controller shared by both paths.
 
-The default flight contains 706 timestamps and 1,353 eligible spacecraft steps. Maximum local position residual was about 8.45 × 10⁻¹⁴ m and the largest recorder imbalance was 5.68 × 10⁻¹⁴ MB in the reference run. Floating-point results near roundoff can vary slightly across engines. All 17 presets passed applicable criteria across 22,279 eligible steps.
+The default flight contains 706 timestamps and 1,353 eligible spacecraft steps. Maximum local position residual was about 8.45 × 10⁻¹⁴ m and the largest recorder imbalance was 5.68 × 10⁻¹⁴ MB in the reference run. Floating-point results near roundoff can vary slightly across engines. All 17 presets passed applicable criteria across 22,329 eligible steps, including 50 coasting steps after a loss of control.
 
 | Audit group | What is measured | Absolute limit |
 | --- | --- | --- |

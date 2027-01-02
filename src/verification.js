@@ -135,7 +135,9 @@ const Verification = (() => {
         const after = g?.craft[i];
         if (!after) return;
         keep("Impulse", after.dv - v.dv - norm(v.applied), k, i);
-        const off = ["Docked", "Parked", "Uncontrolled"].includes(v.mode);
+        // A powerless deputy still propagates under gravity while its bus is off.
+        const held = v.mode === "Docked" || v.mode === "Parked";
+        const off = held || v.mode === "Uncontrolled";
         const predicted = D.clamp(
           v.charge + (off ? 0 : (v.production - v.watts) / (36 * p.capacity)),
           0,
@@ -145,7 +147,7 @@ const Verification = (() => {
         if (v.mode === "Docked" && after.mode !== "Docked") latch++;
         const temp = v.temp + (off ? 0 : (0.71 * v.watts + 0.9 * v.production - 0.18 * (v.temp + 7)) / 265);
         keep("Thermal step", after.temp - temp, k, i);
-        if (off || after.mode === "Docked") return;
+        if (held || after.mode === "Docked") return;
         const ref = rk4(v.state, v.applied, n, 1);
         const e = ref.map((value, j) => value - after.state[j]);
         keep("RK4 position", norm(e.slice(0, 3)), k, i);
@@ -155,11 +157,14 @@ const Verification = (() => {
     }
     for (const [id, v] of s.craft.entries()) {
       const a = v.attempt;
+      // The discrete latch overwrites the state. Test the retained readings as well.
+      const readingsFinite = a && [a.range, a.speed, a.angle, a.rate].every(Number.isFinite);
+      if (a && !readingsFinite) finite++;
       const first = H.findIndex((f) => f.craft[id].mode === "Docked");
       if (first >= 0 !== (v.mode === "Docked")) latch++;
       if (first < 0) continue;
       if (
-        !a ||
+        !readingsFinite ||
         a.t !== first ||
         a.reason ||
         a.range > T.limits.position ||
@@ -175,6 +180,7 @@ const Verification = (() => {
           !u ||
           u.mode !== "Settling" ||
           u.lockedOut ||
+          ![u.speed, u.portRange, u.attitude, u.spin].every(Number.isFinite) ||
           u.speed > T.limits.speed ||
           u.portRange > T.limits.position ||
           u.attitude > p.alignment ||
