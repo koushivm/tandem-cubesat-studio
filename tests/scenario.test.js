@@ -206,3 +206,36 @@ test("script exports have no session data and CLI returns the same selected path
     assert.ok(!src.includes("#tandem="));
   }
 });
+test("a subsecond sensor pass between ten-second samples is bracketed at several output cadences", () => {
+  const q = S.demo();
+  q.minutes = 10;
+  const craft = {
+    ...S.satellite("Narrow", 160, 160, 0, S.sidereal(q.epoch), 0),
+    model: "Kepler",
+    sensor_deg: 1,
+  };
+  q.satellites = [craft];
+  q.sites = [{ ...S.site("Near zenith", 0, 0.321231231, "Target"), mask_deg: 0 }];
+  const omega = Math.sqrt(S.mu / (S.R + 160) ** 3) - S.spin;
+  const angle = Math.asin(((S.R + 160) / S.R) * Math.sin(S.rad)) - S.rad;
+  for (const step_s of [5, 17, 30, 120]) {
+    q.step_s = step_s;
+    const r = S.analyze(S.pack(q));
+    assert.equal(r.windows.length, 1);
+    near(r.windows[0].start_s, (q.sites[0].lon_deg * S.rad - angle) / omega, 0.001);
+    near(r.windows[0].stop_s, (q.sites[0].lon_deg * S.rad + angle) / omega, 0.001);
+    if (step_s === 5) assert.equal(r.samples[1].access, true);
+  }
+});
+test("short passes at the search edges and gaps between positive samples are refined", () => {
+  for (const x of [1, 5, 14, 25, 58]) {
+    const y = S.intervals(60, 10, (t) => 0.25 - (t - x) ** 2);
+    assert.equal(y.length, 1);
+    near(y[0][0], x - 0.5, 0.001);
+    near(y[0][1], x + 0.5, 0.001);
+    const z = S.intervals(60, 10, (t) => (t - x) ** 2 - 0.25);
+    assert.equal(z.length, 2);
+    near(z[0][1], x - 0.5, 0.001);
+    near(z[1][0], x + 0.5, 0.001);
+  }
+});

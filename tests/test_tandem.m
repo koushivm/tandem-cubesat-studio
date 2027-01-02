@@ -29,5 +29,21 @@ function test_tandem(url)
     r = client.mission('Jammed collar', struct('seed', 42), cmd, struct('hours', 2));
     assert(r.verification.pass && r.flight.summary.duration == 715);
     assert(r.fleet.summary.duration == 7200);
+    target = struct('name','Delta','lat',11,'lon',80,'priority',1);
+    request = struct('disabled',0,'targets',target,'hours',1);
+    one = client.mission('Stereo survey', struct('seed',42), [], request);
+    assert(one.fleet.summary.requests == 1);
+    request.disabled = {0};
+    request.targets = {target};
+    two = client.mission('Stereo survey', struct('seed',42), [], request);
+    assert(two.fleet.summary.requests == 1);
+    % Use a normal Python-client save with varying property order between sites.
+    fixture = fullfile(getenv('RUNNER_TEMP'), 'python-exchange.json');
+    if isfile(fixture)
+        client.openScenario(fixture);
+        client.select('PythonSat', 'PythonSite');
+        exchanged = client.analyze();
+        assert(exchanged.pair.satellite == 3 && exchanged.pair.site == 4);
+    end
     disp('MATLAB scenario, curve, singleton exchange and docking verified')
 end

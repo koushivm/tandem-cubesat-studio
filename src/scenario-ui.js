@@ -62,6 +62,7 @@ const ScenarioUI = (() => {
       busy = false,
       focusGroup = "satellites";
     let editCount = 0,
+      readGeneration = 0,
       mode = "globe",
       first = true;
     const note = (message, bad = false) => {
@@ -288,6 +289,7 @@ const ScenarioUI = (() => {
       );
     }
     function changed() {
+      readGeneration++;
       if (!connected) return;
       dirty = true;
       editCount++;
@@ -306,6 +308,7 @@ const ScenarioUI = (() => {
         page = "plot";
       }
       if (edited) changed();
+      else readGeneration++;
       refresh();
     }
     function center() {
@@ -495,7 +498,7 @@ const ScenarioUI = (() => {
           " · Choose a bar to inspect its highest elevation. Site coverage merges overlapping contacts. The sky plot shows the selected path, with north at the top.</p>";
       } else if (page === "windows") {
         out =
-          "<p>All paths in UTC. Select a peak to load its satellite and site. Interval edges use a ten-second search with bisection. Start and stop times are clipped to this scenario.</p>";
+          "<p>All paths in UTC. Select a peak to load its satellite and site. The search refines closest approaches and bisects access boundaries. Start and stop times are clipped to this scenario.</p>";
         out += sim.windows.length
           ? table(
               [
@@ -753,14 +756,17 @@ const ScenarioUI = (() => {
       const file = e.target.files[0];
       e.target.value = "";
       if (!file) return;
+      const request = ++readGeneration;
       try {
         if (file.size > 1500000) throw Error("Choose a scenario under 1.5 MB.");
-        const data = JSON.parse(await file.text());
+        const raw = await file.text();
+        if (request !== readGeneration) return;
+        const data = JSON.parse(raw);
         install(data, "Opened file");
         center();
         if (doc.channel) $("Result").scrollIntoView({ block: "center" });
       } catch (err) {
-        note("Cannot open file. " + err.message, true);
+        if (request === readGeneration) note("Cannot open file. " + err.message, true);
       }
     };
     on("Demo", () => {
@@ -791,7 +797,11 @@ const ScenarioUI = (() => {
     async function synchronize(action) {
       if (busy || $("Editor").open || !active) return;
       busy = true;
-      const previousCount = editCount;
+      $("Push").disabled = $("Pull").disabled = true;
+      $("Session").setAttribute("aria-busy", "true");
+      const previousCount = editCount,
+        previousRead = readGeneration;
+      if (action !== "poll") text("Sync", action === "push" ? "Publishing…" : "Pulling latest revision…");
       try {
         if (action === "poll") {
           const v = await api("/revision");
@@ -814,7 +824,13 @@ const ScenarioUI = (() => {
           }
         } else {
           const v = await api("/state");
-          if ($("Editor").open || !active || previousCount !== editCount || (action === "poll" && dirty))
+          if (
+            $("Editor").open ||
+            !active ||
+            previousCount !== editCount ||
+            previousRead !== readGeneration ||
+            (action === "poll" && dirty)
+          )
             return;
           install(v.document, "Live session", false);
           revision = v.revision;
@@ -827,6 +843,8 @@ const ScenarioUI = (() => {
         text("Sync", "Sync paused · " + e.message);
       } finally {
         busy = false;
+        $("Push").disabled = $("Pull").disabled = false;
+        $("Session").setAttribute("aria-busy", "false");
       }
     }
     if (connected) {

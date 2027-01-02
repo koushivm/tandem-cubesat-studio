@@ -334,31 +334,46 @@ const Scenario = (() => {
       margin_db: received - s.threshold_dbm,
     };
   }
-  // Find changes of sign in the combined geometric gate and bisect each bracket.
+  // A complete pass (or a short gap) can fit between two samples.
+  // Refine local extrema of signed footprint clearance as additional brackets.
   function intervals(duration, scan, fn) {
-    const rows = [];
-    let i = 0,
-      on = fn(0) >= 0,
-      start = 0;
-    while (i < duration) {
-      const next = Math.min(i + scan, duration),
-        ok = fn(next) >= 0;
-      if (ok !== on) {
-        let a = i,
-          b = next;
-        while (b - a > 0.001) {
-          const m = (a + b) / 2;
-          if (fn(m) >= 0 === on) a = m;
-          else b = m;
-        }
-        const boundary = (a + b) / 2;
-        if (ok) start = boundary;
-        else rows.push([start, boundary]);
-        on = ok;
-      }
-      i = next;
+    check(
+      Number.isFinite(duration) && duration > 0 && Number.isFinite(scan) && scan > 0,
+      "Invalid scan interval.",
+    );
+    const nodes = [],
+      extra = [],
+      rows = [];
+    for (let i = 0; i < duration; i += scan) nodes.push({ t: i, v: fn(i) });
+    nodes.push({ t: duration, v: fn(duration) });
+    for (let i = 0; i < nodes.length; i++) {
+      const q = nodes[i],
+        left = nodes[i - 1] ?? q,
+        right = nodes[i + 1] ?? q;
+      const sign = q.v < 0 ? 1 : -1;
+      if (sign * (q.v - left.v) < 0 || sign * (q.v - right.v) < 0) continue;
+      if (q.v === left.v && q.v === right.v) continue;
+      const t = peak(left.t, right.t, (u) => sign * fn(u)),
+        v = fn(t);
+      if (v >= 0 !== q.v >= 0) extra.push({ t, v });
     }
-    if (on) rows.push([start, duration]);
+    const samples = extra.length ? nodes.concat(extra).sort((a, b) => a.t - b.t) : nodes;
+    let start = 0;
+    for (let i = 1; i < samples.length; i++) {
+      const on = samples[i - 1].v >= 0;
+      if (samples[i].v >= 0 === on) continue;
+      let a = samples[i - 1].t,
+        b = samples[i].t;
+      while (b - a > 0.001) {
+        const m = (a + b) / 2;
+        if (fn(m) >= 0 === on) a = m;
+        else b = m;
+      }
+      const boundary = (a + b) / 2;
+      if (on) rows.push([start, boundary]);
+      else start = boundary;
+    }
+    if (samples.at(-1).v >= 0) rows.push([start, duration]);
     return rows;
   }
   function peak(a, b, fn) {
@@ -418,7 +433,12 @@ const Scenario = (() => {
       }
       for (const [j, g] of sites.entries()) {
         const check = (t) => geometry(point(t), g, k);
-        const rows = intervals(duration, 10, (t) => check(t).margin).map(([start_s, stop_s]) => {
+        // Dot clearance is smooth even when the ground track goes straight overhead.
+        const clearance = (t) => {
+          const p = point(t);
+          return dot(p.vec, g.vec) - cos(footprint(p, g, k));
+        };
+        const rows = intervals(duration, 10, clearance).map(([start_s, stop_s]) => {
           const peak_s = peak(start_s, stop_s, (t) => check(t).elevation),
             p = observe(s, k, path, g, peak_s);
           return {

@@ -72,8 +72,26 @@ def exercise(page, path):
     assert find("#scObjects .sc-object").count() == 2
     click("#scDemo")
     upload(b'{"type":"invalid"}')
-    assert "Cannot open file" in find("#scStatus").inner_text()
+    page.wait_for_function("document.querySelector('#scStatus').textContent.includes('Cannot open file')")
     upload(scene)
+    page.wait_for_function("document.querySelector('#scStatus').textContent.startsWith('Opened file')")
+    # A deliberately delayed file must not replace the newer result.
+    page.evaluate("""() => {
+        const read = File.prototype.text;
+        File.prototype.text = function() {
+            File.prototype.text = read;
+            return new Promise(resolve => { window.finishOld = async () => resolve(await read.call(this)) });
+        };
+    }""")
+    older = json.loads(scene)
+    older["scenario"]["name"] = "Older"
+    upload(json.dumps(older).encode())
+    newer = json.loads(scene)
+    newer["scenario"]["name"] = "Newer"
+    upload(json.dumps(newer).encode())
+    page.wait_for_function("document.querySelector('#scName').textContent==='Newer'")
+    page.evaluate("async () => {await window.finishOld(); await new Promise(requestAnimationFrame)}")
+    assert find("#scName").inner_text() == "Newer"
     click('#scTabs [data-page="windows"]')
     click('#scResult [data-window="2"]')
     assert "Lyra" in find("#scPath").inner_text()
@@ -87,7 +105,7 @@ def exercise(page, path):
         script.write_bytes(download("[data-script=python]"))
         subprocess.run([sys.executable, str(script)], check=True, stdout=subprocess.PIPE)
         upload(Path(folder, "Tandem-python.json").read_bytes())
-    assert find("#scField").input_value() == "custom"
+    page.wait_for_function("document.querySelector('#scField')?.value === 'custom'")
     assert "One way delay" in find("#scStatus").inner_text()
     assert "ms" in find("#scLive").inner_text()
     assert b",external" in download("#scSampleCsv").splitlines()[0]
@@ -112,6 +130,18 @@ def live(page):
             page.goto(url)
             page.wait_for_function("document.querySelector('#scRevision').textContent === 'LIVE · 0'")
             assert "#tandem" not in page.url
+            page.evaluate("""() => {
+                const request = window.fetch;
+                window.fetch = (url, options) => {
+                    if (url !== '/revision') return request(url, options);
+                    window.fetch = request;
+                    return new Promise(resolve => {window.releasePoll = () => resolve(request(url, options))});
+                };
+            }""")
+            page.wait_for_function("typeof window.releasePoll === 'function'")
+            assert page.is_disabled("#scPush") and page.is_disabled("#scPull")
+            page.evaluate("window.releasePoll()")
+            page.wait_for_function("!document.querySelector('#scPush').disabled")
             p.scenario["name"] = "Python survey"
             p.channel("Delay", "ms", (v["range_km"] / 299.792458 for v in p.analyze()["samples"]))
             p.publish()

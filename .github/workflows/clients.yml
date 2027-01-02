@@ -33,6 +33,16 @@ jobs:
       - name: Start a temporary local session and generate an offline study
         run: |
           umask 077
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from tandem import Tandem
+          study = Tandem()
+          study.add_site('PythonSite', 11, 80)
+          study.add_satellite('PythonSat', inclination_deg=80)
+          study.scenario["satellites"][-1] = dict(reversed(study.scenario["satellites"][-1].items()))
+          study.save(Path(os.environ["RUNNER_TEMP"], "python-exchange.json"))
+          PYTHON
           node tests/export-script.js "$RUNNER_TEMP/tandem_study.m"
           node connect.js > "$RUNNER_TEMP/session.txt" &
           for attempt in {1..60}; do

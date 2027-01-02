@@ -67,9 +67,15 @@ classdef TandemClient < handle
                 body.parameters = parameters;
             end
             if nargin >= 4
-                body.commands = num2cell(reshape(commands, 1, []));
+                body.commands = obj.asList(commands);
             end
             if nargin >= 5
+                if isfield(fleet, 'disabled')
+                    fleet.disabled = obj.asList(fleet.disabled);
+                end
+                if isfield(fleet, 'targets')
+                    fleet.targets = obj.asList(fleet.targets);
+                end
                 body.fleet = fleet;
             end
             output = webwrite([obj.Base '/mission'], body, obj.options());
@@ -105,8 +111,26 @@ classdef TandemClient < handle
             opts = weboptions('Timeout', 90, 'ContentType', 'json', 'MediaType', ...
                 'application/json', 'HeaderFields', {'X-Tandem', obj.Key});
         end
+        function values = asList(~, values)
+            if ~iscell(values)
+                values = num2cell(values);
+            end
+            values = reshape(values, 1, []);
+        end
+        function items = objects(~, items)
+            % Different field ordering can make jsondecode return a cell array.
+            if iscell(items)
+                ordered = cellfun(@orderfields, items, 'UniformOutput', false);
+                items = [ordered{:}];
+            end
+            assert(isstruct(items) && ~isempty(items), 'Expected a nonempty list of objects');
+            items = reshape(items, 1, []);
+        end
         function assignDocument(obj, d)
-            obj.Scenario = d.scenario;
+            s = d.scenario;
+            s.satellites = obj.objects(s.satellites);
+            s.sites = obj.objects(s.sites);
+            obj.Scenario = s;
             obj.Satellite = d.satellite + 1;
             obj.Site = d.site + 1;
             obj.Series = [];
