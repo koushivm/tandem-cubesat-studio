@@ -1,0 +1,62 @@
+name: Tandem scripting clients
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: python3 tests/integration.py
+  matlab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2025b
+      - name: Start a temporary local session and generate an offline study
+        run: |
+          umask 077
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          from tandem import Tandem
+          study = Tandem()
+          study.add_site('PythonSite', 11, 80)
+          study.add_satellite('PythonSat', inclination_deg=80)
+          study.scenario["satellites"][-1] = dict(reversed(study.scenario["satellites"][-1].items()))
+          study.save(Path(os.environ["RUNNER_TEMP"], "python-exchange.json"))
+          PYTHON
+          node tests/export-script.js "$RUNNER_TEMP/tandem_study.m"
+          node connect.js > "$RUNNER_TEMP/session.txt" &
+          for attempt in {1..60}; do
+            if [ -s "$RUNNER_TEMP/session.txt" ]; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: >-
+            addpath(pwd, fullfile(pwd,'tests'));
+            test_tandem(strtrim(fileread(fullfile(getenv('RUNNER_TEMP'),'session.txt'))));
+            run(fullfile(getenv('RUNNER_TEMP'),'tandem_study.m'));
+            study = jsondecode(fileread(fullfile(getenv('RUNNER_TEMP'),'Tandem-matlab.json')));
+            assert(numel(study.channel.values)==721)
+      - name: Verify the MATLAB result in Tandem
+        run: node connect.js --run "$RUNNER_TEMP/Tandem-matlab.json" > "$RUNNER_TEMP/result.json"

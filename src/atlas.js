@@ -152,7 +152,8 @@ const Atlas = (() => {
           j % 23 ? 0.55 : 1.1,
           j % 5 ? "#b6cde44d" : "#c7e7ffbb",
         );
-      const sun = F.sun(data.plan, Math.floor(t / 30) * 30);
+      const ts = Math.floor(t / 30) * 30;
+      const sun = data.solar ? data.solar(ts) : F.sun(data.plan, ts);
       surface(b, sun, t);
       ctx.save();
       ctx.shadowColor = "#229eff";
@@ -188,12 +189,17 @@ const Atlas = (() => {
           "#caeaff1e",
         );
       const scale = 1.31;
+      const magnify = (p) => (data.displayRadius ? data.displayRadius(p.r) : scale);
       if (tracks) {
         for (const k of data.craft) {
           if (!flat && k.id % data.o.perPlane !== 0) continue;
           const path = k.path;
           const trace = curve(180, (u) => {
             const dt = (u - 0.5) * path.period;
+            if (data.displayRadius) {
+              const q = flat ? path.sample(t + dt) : path.sample(t, u * 2 * PI);
+              return project(q.vec, magnify(q));
+            }
             const vec = flat ? path.sample(t + dt).vec : [0, 0, 0];
             if (!flat) {
               const a = k.anomaly * rad + path.n * t + u * PI * 2,
@@ -213,7 +219,7 @@ const Atlas = (() => {
         }
       }
       const sel = pts[focus],
-        alpha = F.radius(data.craft[0].path.r, data.o.angle),
+        alpha = data.footprint ? data.footprint(sel) : F.radius(data.craft[0].path.r, data.o.angle),
         east = V(sel.lon * rad + PI / 2, 0),
         north = V(sel.lon * rad, sel.lat * rad + PI / 2);
       const field = curve(78, (u) =>
@@ -224,7 +230,7 @@ const Atlas = (() => {
         ),
       );
       line(field, "#fae19bcb", 1.3, [4, 3]);
-      const sat = pts.map((p) => project(p.vec, scale));
+      const sat = pts.map((p) => project(p.vec, magnify(p)));
       marks = [];
       function name(point, text, color, dy = 0) {
         const x = point[0] + 10,
@@ -241,11 +247,19 @@ const Atlas = (() => {
       for (const [i, j] of data.stations.entries()) {
         const xy = project(j.vec);
         if (!xy) continue;
-        const color = F.blocked(data.o, i, frame.t) ? "#ff7c84" : mint;
+        const color = data.displayRadius
+          ? j.kind === "Target"
+            ? coral
+            : mint
+          : F.blocked(data.o, i, frame.t)
+            ? "#ff7c84"
+            : mint;
+        if (j.kind === "Target") disc(xy, 4, color);
+        if (i === data.selectedSite) disc(xy, 9, null, color);
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(xy[0] - 3.5, xy[1] - 3.5, 7, 7);
-        if (flat && w > 690) name(xy, j.name, color, 12);
+        if (j.kind !== "Target") ctx.strokeRect(xy[0] - 3.5, xy[1] - 3.5, 7, 7);
+        if ((flat && w > 690) || i === data.selectedSite) name(xy, j.name, color, 12);
       }
       for (const j of data.jobs) {
         const xy = project(j.vec);

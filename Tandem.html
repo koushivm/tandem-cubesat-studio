@@ -2721,6 +2721,637 @@ nav button {
   }
 }
 </style>
+    <style>
+body[data-tab="scenario"] :is(.mission, #exercise) {
+  display: none;
+}
+body[data-tab="scenario"] #scenario {
+  border: 0;
+  padding-top: 16px;
+}
+@media (min-width: 871px) and (max-width: 1410px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  nav {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    height: 43px;
+    gap: 0;
+  }
+  nav button {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+}
+@media (min-width: 1411px) and (max-width: 1700px) {
+  nav button svg {
+    display: none;
+  }
+  nav {
+    gap: 3px;
+  }
+  nav button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 870px) {
+  nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  nav button {
+    min-width: 0;
+  }
+}
+@media (max-width: 470px) {
+  nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  nav button {
+    min-height: 29px;
+  }
+}
+@media (min-width: 935px) {
+  .op-launch {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.sc-heading,
+.sc-actions,
+.sc-row,
+.sc-controls,
+.sc-views,
+#scSession,
+.sc-group,
+.sc-ticks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sc-heading,
+.sc-row,
+.sc-group,
+.sc-ticks {
+  justify-content: space-between;
+}
+.sc-heading h1 {
+  font-size: clamp(21px, 2vw, 30px);
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+.sc-overline,
+.sc-group,
+.sc-stamp,
+.sc-ticks,
+.sc-lane small,
+.sc-caption,
+#scRevision,
+#scFlag {
+  font: 600 11px/1.45 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ice);
+}
+#scStatus {
+  color: #a3b7cc;
+  margin: 4px 0 16px;
+  overflow-wrap: anywhere;
+}
+#scStatus.sc-warn,
+#scRemove {
+  color: var(--red);
+}
+#scSession {
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #214c50;
+  background: #112528;
+  border-radius: 11px;
+}
+#scSync {
+  margin-right: auto;
+  font-size: 13px;
+}
+.sc-desk {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr) 270px;
+  gap: 12px;
+}
+.sc-panel {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+.sc-panel h2,
+#scEditor h2 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.sc-panel .sc-row {
+  min-height: 53px;
+  border-bottom: 1px solid var(--edge);
+  padding: 9px 14px;
+  gap: 5px;
+}
+.sc-panel button,
+.sc-panel select,
+#scSession button {
+  font-size: 12px;
+  min-height: 31px;
+  padding: 5px 10px;
+}
+.sc-panel button[aria-pressed="true"]:not(.sc-object) {
+  color: #a3ebfa;
+  border-color: #416378;
+  background: #193243;
+}
+.sc-panel button.sc-link {
+  color: var(--ice);
+  border: 0;
+  background: none;
+  padding: 1px;
+  font-size: 12px;
+}
+.sc-browser,
+.sc-screen,
+.sc-readout {
+  display: flex;
+  flex-direction: column;
+}
+#scObjects {
+  max-height: 446px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0 9px 8px;
+}
+.sc-group {
+  color: #92a7c0;
+  margin: 8px 5px 4px;
+}
+.sc-group button {
+  color: #bce9ff;
+  min-height: 23px;
+  padding: 0;
+  width: 24px;
+  font-size: 16px;
+}
+button.sc-object {
+  border: 1px solid transparent;
+  background: none;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  white-space: normal;
+  padding: 6px 7px;
+  gap: 10px;
+}
+button.sc-object[aria-pressed="true"] {
+  background: #132c3d;
+  border-color: #305167;
+}
+button.sc-object:hover {
+  background: #1b3046;
+}
+button.sc-object span {
+  color: var(--ice);
+  font: 20px var(--mono);
+}
+button.sc-object[data-group="sites"] span {
+  color: var(--mint);
+}
+button.sc-object b,
+.sc-path {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+button.sc-object small {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+  font-weight: 450;
+}
+.sc-sources {
+  margin-top: auto;
+  border-top: 1px solid var(--edge);
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+}
+.sc-sources button {
+  min-height: 27px;
+}
+.sc-views {
+  gap: 5px;
+}
+.sc-stage {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  background: #071526;
+}
+#scCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.sc-stamp,
+.sc-zoom,
+.sc-caption {
+  position: absolute;
+}
+.sc-stamp,
+.sc-caption {
+  left: 14px;
+  pointer-events: none;
+  text-shadow: 0 1px 4px #03070f;
+}
+.sc-stamp {
+  top: 13px;
+  letter-spacing: 0.01em;
+  font-size: 13px;
+  color: #e5f3ff;
+}
+.sc-stamp small {
+  display: block;
+  color: #bbd6e8;
+  margin-top: 4px;
+}
+.sc-caption {
+  bottom: 12px;
+  color: #c2d7e4;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.sc-caption span {
+  color: #f9db97;
+}
+.sc-zoom {
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 4px;
+}
+.sc-zoom button {
+  background: #0d1c2cbd;
+  padding: 3px;
+}
+.sc-controls {
+  padding: 11px;
+  border-top: 1px solid var(--edge);
+}
+.sc-controls input {
+  min-width: 50px;
+  flex: 1;
+}
+#scFlag {
+  color: #90a0b4;
+}
+#scFlag.sc-good {
+  color: var(--mint);
+}
+.sc-path {
+  text-align: center;
+  padding: 16px 4px 0;
+  color: #d5ecff;
+  font-weight: 600;
+}
+.sc-readgrid {
+  margin: auto 0;
+}
+#scSky {
+  display: block;
+  max-width: 230px;
+  width: 100%;
+  margin: 0 auto 7px;
+}
+#scMetrics,
+.sc-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 16px;
+  gap: 16px;
+}
+#scMetrics b,
+.sc-summary b,
+#scLive {
+  display: block;
+  font: 600 14px/1.5 var(--mono);
+  color: #e4f2ff;
+  overflow-wrap: anywhere;
+}
+#scMetrics small,
+.sc-summary small {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+.sc-conditions {
+  color: #a9bfd4;
+  font-size: 12px;
+  text-align: center;
+  border-top: 1px solid var(--edge);
+  padding: 15px 6px;
+}
+.sc-bottom {
+  margin: 12px 0 22px;
+}
+#scResult {
+  padding: 16px 18px;
+}
+.sc-summary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0 0 12px;
+}
+.sc-summary b {
+  font-size: 17px;
+}
+.sc-timeline {
+  border-top: 1px solid var(--edge);
+  padding-top: 8px;
+}
+.sc-lane {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(80px, 11%) 1fr 74px;
+  gap: 10px;
+  min-height: 28px;
+}
+.sc-lane button[data-sat] {
+  min-height: 26px;
+  justify-content: start;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #c7e6ff;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+.sc-lane small,
+.sc-ticks {
+  color: var(--muted);
+  letter-spacing: 0;
+  font-size: 11px;
+}
+.sc-lane small:last-child {
+  text-align: right;
+}
+.sc-rail {
+  position: relative;
+  background: repeating-linear-gradient(90deg, #2b4054 0 1px, transparent 1px 12.5%), #0a1320;
+  height: 19px;
+  border-radius: 4px;
+  cursor: crosshair;
+}
+.sc-rail button {
+  position: absolute;
+  top: 2px;
+  background: #6ee6c6;
+  border: 0;
+  min-width: 3px;
+  min-height: 0;
+  height: 15px;
+  padding: 0;
+  border-radius: 3px;
+}
+.sc-rail button:hover {
+  background: #fff;
+}
+.sc-needle {
+  position: absolute;
+  background: var(--hot);
+  width: 2px;
+  height: 100%;
+  top: 0;
+  pointer-events: none;
+}
+.sc-chart {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  margin: 16px 0 10px;
+}
+.sc-chart .sc-rail,
+.sc-chart svg {
+  height: 166px;
+  width: 100%;
+  display: block;
+}
+.sc-scale {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  font: 12px var(--mono);
+  color: #baccdd;
+}
+#scResult p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.sc-table {
+  max-height: 380px;
+  overflow: auto;
+}
+.sc-table table {
+  font-size: 13px;
+  width: 100%;
+  white-space: nowrap;
+}
+.sc-table :is(td, th) {
+  padding: 8px;
+  text-align: left;
+}
+.sc-table th {
+  position: sticky;
+  top: 0;
+  background: #111f2e;
+}
+.sc-connect {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 22px;
+}
+.sc-connect > div {
+  min-width: 0;
+}
+#scSnippet {
+  background: #080e18;
+  border-radius: 9px;
+  padding: 14px;
+  font: 13px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #b9efde;
+}
+#scEditor {
+  width: min(565px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+}
+#scEditor form {
+  padding: 20px;
+  display: block;
+}
+#scFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 15px 0;
+}
+#scFields label {
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#scFields :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  background: #091222;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  font-size: 14px;
+  padding: 9px;
+}
+#scFormError {
+  margin: 8px 0 18px;
+  color: #edc18d;
+  font-size: 13px;
+}
+@media (max-width: 1170px) {
+  .sc-desk {
+    grid-template-columns: 195px minmax(0, 1fr) 220px;
+    gap: 9px;
+  }
+  #scMetrics {
+    gap: 12px 4px;
+    padding: 0 9px;
+  }
+  #scMetrics b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1010px) {
+  .sc-desk {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .sc-readout {
+    grid-column: 1/-1;
+  }
+  .sc-readgrid {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    align-items: center;
+  }
+  #scMetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #scMetrics b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 740px) {
+  .sc-desk,
+  .sc-connect {
+    display: flex;
+    flex-direction: column;
+  }
+  .sc-screen {
+    order: -1;
+  }
+  .sc-stage {
+    min-height: clamp(320px, 84vw, 445px);
+  }
+  #scObjects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .sc-group {
+    grid-column: 1/-1;
+  }
+  .sc-sources {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .sc-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sc-heading button,
+  .sc-panel button,
+  .sc-panel select {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .sc-heading button svg {
+    display: none;
+  }
+  .sc-panel .sc-row,
+  #scResult {
+    padding: 10px;
+  }
+  .sc-readgrid {
+    grid-template-columns: minmax(112px, 35%) 1fr;
+  }
+  #scMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+  }
+  #scMetrics b {
+    font-size: 12px;
+  }
+  #scField {
+    max-width: 100%;
+  }
+}
+@media (max-width: 500px) {
+  .sc-ticks span:nth-child(even) {
+    display: none;
+  }
+  .sc-lane {
+    grid-template-columns: 70px 1fr 49px;
+    gap: 5px;
+  }
+  .sc-caption {
+    font-size: 10px;
+  }
+  #scFields {
+    grid-template-columns: 1fr;
+  }
+  .sc-readgrid {
+    display: block;
+  }
+  #scSky {
+    max-width: 165px;
+  }
+  #scMetrics {
+    padding: 10px 15px;
+  }
+  .sc-controls input {
+    flex-basis: 100%;
+    order: 4;
+  }
+  .sc-controls {
+    justify-content: space-between;
+  }
+  .sc-views {
+    gap: 3px;
+  }
+  .sc-views button {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}
+</style>
   <!--
 MIT License
 
@@ -2760,6 +3391,7 @@ SOFTWARE.
         </div>
         <nav aria-label="Workspace">
           <button data-tab="deck" data-icon="deck">Flight deck</button>
+          <button data-tab="scenario" data-icon="orbit">Scenario</button>
           <button data-tab="plan" data-icon="sliders">Mission plan</button>
           <button data-tab="pilot" data-icon="pilot">Docking</button>
           <button data-tab="recovery" data-icon="compare">Recovery</button>
@@ -2891,6 +3523,9 @@ SOFTWARE.
           </div>
         </div>
         <div class="op-launch">
+          <button data-go="scenario" data-icon="orbit">
+            <span>Scenario studio<small>Analyze orbits with Python and MATLAB</small></span>
+          </button>
           <button data-go="recovery" data-icon="compare">
             <span>Recovery lab<small>Compare two flights and validate a fix</small></span>
           </button>
@@ -2901,6 +3536,124 @@ SOFTWARE.
             <span>Research notebook<small>Verify this flight and export evidence</small></span>
           </button>
         </div>
+      </section>
+      <section class="tab" id="scenario" hidden>
+        <div class="sc-heading">
+          <div>
+            <small class="sc-overline">SCENARIO STUDIO</small>
+            <h1 id="scName"></h1>
+          </div>
+          <div class="sc-actions">
+            <button id="scConfig" data-icon="sliders">Properties</button>
+            <button id="scOpen" data-icon="up">Open</button
+            ><input id="scFile" type="file" accept=".json" hidden />
+            <button id="scSave" data-icon="down">Save scenario</button>
+            <button id="scCode" data-icon="code" class="primary">Python &amp; MATLAB</button>
+          </div>
+        </div>
+        <div id="scStatus" role="status"></div>
+        <div id="scSession" hidden>
+          <b id="scRevision"></b><span id="scSync"></span> <button id="scPull">Pull latest</button
+          ><button id="scPush">Publish to session</button>
+        </div>
+        <div class="sc-desk">
+          <aside class="sc-panel sc-browser">
+            <div class="sc-row">
+              <h2>Objects</h2>
+              <button id="scEdit" class="sc-link">Edit selected</button>
+            </div>
+            <div id="scObjects"></div>
+            <div class="sc-sources">
+              <button id="scFlight" data-icon="deck">Use flight orbit</button>
+              <button id="scDemo">Restore demo</button>
+            </div>
+          </aside>
+          <div class="sc-panel sc-screen">
+            <div class="sc-row">
+              <div class="sc-views" id="scViews">
+                <button data-mode="globe" aria-pressed="true">Globe</button
+                ><button data-mode="flat" aria-pressed="false">Map</button
+                ><button data-mode="follow" aria-pressed="false">Follow</button>
+              </div>
+              <div class="sc-views">
+                <button id="scTracks" aria-pressed="true">Tracks</button
+                ><button id="scPng" aria-label="Save scenario map" data-icon="down"></button>
+              </div>
+            </div>
+            <div class="sc-stage">
+              <canvas
+                id="scCanvas"
+                role="img"
+                aria-label="Earth, spacecraft, ground sites and current access"
+              ></canvas>
+              <div class="sc-stamp"><b id="scUtc"></b><small id="scSubpoint"></small></div>
+              <div class="sc-zoom">
+                <button aria-label="Zoom in" id="scPlus" data-icon="plus"></button
+                ><button aria-label="Zoom out" id="scMinus" data-icon="minus"></button>
+              </div>
+              <div class="sc-caption">□ Facility &nbsp; ● Target &nbsp; <span>┄ Footprint</span></div>
+            </div>
+            <div class="sc-controls">
+              <button id="scPlay" class="primary">Play</button>
+              <select id="scRate" aria-label="Scenario playback speed">
+                <option value="1">1×</option>
+                <option value="10">10×</option>
+                <option selected value="60">60×</option>
+                <option value="300">300×</option>
+                <option value="1200">1200×</option>
+              </select>
+              <input id="scSeek" type="range" min="0" step="0.01" aria-label="Scenario elapsed seconds" />
+              <button id="scNext">Next pass</button>
+            </div>
+          </div>
+          <aside class="sc-panel sc-readout">
+            <div class="sc-row">
+              <h2>Tracking</h2>
+              <b id="scFlag"></b>
+            </div>
+            <div class="sc-path" id="scPath"></div>
+            <div class="sc-readgrid">
+              <svg
+                id="scSky"
+                viewBox="0 0 200 184"
+                aria-label="Sky plot, north up, zenith at center"
+                role="img"
+              ></svg>
+              <div id="scMetrics"></div>
+            </div>
+            <div class="sc-conditions" id="scCondition"></div>
+          </aside>
+        </div>
+        <div class="sc-panel sc-bottom">
+          <div class="sc-row sc-toolbar">
+            <div class="sc-views" id="scTabs">
+              <button data-page="access" aria-pressed="true">Access</button>
+              <button data-page="plot">Graphs</button>
+              <button data-page="windows">Pass report</button>
+              <button data-page="model">Orbit &amp; RF</button>
+              <button data-page="scripts">Automation</button>
+            </div>
+            <div class="sc-actions">
+              <button id="scPassCsv">Passes CSV</button><button id="scSampleCsv">Samples CSV</button
+              ><button id="scReport">Report JSON</button>
+            </div>
+          </div>
+          <div id="scResult"></div>
+        </div>
+        <dialog id="scEditor">
+          <form id="scForm">
+            <div class="sc-row">
+              <h2 id="scTitle"></h2>
+              <button data-icon="close" id="scClose" type="button" aria-label="Close editor"></button>
+            </div>
+            <div id="scFields"></div>
+            <p id="scFormError" role="alert"></p>
+            <div class="sc-row">
+              <button id="scRemove" type="button">Remove</button
+              ><button class="primary">Apply &amp; compute</button>
+            </div>
+          </form>
+        </dialog>
       </section>
       <section id="fleet" class="tab ops" hidden>
         <div class="ops-title">
@@ -8942,7 +9695,8 @@ const Atlas = (() => {
           j % 23 ? 0.55 : 1.1,
           j % 5 ? "#b6cde44d" : "#c7e7ffbb",
         );
-      const sun = F.sun(data.plan, Math.floor(t / 30) * 30);
+      const ts = Math.floor(t / 30) * 30;
+      const sun = data.solar ? data.solar(ts) : F.sun(data.plan, ts);
       surface(b, sun, t);
       ctx.save();
       ctx.shadowColor = "#229eff";
@@ -8978,12 +9732,17 @@ const Atlas = (() => {
           "#caeaff1e",
         );
       const scale = 1.31;
+      const magnify = (p) => (data.displayRadius ? data.displayRadius(p.r) : scale);
       if (tracks) {
         for (const k of data.craft) {
           if (!flat && k.id % data.o.perPlane !== 0) continue;
           const path = k.path;
           const trace = curve(180, (u) => {
             const dt = (u - 0.5) * path.period;
+            if (data.displayRadius) {
+              const q = flat ? path.sample(t + dt) : path.sample(t, u * 2 * PI);
+              return project(q.vec, magnify(q));
+            }
             const vec = flat ? path.sample(t + dt).vec : [0, 0, 0];
             if (!flat) {
               const a = k.anomaly * rad + path.n * t + u * PI * 2,
@@ -9003,7 +9762,7 @@ const Atlas = (() => {
         }
       }
       const sel = pts[focus],
-        alpha = F.radius(data.craft[0].path.r, data.o.angle),
+        alpha = data.footprint ? data.footprint(sel) : F.radius(data.craft[0].path.r, data.o.angle),
         east = V(sel.lon * rad + PI / 2, 0),
         north = V(sel.lon * rad, sel.lat * rad + PI / 2);
       const field = curve(78, (u) =>
@@ -9014,7 +9773,7 @@ const Atlas = (() => {
         ),
       );
       line(field, "#fae19bcb", 1.3, [4, 3]);
-      const sat = pts.map((p) => project(p.vec, scale));
+      const sat = pts.map((p) => project(p.vec, magnify(p)));
       marks = [];
       function name(point, text, color, dy = 0) {
         const x = point[0] + 10,
@@ -9031,11 +9790,19 @@ const Atlas = (() => {
       for (const [i, j] of data.stations.entries()) {
         const xy = project(j.vec);
         if (!xy) continue;
-        const color = F.blocked(data.o, i, frame.t) ? "#ff7c84" : mint;
+        const color = data.displayRadius
+          ? j.kind === "Target"
+            ? coral
+            : mint
+          : F.blocked(data.o, i, frame.t)
+            ? "#ff7c84"
+            : mint;
+        if (j.kind === "Target") disc(xy, 4, color);
+        if (i === data.selectedSite) disc(xy, 9, null, color);
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(xy[0] - 3.5, xy[1] - 3.5, 7, 7);
-        if (flat && w > 690) name(xy, j.name, color, 12);
+        if (j.kind !== "Target") ctx.strokeRect(xy[0] - 3.5, xy[1] - 3.5, 7, 7);
+        if ((flat && w > 690) || i === data.selectedSite) name(xy, j.name, color, 12);
       }
       for (const j of data.jobs) {
         const xy = project(j.vec);
@@ -10760,12 +11527,1525 @@ const Operations = (() => {
 </script>
     <script>
 "use strict";
+// All public distances in km, angles in degrees, elapsed times in SI seconds.
+const Scenario = (() => {
+  const { sin, cos, atan2, asin, acos, sqrt, PI, hypot } = Math;
+  const rad = PI / 180,
+    R = 6378.137,
+    mu = 398600.4418,
+    J2 = 0.00108262668,
+    spin = (360.98564736629 * rad) / 86400,
+    c = 299792.458;
+  const clamp = (x) => Math.max(-1, Math.min(1, x));
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const wrap = (x) => ((x % 360) + 360) % 360;
+  const days = (epoch) => (Date.parse(epoch) - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const sidereal = (epoch) => wrap(280.46061837 + 360.98564736629 * days(epoch));
+  const utc = (s, t) => new Date(Date.parse(s.epoch) + Math.round(t * 1000)).toISOString();
+  const satellite = (
+    name = "Kestrel",
+    perigee_km = 510,
+    apogee_km = 530,
+    inclination_deg = 51.6,
+    raan_deg = 0,
+    mean_deg = 0,
+  ) => ({
+    name,
+    perigee_km,
+    apogee_km,
+    inclination_deg,
+    raan_deg,
+    argument_deg: 0,
+    mean_deg,
+    sensor_deg: 52,
+    model: "J2",
+  });
+  const site = (name = "Chennai", lat_deg = 13.08, lon_deg = 80.27, kind = "Facility") => ({
+    name,
+    lat_deg,
+    lon_deg,
+    kind,
+    mask_deg: 10,
+  });
+  function demo() {
+    const epoch = "2027-01-02T04:30:00Z",
+      node = wrap(sidereal(epoch) + 69);
+    return {
+      name: "Indian Ocean survey",
+      epoch,
+      minutes: 360,
+      step_s: 30,
+      frequency_mhz: 2200,
+      eirp_dbw: 12,
+      gain_dbi: 24,
+      loss_db: 3,
+      threshold_dbm: -105,
+      satellites: [
+        satellite("Kestrel", 510, 530, 51.6, node, 4),
+        satellite("Meridian", 640, 780, 97.6, wrap(node + 60), 49),
+        satellite("Lyra", 430, 1380, 32, wrap(node - 42), 15),
+      ],
+      sites: [
+        site(),
+        site("Canberra", -35.3, 149.1),
+        site("Cape Town", -33.93, 18.42),
+        site("Cauvery delta", 10.83, 79.81, "Target"),
+      ],
+    };
+  }
+  function fromPlan(p) {
+    const s = demo();
+    s.name = "Flight deck orbit";
+    const k = satellite(
+      "Kestrel",
+      p.altitude,
+      p.altitude,
+      p.inclination,
+      wrap(p.node + sidereal(s.epoch)),
+      p.anomaly,
+    );
+    k.model = "Kepler";
+    s.satellites = [k];
+    s.sites = [{ ...site("Home", p.latitude, p.longitude), mask_deg: p.mask }];
+    return s;
+  }
+  const fields = {
+    scenario: [
+      ["minutes", "Duration", "min", 10, 1440],
+      ["step_s", "Sample interval", "s", 5, 120],
+      ["frequency_mhz", "Carrier", "MHz", 1, 100000],
+      ["eirp_dbw", "Transmit EIRP", "dBW", -60, 100],
+      ["gain_dbi", "Receive gain", "dBi", -30, 100],
+      ["loss_db", "Other losses", "dB", 0, 100],
+      ["threshold_dbm", "Sensitivity", "dBm", -200, 10],
+    ],
+    satellites: [
+      ["perigee_km", "Perigee height", "km", 160, 40000],
+      ["apogee_km", "Apogee height", "km", 160, 40000],
+      ["inclination_deg", "Inclination", "°", 0, 180],
+      ["raan_deg", "RAAN", "°", 0, 360],
+      ["argument_deg", "Arg. of perigee", "°", 0, 360],
+      ["mean_deg", "Mean anomaly", "°", 0, 360],
+      ["sensor_deg", "Sensor half-angle", "°", 1, 90],
+    ],
+    sites: [
+      ["lat_deg", "Latitude", "°", -90, 90],
+      ["lon_deg", "Longitude", "°", -180, 180],
+      ["mask_deg", "Min. elevation", "°", 0, 89],
+    ],
+  };
+  const check = (ok, msg) => {
+    if (!ok) throw Error(msg);
+  };
+  const object = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const label = (v) => typeof v === "string" && /^[\p{L}\p{N}][\p{L}\p{N} ._()-]{0,39}$/u.test(v);
+  function validate(input) {
+    const names = new Set();
+    function row(item, group) {
+      check(
+        object(item) && label(item.name),
+        "Use a name of 1–40 characters beginning with a letter or number.",
+      );
+      const r = { name: item.name.trim() };
+      if (group !== "scenario") {
+        const id = r.name.toLowerCase();
+        check(!names.has(id), "Object names must be unique.");
+        names.add(id);
+      }
+      for (const [key, title, unit, lo, hi] of fields[group]) {
+        const n = item[key];
+        check(
+          Number.isFinite(n) &&
+            n >= lo &&
+            n <= hi &&
+            (!["minutes", "step_s"].includes(key) || Number.isInteger(n)),
+          title + " must be " + lo + " to " + hi + " " + unit + ".",
+        );
+        r[key] = n;
+      }
+      if (group === "satellites") {
+        check(["J2", "Kepler"].includes(item.model), "Choose Kepler or J2.");
+        r.model = item.model;
+        check(r.apogee_km >= r.perigee_km, "Apogee must be at least the perigee height.");
+      } else if (group === "sites") {
+        check(["Facility", "Target"].includes(item.kind), "Choose Facility or Target.");
+        r.kind = item.kind;
+      }
+      const keys =
+        group === "scenario" ? [...Object.keys(r), "epoch", "satellites", "sites"] : Object.keys(r);
+      check(
+        Object.keys(item).every((k) => keys.includes(k)),
+        "Unrecognized " + group + " property.",
+      );
+      return r;
+    }
+    const s = row(input, "scenario");
+    check(
+      typeof input.epoch === "string" &&
+        /^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(input.epoch) &&
+        Number.isFinite(Date.parse(input.epoch)) &&
+        new Date(input.epoch).toISOString().replace(".000Z", "Z") === input.epoch,
+      "Choose a valid UTC date in 2000–2099 with whole seconds.",
+    );
+    s.epoch = input.epoch;
+    for (const [group, limit] of [
+      ["satellites", 8],
+      ["sites", 12],
+    ]) {
+      const items = input[group];
+      check(
+        Array.isArray(items) && items.length >= 1 && items.length <= limit,
+        "Choose 1–" + limit + " " + group + ".",
+      );
+      s[group] = items.map((x) => row(x, group));
+    }
+    return s;
+  }
+  function times(s) {
+    const end = s.minutes * 60,
+      a = [];
+    for (let t = 0; t < end; t += s.step_s) a.push(t);
+    a.push(end);
+    return a;
+  }
+  function documentOf(raw) {
+    check(object(raw) && raw.type === "Tandem scenario", "Select a Tandem scenario file.");
+    const scenario = validate(raw.scenario);
+    const satellite = raw.satellite,
+      site = raw.site;
+    check(
+      Number.isInteger(satellite) &&
+        scenario.satellites[satellite] &&
+        Number.isInteger(site) &&
+        scenario.sites[site],
+      "Invalid satellite or site selection.",
+    );
+    let channel = null;
+    if (raw.channel != null) {
+      const q = raw.channel;
+      check(
+        label(q.name) && typeof q.unit === "string" && /^[\p{L}\p{N} %°/._^+-]{1,16}$/u.test(q.unit),
+        "Check channel name and unit.",
+      );
+      check(
+        Array.isArray(q.values) &&
+          q.values.length === times(scenario).length &&
+          q.values.every((v) => Number.isFinite(v) && Math.abs(v) <= 1e15),
+        "Provide one finite value (magnitude ≤ 1e15) per sample including the endpoint.",
+      );
+      channel = { name: q.name, unit: q.unit, values: q.values.slice() };
+    }
+    return { type: "Tandem scenario", scenario, satellite, site, channel };
+  }
+  const pack = (scenario = demo(), satellite = 0, site = 0, channel = null) =>
+    documentOf({ type: "Tandem scenario", scenario, satellite, site, channel });
+  function sun(s, t) {
+    const d = days(s.epoch) + t / 86400,
+      g = rad * wrap(357.529 + 0.98560028 * d),
+      L = rad * wrap(280.459 + 0.98564736 * d + 1.915 * sin(g) + 0.02 * sin(2 * g)),
+      e = (23.439 - 0.00000036 * d) * rad,
+      theta = sidereal(s.epoch) * rad + spin * t;
+    return [
+      cos(L) * cos(theta) + sin(L) * cos(e) * sin(theta),
+      -cos(L) * sin(theta) + sin(L) * cos(e) * cos(theta),
+      sin(L) * sin(e),
+    ];
+  }
+  function orbit(s, k) {
+    const a = R + (k.apogee_km + k.perigee_km) / 2,
+      e = (k.apogee_km - k.perigee_km) / (2 * a),
+      b = sqrt(1 - e * e),
+      n = sqrt(mu / a ** 3);
+    const inc = k.inclination_deg * rad,
+      ci = cos(inc),
+      si = sin(inc),
+      scale = k.model === "J2" ? 1.5 * J2 * n * (R / (a * b * b)) ** 2 : 0;
+    const nodeRate = -scale * ci,
+      apsisRate = (scale * (5 * ci * ci - 1)) / 2,
+      theta0 = sidereal(s.epoch) * rad,
+      epochNode = k.raan_deg * rad - theta0;
+    function sample(t, offset = 0) {
+      // Offset sweeps the instantaneous ellipse for rendering, keeping its orientation fixed.
+      const M = wrap(k.mean_deg + (n * t + offset) / rad) * rad;
+      let E = e < 0.6 ? M : PI;
+      for (let j = 0; j < 16; j++) {
+        const dx = (E - e * sin(E) - M) / (1 - e * cos(E));
+        E -= dx;
+        if (Math.abs(dx) < 1e-13) break;
+      }
+      const u = k.argument_deg * rad + apsisRate * t,
+        h = epochNode + (nodeRate - spin) * t,
+        cu = cos(u),
+        su = sin(u),
+        ch = cos(h),
+        sh = sin(h);
+      const x = a * (cos(E) - e),
+        y = a * b * sin(E),
+        v = n / (1 - e * cos(E));
+      const X = cu * x - su * y,
+        Y = su * x + cu * y;
+      const dX = -a * v * (cu * sin(E) + su * b * cos(E)) - apsisRate * Y,
+        dY = a * v * (-su * sin(E) + cu * b * cos(E)) + apsisRate * X;
+      const pos = [ch * X - sh * ci * Y, sh * X + ch * ci * Y, si * Y],
+        r = a * (1 - e * cos(E)),
+        vec = pos.map((q) => q / r);
+      const vel = [
+        ch * dX - sh * ci * dY - (nodeRate - spin) * pos[1],
+        sh * dX + ch * ci * dY + (nodeRate - spin) * pos[0],
+        si * dY,
+      ];
+      return { r, pos, vel, vec, lat: asin(clamp(vec[2])) / rad, lon: atan2(vec[1], vec[0]) / rad };
+    }
+    return { a, e, n, period: (2 * PI) / n, nodeRate, apsisRate, sample };
+  }
+  function ground(k) {
+    const a = k.lat_deg * rad,
+      b = k.lon_deg * rad;
+    return {
+      ...k,
+      vec: [cos(a) * cos(b), cos(a) * sin(b), sin(a)],
+      east: [-sin(b), cos(b), 0],
+      north: [-sin(a) * cos(b), -sin(a) * sin(b), cos(a)],
+    };
+  }
+  function geometry(p, j, k) {
+    const d = p.pos.map((x, i) => x - R * j.vec[i]),
+      range = hypot(...d),
+      up = dot(d, j.vec),
+      elevation = asin(clamp(up / range)) / rad;
+    const off = acos(clamp(dot(d, p.vec) / range)) / rad;
+    const margin =
+      j.kind === "Target" ? Math.min(elevation - j.mask_deg, k.sensor_deg - off) : elevation - j.mask_deg;
+    return { d, range, elevation, off, margin };
+  }
+  function footprint(p, j, k) {
+    const elevation = j.mask_deg * rad,
+      edge = acos((R * cos(elevation)) / p.r) - elevation;
+    const half = k.sensor_deg * rad;
+    return j.kind === "Target" && sin(half) < R / p.r
+      ? Math.min(edge, asin((p.r * sin(half)) / R) - half)
+      : edge;
+  }
+  function lit(p, solar) {
+    return dot(p.vec, solar) >= -sqrt(1 - (R / p.r) ** 2);
+  }
+  function observe(s, k, path, j, t) {
+    const p = path.sample(t),
+      q = geometry(p, j, k),
+      speed = dot(q.d, p.vel) / q.range;
+    const free = 20 * Math.log10((4 * PI * q.range * s.frequency_mhz * 1e6) / c);
+    const received = s.eirp_dbw + 30 + s.gain_dbi - s.loss_db - free;
+    const [x, y, z] = p.pos,
+      [vx, vy, vz] = p.vel;
+    return {
+      time_s: t,
+      utc: utc(s, t),
+      x_km: x,
+      y_km: y,
+      z_km: z,
+      vx_km_s: vx,
+      vy_km_s: vy,
+      vz_km_s: vz,
+      lat_deg: p.lat,
+      lon_deg: p.lon,
+      altitude_km: p.r - R,
+      range_km: q.range,
+      range_rate_km_s: speed,
+      azimuth_deg: wrap(atan2(dot(q.d, j.east), dot(q.d, j.north)) / rad),
+      elevation_deg: q.elevation,
+      off_nadir_deg: q.off,
+      access: q.margin >= 0,
+      sunlit: lit(p, sun(s, t)),
+      doppler_hz: (-speed * s.frequency_mhz * 1e6) / c,
+      fspl_db: free,
+      received_dbm: received,
+      margin_db: received - s.threshold_dbm,
+    };
+  }
+  // A complete pass (or a short gap) can fit between two samples.
+  // Refine local extrema of signed footprint clearance as additional brackets.
+  function intervals(duration, scan, fn) {
+    check(
+      Number.isFinite(duration) && duration > 0 && Number.isFinite(scan) && scan > 0,
+      "Invalid scan interval.",
+    );
+    const nodes = [],
+      extra = [],
+      rows = [];
+    for (let i = 0; i < duration; i += scan) nodes.push({ t: i, v: fn(i) });
+    nodes.push({ t: duration, v: fn(duration) });
+    for (let i = 0; i < nodes.length; i++) {
+      const q = nodes[i],
+        left = nodes[i - 1] ?? q,
+        right = nodes[i + 1] ?? q;
+      const sign = q.v < 0 ? 1 : -1;
+      if (sign * (q.v - left.v) < 0 || sign * (q.v - right.v) < 0) continue;
+      if (q.v === left.v && q.v === right.v) continue;
+      const t = peak(left.t, right.t, (u) => sign * fn(u)),
+        v = fn(t);
+      if (v >= 0 !== q.v >= 0) extra.push({ t, v });
+    }
+    const samples = extra.length ? nodes.concat(extra).sort((a, b) => a.t - b.t) : nodes;
+    let start = 0;
+    for (let i = 1; i < samples.length; i++) {
+      const on = samples[i - 1].v >= 0;
+      if (samples[i].v >= 0 === on) continue;
+      let a = samples[i - 1].t,
+        b = samples[i].t;
+      while (b - a > 0.001) {
+        const m = (a + b) / 2;
+        if (fn(m) >= 0 === on) a = m;
+        else b = m;
+      }
+      const boundary = (a + b) / 2;
+      if (on) rows.push([start, boundary]);
+      else start = boundary;
+    }
+    if (samples.at(-1).v >= 0) rows.push([start, duration]);
+    return rows;
+  }
+  function peak(a, b, fn) {
+    let best = a,
+      score = fn(a);
+    for (let t = a + 20; t < b; t += 20) {
+      const v = fn(t);
+      if (v > score) {
+        score = v;
+        best = t;
+      }
+    }
+    if (fn(b) > score) best = b;
+    let l = Math.max(a, best - 20),
+      r = Math.min(b, best + 20);
+    for (let i = 0; i < 26; i++) {
+      const d = (r - l) / 3;
+      if (fn(l + d) > fn(r - d)) r -= d;
+      else l += d;
+    }
+    return [a, b, (l + r) / 2, best].reduce((p, t) => (fn(t) > fn(p) ? t : p));
+  }
+  function coverage(windows, duration) {
+    let end = 0,
+      total = 0,
+      gap = 0;
+    const union = [];
+    for (const { start_s: a, stop_s: b } of [...windows].sort((x, y) => x.start_s - y.start_s)) {
+      gap = Math.max(gap, a - end);
+      if (!union.length || a > end) union.push([a, b]);
+      else union.at(-1)[1] = Math.max(end, b);
+      total += Math.max(0, b - Math.max(a, end));
+      end = Math.max(end, b);
+    }
+    return {
+      covered_s: total,
+      percent: (100 * total) / duration,
+      longest_gap_s: Math.max(gap, duration - end),
+      union,
+    };
+  }
+  function compute(input) {
+    const s = validate(input),
+      paths = s.satellites.map((k) => orbit(s, k)),
+      sites = s.sites.map(ground),
+      duration = s.minutes * 60;
+    const pairs = [],
+      windows = [];
+    for (const [i, k] of s.satellites.entries()) {
+      const path = paths[i];
+      // Cache the common ten-second scan across sites.
+      const cache = new Map();
+      function point(t) {
+        if (t % 10) return path.sample(t);
+        if (!cache.has(t)) cache.set(t, path.sample(t));
+        return cache.get(t);
+      }
+      for (const [j, g] of sites.entries()) {
+        const check = (t) => geometry(point(t), g, k);
+        // Dot clearance is smooth even when the ground track goes straight overhead.
+        const clearance = (t) => {
+          const p = point(t);
+          return dot(p.vec, g.vec) - cos(footprint(p, g, k));
+        };
+        const rows = intervals(duration, 10, clearance).map(([start_s, stop_s]) => {
+          const peak_s = peak(start_s, stop_s, (t) => check(t).elevation),
+            p = observe(s, k, path, g, peak_s);
+          return {
+            satellite: k.name,
+            site: g.name,
+            start_s,
+            stop_s,
+            start_utc: utc(s, start_s),
+            stop_utc: utc(s, stop_s),
+            duration_s: stop_s - start_s,
+            peak_s,
+            peak_deg: p.elevation_deg,
+            range_at_peak_km: p.range_km,
+            margin_at_peak_db: p.margin_db,
+          };
+        });
+        windows.push(...rows);
+        pairs.push({ satellite: i, site: j, windows: rows, ...coverage(rows, duration) });
+      }
+    }
+    windows.sort((a, b) => a.start_s - b.start_s);
+    const network = sites.map((g) => ({
+      site: g.name,
+      ...coverage(
+        windows.filter((w) => w.site === g.name),
+        duration,
+      ),
+    }));
+    return { scenario: s, paths, sites, pairs, windows, network, duration };
+  }
+  function report(data, i, j) {
+    const { scenario: s, paths, sites, pairs } = data;
+    const path = paths[i],
+      g = sites[j],
+      k = s.satellites[i];
+    check(path && g, "Invalid selection.");
+    const sample = (t) => observe(s, k, path, g, t);
+    return {
+      pair: pairs[i * sites.length + j],
+      samples: times(s).map(sample),
+      orbit: {
+        axis_km: path.a,
+        eccentricity: path.e,
+        period_s: path.period,
+        node_deg_day: (path.nodeRate * 86400) / rad,
+        apsis_deg_day: (path.apsisRate * 86400) / rad,
+      },
+    };
+  }
+  function analyze(raw) {
+    const doc = documentOf(raw),
+      d = compute(doc.scenario),
+      out = report(d, doc.satellite, doc.site);
+    return { ...out, network: d.network, windows: d.windows, channel: doc.channel };
+  }
+  return {
+    R,
+    mu,
+    rad,
+    spin,
+    c,
+    fields,
+    wrap,
+    sidereal,
+    utc,
+    validate,
+    documentOf,
+    pack,
+    demo,
+    site,
+    satellite,
+    fromPlan,
+    orbit,
+    ground,
+    sun,
+    lit,
+    geometry,
+    footprint,
+    observe,
+    intervals,
+    coverage,
+    compute,
+    report,
+    analyze,
+    times,
+  };
+})();
+if (typeof module === "object") module.exports = Scenario;
+</script>
+    <script>
+"use strict";
+// Scripts embed data only. No file paths, server addresses or session credentials.
+const ScenarioScripts = (() => {
+  function generate(language, doc, samples) {
+    const rows = samples.map((p) => [
+      p.time_s,
+      p.elevation_deg,
+      p.range_km,
+      p.range_rate_km_s,
+      p.margin_db,
+      Number(p.access),
+    ]);
+    const raw = JSON.stringify({ ...doc, channel: null });
+    const header = "time_s, elevation_deg, range_km, range_rate_km_s, margin_db, access";
+    if (language === "python")
+      return [
+        "# Edit the model below and open the resulting JSON in Tandem → Scenario.",
+        "import json",
+        "from pathlib import Path",
+        "",
+        "def model(time_s, elevation_deg, range_km, range_rate_km_s, margin_db, access):",
+        "    # One-way propagation delay, including samples below the horizon.",
+        "    return 1000 * range_km / 299792.458",
+        "",
+        'name, unit = "One way delay", "ms"',
+        "document = json.loads(r'''" + raw + "''')",
+        "# " + header,
+        "rows = [",
+        ...rows.map((row) => "    " + JSON.stringify(row) + ","),
+        "]",
+        "values = [model(*row) for row in rows]",
+        'document["channel"] = dict(name=name, unit=unit, values=values)',
+        'output = Path(__file__).with_name("Tandem-python.json")',
+        'with output.open("x", encoding="utf-8") as stream:',
+        "    json.dump(document, stream, allow_nan=False, ensure_ascii=False)",
+        "print(output)",
+        "",
+      ].join("\n");
+    if (language !== "matlab") throw Error("Unknown language.");
+    return [
+      "% Edit the model below and open the resulting JSON in Tandem → Scenario.",
+      "% Each row is a time sample. The default model gives one-way delay in ms.",
+      "model = @(data) 1000 .* data(:,3) ./ 299792.458;",
+      "name = 'One way delay'; unit = 'ms';",
+      "doc = jsondecode([" +
+        raw
+          .match(/.{1,108}/gu)
+          .map((x) => "'" + x + "'")
+          .join(" ...\n    ") +
+        "]);",
+      "% " + header,
+      "data = [",
+      ...rows.map((row) => "    " + row.join(" ") + ";"),
+      "];",
+      "values = model(data);",
+      "assert(isvector(values) && isreal(values) && numel(values)==size(data,1) && all(isfinite(values)));",
+      "doc.channel = struct('name', name, 'unit', unit, 'values', values(:));",
+      "doc.scenario.satellites = num2cell(reshape(doc.scenario.satellites, 1, []));",
+      "doc.scenario.sites = num2cell(reshape(doc.scenario.sites, 1, []));",
+      "filename = fullfile(fileparts(mfilename('fullpath')), 'Tandem-matlab.json');",
+      "assert(~isfile(filename), 'Choose a new filename');",
+      "fid = fopen(filename, 'wt', 'n', 'UTF-8');",
+      "assert(fid >= 0, 'Cannot open file');",
+      "guard = onCleanup(@() fclose(fid));",
+      "fprintf(fid, '%s\\n', jsonencode(doc));",
+      "clear guard",
+      "disp(filename);",
+      "",
+    ].join("\n");
+  }
+  const examples = {
+    python: `from tandem import Tandem
+
+t = Tandem(input("Session URL: "))
+r = t.analyze()
+print(r["pair"]["covered_s"])
+delay = [1000 * p["range_km"] / 299792.458
+         for p in r["samples"]]
+t.channel("One way delay", "ms", delay)
+t.publish()`,
+    matlab: `t = TandemClient(input('Session URL: ', 's'));
+r = t.analyze();
+disp(r.pair.covered_s)
+delay = 1000 .* [r.samples.range_km] ./ 299792.458;
+t.channel('One way delay', 'ms', delay);
+t.publish();`,
+  };
+  return { generate, examples };
+})();
+if (typeof module === "object") module.exports = ScenarioScripts;
+</script>
+    <script>
+"use strict";
+const ScenarioUI = (() => {
+  const S = Scenario,
+    $ = (id) => document.getElementById("sc" + id),
+    text = (id, v) => ($(id).textContent = v),
+    on = (id, fn) => ($(id).onclick = fn);
+  const fmt = (n, d = 1) => n.toFixed(d),
+    clock = (t) =>
+      [Math.floor(t / 3600), Math.floor(t / 60) % 60, Math.floor(t) % 60]
+        .map((n) => String(n).padStart(2, "0"))
+        .join(":"),
+    stamp = (u) => u.slice(11, 19),
+    safe = (v) =>
+      String(v)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;"),
+    button = (attr, id, label) => "<button data-" + attr + '="' + id + '">' + safe(label) + "</button>",
+    info = (name, v) => "<div><small>" + name + "</small><b>" + v + "</b></div>",
+    row = (xs) => "<tr>" + xs.map((x) => "<td>" + x + "</td>").join("") + "</tr>",
+    table = (heads, rows) =>
+      '<div class="sc-table"><table><thead><tr>' +
+      heads.map((h) => "<th>" + h + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      rows.map(row).join("") +
+      "</tbody></table></div>";
+  const channels = {
+    elevation_deg: ["Elevation", "°"],
+    range_km: ["Slant range", "km"],
+    altitude_km: ["Altitude", "km"],
+    azimuth_deg: ["Azimuth", "°"],
+    off_nadir_deg: ["Off nadir", "°"],
+    range_rate_km_s: ["Range rate", "km/s"],
+    doppler_hz: ["Doppler", "Hz"],
+    margin_db: ["Link margin", "dB"],
+    received_dbm: ["Received power", "dBm"],
+    fspl_db: ["Free-space loss", "dB"],
+    sunlit: ["Sunlit", "0 / 1"],
+  };
+  function create({ download, flight }) {
+    const match = location.hash.match(/^#tandem=([0-9a-f]{48})$/);
+    const connected = !!match && location.hostname === "127.0.0.1" && location.protocol === "http:";
+    if (connected) history.replaceState(null, "", location.pathname);
+    let doc,
+      sim,
+      report,
+      path,
+      station,
+      k,
+      now = 0,
+      frame = 0,
+      active = false,
+      tracks = true,
+      page = "access",
+      field = "elevation_deg",
+      editing = "satellites",
+      mapData,
+      source = "Demo",
+      revision = null,
+      dirty = false,
+      busy = false,
+      focusGroup = "satellites";
+    let editCount = 0,
+      readGeneration = 0,
+      pendingImport = null,
+      mode = "globe",
+      first = true;
+    const note = (message, bad = false) => {
+      text("Status", message);
+      $("Status").classList.toggle("sc-warn", bad);
+    };
+    const atlas = Atlas.create(
+      $("Canvas"),
+      (i) => select("satellites", i),
+      () => {},
+    );
+    function setView(m) {
+      mode = m;
+      atlas.mode(m);
+      syncView();
+      paint();
+    }
+    function syncView() {
+      for (const el of $("Views").children) el.setAttribute("aria-pressed", String(el.dataset.mode === mode));
+    }
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      text("Play", "Play");
+    }
+    function seek(t) {
+      pause();
+      now = Math.max(0, Math.min(sim.duration, t));
+      paint();
+    }
+    function play() {
+      if (frame) {
+        pause();
+        return;
+      }
+      if (now >= sim.duration) now = 0;
+      let previous = performance.now();
+      text("Play", "Pause");
+      function tick(time) {
+        if (!active || document.hidden || document.querySelector("dialog[open]")) {
+          pause();
+          return;
+        }
+        if (time - previous >= 33) {
+          now = Math.min(
+            sim.duration,
+            now + (Math.min(time - previous, 300) * Number($("Rate").value)) / 1000,
+          );
+          previous = time;
+          paint();
+        }
+        if (now >= sim.duration) pause();
+        else frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function skyPoint(p) {
+      const radius = (68 * (90 - p.elevation_deg)) / 90,
+        a = p.azimuth_deg * S.rad;
+      return [100 + radius * Math.sin(a), 92 - radius * Math.cos(a)];
+    }
+    function makeSky() {
+      let out =
+        '<g fill="none" stroke="#32475f">' +
+        [68, 45.33, 22.67].map((r) => '<circle cx="100" cy="92" r="' + r + '"/>').join("") +
+        '<path d="M32 92h136M100 24v136M52 44l96 96M52 140l96-96" stroke="#24384c"/></g>';
+      out +=
+        '<g fill="#b1c1d6" text-anchor="middle" font-size="11"><text x="100" y="16">N</text><text x="100" y="177">S</text><text x="18" y="96">W</text><text x="182" y="96">E</text></g>';
+      for (const pass of report.pair.windows) {
+        const a = Array.from({ length: 81 }, (_, i) =>
+          skyPoint(S.observe(doc.scenario, k, path, station, pass.start_s + (i * pass.duration_s) / 80)),
+        );
+        out +=
+          '<polyline points="' +
+          a.map((q) => q.map((x) => fmt(x, 2)).join(",")).join(" ") +
+          '" stroke="#70d7f9" stroke-width="1.6" fill="none"/>';
+      }
+      $("Sky").innerHTML = out + '<circle id="scSpot" r="4" fill="#ffaf60" stroke="white"/>';
+    }
+    function paint() {
+      if (!active || !sim) return;
+      const s = doc.scenario,
+        q = S.observe(s, k, path, station, now),
+        solar = S.sun(s, now);
+      const state = sim.paths.map((p, i) => {
+        const a = p.sample(now),
+          ok = S.geometry(a, station, s.satellites[i]).margin >= 0;
+        return { mode: "Track", light: S.lit(a, solar), station: ok ? doc.site : -1, target: -1 };
+      });
+      atlas.draw(mapData, { state, t: now }, now, doc.satellite, false, tracks);
+      $("Seek").value = now;
+      text("Utc", q.utc.slice(0, 19).replace("T", " ") + " UTC");
+      text(
+        "Subpoint",
+        fmt(q.lat_deg, 2) + "°  /  " + fmt(q.lon_deg, 2) + "°   ·   " + fmt(q.altitude_km, 0) + " km",
+      );
+      text("Flag", q.access ? "IN VIEW" : "NO ACCESS");
+      $("Flag").className = q.access ? "sc-good" : "";
+      const [x, y] = skyPoint(q);
+      $("Spot").setAttribute("cx", x);
+      $("Spot").setAttribute("cy", y);
+      $("Spot").style.display = q.elevation_deg >= 0 ? "" : "none";
+      $("Spot").setAttribute("fill", q.access ? "#ffaf60" : "#718795");
+      $("Metrics").innerHTML =
+        info("Azimuth", fmt(q.azimuth_deg, 2) + "°") +
+        info("Elevation", fmt(q.elevation_deg, 2) + "°") +
+        info("Range", fmt(q.range_km) + " km") +
+        info("Range rate", fmt(q.range_rate_km_s, 3) + " km/s") +
+        info("Doppler", fmt(q.doppler_hz / 1000, 2) + " kHz") +
+        info("RF margin", q.access ? fmt(q.margin_db) + " dB" : "—");
+      text(
+        "Condition",
+        (q.sunlit ? "Sunlit" : "Eclipse") +
+          " · " +
+          (station.kind === "Target" ? "Nadir sensor" : "Ground antenna") +
+          " · " +
+          k.model,
+      );
+      for (const el of $("Result").querySelectorAll(".sc-needle"))
+        el.style.left = (100 * now) / sim.duration + "%";
+      const live = $("Live");
+      if (live) {
+        let val = q[field];
+        if (field === "custom") {
+          const i = Math.min(report.samples.length - 2, Math.floor(now / s.step_s)),
+            a = doc.channel.values,
+            u = (now - report.samples[i].time_s) / (report.samples[i + 1].time_s - report.samples[i].time_s);
+          val = a[i] * (1 - u) + a[i + 1] * u;
+        }
+        text(
+          "Live",
+          clock(now) +
+            "   ·   " +
+            Number(val).toPrecision(5) +
+            " " +
+            (field === "custom" ? doc.channel.unit : channels[field][1]),
+        );
+      }
+    }
+    function objectList() {
+      $("Objects").innerHTML = ["satellites", "sites"]
+        .map((group, g) => {
+          const list = doc.scenario[group],
+            index = g ? doc.site : doc.satellite;
+          return (
+            '<div class="sc-group"><span>' +
+            (g ? "GROUND SITES" : "SATELLITES") +
+            " · " +
+            list.length +
+            '</span><button data-add="' +
+            group +
+            '" aria-label="Add ' +
+            (g ? "site" : "satellite") +
+            '" ' +
+            (list.length >= (g ? 12 : 8) ? "disabled" : "") +
+            ">+</button></div>" +
+            list
+              .map(
+                (o, i) =>
+                  '<button class="sc-object" data-group="' +
+                  group +
+                  '" data-id="' +
+                  i +
+                  '" aria-pressed="' +
+                  (index === i) +
+                  '"><span>' +
+                  (g ? (o.kind === "Target" ? "●" : "□") : "◇") +
+                  "</span><div><b>" +
+                  safe(o.name) +
+                  "</b><small>" +
+                  (g
+                    ? o.kind + " · " + o.mask_deg + "° mask"
+                    : o.model + " · " + fmt(o.perigee_km, 0) + "–" + fmt(o.apogee_km, 0) + " km") +
+                  "</small></div></button>",
+              )
+              .join("")
+          );
+        })
+        .join("");
+      text("Edit", focusGroup === "satellites" ? "Edit satellite" : "Edit site");
+    }
+    function refresh() {
+      path = sim.paths[doc.satellite];
+      station = sim.sites[doc.site];
+      k = doc.scenario.satellites[doc.satellite];
+      report = S.report(sim, doc.satellite, doc.site);
+      mapData = {
+        craft: sim.paths.map((p, i) => ({
+          path: p,
+          plane: i % 4,
+          id: i,
+          name: doc.scenario.satellites[i].name,
+        })),
+        stations: sim.sites,
+        selectedSite: doc.site,
+        jobs: [],
+        o: { perPlane: 1 },
+        summary: { begin: 0 },
+        solar: (t) => S.sun(doc.scenario, t),
+        displayRadius: (r) => 1 + 0.31 * Math.log1p((r - S.R) / 310),
+        footprint: (p) => S.footprint(p, station, k),
+      };
+      text("Path", k.name + "  →  " + station.name);
+      text("Name", doc.scenario.name);
+      $("Seek").max = sim.duration;
+      $("Next").disabled = !report.pair.windows.length;
+      if (!doc.channel && field === "custom") field = "elevation_deg";
+      objectList();
+      makeSky();
+      render();
+      paint();
+      note(
+        source +
+          "  ·  " +
+          doc.scenario.minutes +
+          " min  ·  " +
+          sim.pairs.length +
+          " paths  ·  " +
+          sim.windows.length +
+          " access windows  ·  " +
+          doc.scenario.step_s +
+          " s samples" +
+          (doc.channel ? "  ·  Imported curve: " + doc.channel.name : ""),
+      );
+    }
+    function changed() {
+      readGeneration++;
+      if (!connected) return;
+      dirty = true;
+      editCount++;
+      text("Sync", "Local edits · publish to share them");
+    }
+    function install(raw, label, edited = true) {
+      const next = S.documentOf(raw),
+        data = S.compute(next.scenario);
+      pause();
+      doc = next;
+      sim = data;
+      source = label;
+      now = Math.min(now, sim.duration);
+      if (doc.channel) {
+        field = "custom";
+        page = "plot";
+      }
+      if (edited) changed();
+      else readGeneration++;
+      refresh();
+    }
+    function center() {
+      atlas.center(station.lat_deg, station.lon_deg);
+      mode = "globe";
+      syncView();
+      const p = report.pair.windows[0];
+      seek(p ? Math.max(0, p.peak_s - 60) : 0);
+    }
+    function select(group, id, t) {
+      pause();
+      focusGroup = group;
+      if ((group === "satellites" ? doc.satellite : doc.site) !== id) {
+        const previous = doc.channel;
+        doc[group === "satellites" ? "satellite" : "site"] = id;
+        doc.channel = null;
+        changed();
+        refresh();
+        if (previous) note("The selected path changed. Recalculate the external curve for this path.");
+      } else objectList();
+      if (group === "sites") {
+        atlas.center(station.lat_deg, station.lon_deg);
+        mode = "globe";
+        syncView();
+      }
+      seek(t ?? now);
+    }
+    function edit(group, id) {
+      pause();
+      editing = group;
+      const settings = group === "scenario",
+        adding = id === -1;
+      const item = settings
+        ? doc.scenario
+        : adding
+          ? group === "satellites"
+            ? S.satellite("Satellite " + (doc.scenario.satellites.length + 1))
+            : S.site("Site " + (doc.scenario.sites.length + 1), 0, 0)
+          : doc.scenario[group][id];
+      const type = group === "satellites" ? "satellite" : settings ? "scenario" : "site";
+      text("Title", (adding ? "Add " : "Edit ") + type);
+      $("Remove").hidden = settings || adding || doc.scenario[group].length === 1;
+      let html =
+        '<label>Name<input name="name" required maxlength="40" value="' + safe(item.name) + '"></label>';
+      if (settings)
+        html +=
+          '<label>Epoch · UTC<input type="datetime-local" name="epoch" step="1" required value="' +
+          item.epoch.slice(0, -1) +
+          '"></label>';
+      else {
+        const sat = group === "satellites",
+          prop = sat ? "model" : "kind";
+        html +=
+          "<label>" +
+          (sat ? "Propagator" : "Object type") +
+          '<select name="' +
+          prop +
+          '">' +
+          (sat ? ["Kepler", "J2"] : ["Facility", "Target"])
+            .map((o) => "<option " + (item[prop] === o ? "selected" : "") + ">" + o + "</option>")
+            .join("") +
+          "</select></label>";
+      }
+      for (const [key, title, unit, min, max] of S.fields[group])
+        html +=
+          "<label>" +
+          title +
+          " · " +
+          unit +
+          '<input type="number" name="' +
+          key +
+          '" required step="' +
+          (["minutes", "step_s"].includes(key) ? 1 : "any") +
+          '" min="' +
+          min +
+          '" max="' +
+          max +
+          '" value="' +
+          item[key] +
+          '"></label>';
+      $("Fields").innerHTML = html;
+      text(
+        "FormError",
+        settings
+          ? "Whole UTC seconds. Frequency and gains set the ideal radio budget."
+          : group === "sites"
+            ? "Targets also require the selected satellite’s nadir sensor to cover the site."
+            : "Heights use a spherical Earth. J2 includes secular node and apsis drift.",
+      );
+      function apply(remove) {
+        try {
+          const obj = JSON.parse(JSON.stringify(doc)),
+            s = obj.scenario;
+          let next = Object.fromEntries(new FormData($("Form")));
+          for (const [key] of S.fields[editing]) next[key] = Number(next[key]);
+          if (settings) {
+            if (next.epoch.length === 16) next.epoch += ":00";
+            next.epoch += "Z";
+            Object.assign(s, next);
+          } else {
+            const prop = group === "satellites" ? "satellite" : "site";
+            if (remove) {
+              s[group].splice(id, 1);
+              obj[prop] = Math.min(id, s[group].length - 1);
+            } else {
+              obj[prop] = adding ? s[group].length : id;
+              s[group][obj[prop]] = next;
+            }
+            focusGroup = group;
+          }
+          const old = obj.channel;
+          obj.channel = null;
+          install(obj, "Edited scenario");
+          if (old) note("Model changed. Recompute the external curve with the new settings.");
+          $("Editor").close();
+        } catch (e) {
+          text("FormError", e.message);
+        }
+      }
+      $("Form").onsubmit = (e) => {
+        e.preventDefault();
+        apply(false);
+      };
+      on("Remove", () => apply(true));
+      $("Editor").showModal();
+    }
+    function render() {
+      for (const el of $("Tabs").children) el.setAttribute("aria-pressed", String(el.dataset.page === page));
+      const s = doc.scenario,
+        p = report.pair,
+        n = sim.network[doc.site],
+        o = report.orbit;
+      let out = "";
+      if (page === "access") {
+        out =
+          '<div class="sc-summary">' +
+          info("Selected path", p.windows.length + (p.windows.length === 1 ? " pass" : " passes")) +
+          info("Contact time", fmt(p.covered_s / 60, 2) + " min") +
+          info("All satellites · " + safe(station.name), fmt(n.percent, 2) + "%") +
+          info("Longest site gap", clock(n.longest_gap_s)) +
+          "</div>";
+        out +=
+          '<div class="sc-timeline">' +
+          sim.paths
+            .map((_, i) => {
+              const r = sim.pairs[i * sim.sites.length + doc.site];
+              return (
+                '<div class="sc-lane">' +
+                button("sat", i, s.satellites[i].name) +
+                '<div class="sc-rail" data-rail="' +
+                i +
+                '">' +
+                r.windows
+                  .map(
+                    (w) =>
+                      '<button title="Jump to peak · ' +
+                      stamp(w.start_utc) +
+                      " to " +
+                      stamp(w.stop_utc) +
+                      ' UTC" aria-label="Peak for ' +
+                      safe(w.satellite) +
+                      " at " +
+                      clock(w.peak_s) +
+                      '" data-peak="' +
+                      w.peak_s +
+                      '" style="left:' +
+                      (100 * w.start_s) / sim.duration +
+                      "%;width:" +
+                      (100 * w.duration_s) / sim.duration +
+                      '%"></button>',
+                  )
+                  .join("") +
+                '<i class="sc-needle"></i></div><small>' +
+                fmt(r.covered_s / 60, 1) +
+                " min</small></div>"
+              );
+            })
+            .join("") +
+          '<div class="sc-lane"><small>Elapsed</small><div class="sc-ticks">' +
+          [0, 1, 2, 3, 4]
+            .map((i) => "<span>" + clock((i * sim.duration) / 4).slice(0, 5) + "</span>")
+            .join("") +
+          "</div><small>hh:mm</small></div></div>";
+        out +=
+          "<p>Access to " +
+          safe(station.name) +
+          " · Choose a bar to inspect its highest elevation. Site coverage merges overlapping contacts. The sky plot shows the selected path, with north at the top.</p>";
+      } else if (page === "windows") {
+        out =
+          "<p>All paths in UTC. Select a peak to load its satellite and site. The search refines closest approaches and bisects access boundaries. Start and stop times are clipped to this scenario.</p>";
+        out += sim.windows.length
+          ? table(
+              [
+                "Satellite",
+                "Site",
+                "Start UTC",
+                "Stop UTC",
+                "Span",
+                "Peak",
+                "Range at peak",
+                "Margin at peak",
+              ],
+              sim.windows.map((w, i) => [
+                safe(w.satellite),
+                safe(w.site),
+                w.start_utc.slice(5, 19).replace("T", " "),
+                w.stop_utc.slice(5, 19).replace("T", " "),
+                fmt(w.duration_s, 2) + " s",
+                button("window", i, fmt(w.peak_deg, 2) + "°"),
+                fmt(w.range_at_peak_km) + " km",
+                fmt(w.margin_at_peak_db) + " dB",
+              ]),
+            )
+          : "<p>No geometric access found. Extend the duration or lower the mask.</p>";
+      } else if (page === "model") {
+        out =
+          '<div class="sc-summary">' +
+          info("Semimajor axis", fmt(o.axis_km, 3) + " km") +
+          info("Eccentricity", fmt(o.eccentricity, 6)) +
+          info("Kepler period", fmt(o.period_s / 60, 3) + " min") +
+          info("Node drift", fmt(o.node_deg_day, 4) + "°/day") +
+          "</div>";
+        out +=
+          "<p>Kepler propagates the mean anomaly. J2 adds mean drift of the node and argument of perigee (" +
+          fmt(o.apsis_deg_day, 4) +
+          "°/day). Earth rotates under the orbit from the UTC epoch. The globe exaggerates altitude. Use the Earth-fixed samples for measurements.</p><p>Facilities use the elevation mask. Targets also require off-nadir angle ≤ " +
+          k.sensor_deg +
+          "°. A geometric window can have negative RF margin. The link model assumes free space, fixed gains and a one-way Doppler shift.</p>";
+        out += table(
+          ["Epoch", "End", "Carrier", "EIRP", "Receive gain", "Loss", "Sensitivity"],
+          [
+            [
+              s.epoch,
+              S.utc(s, sim.duration),
+              s.frequency_mhz + " MHz",
+              s.eirp_dbw + " dBW",
+              s.gain_dbi + " dBi",
+              s.loss_db + " dB",
+              s.threshold_dbm + " dBm",
+            ],
+          ],
+        );
+      } else if (page === "plot") {
+        const opts = { ...channels };
+        if (doc.channel) opts.custom = [doc.channel.name, doc.channel.unit];
+        const values = field === "custom" ? doc.channel.values : report.samples.map((r) => +r[field]);
+        const min = Math.min(...values),
+          max = Math.max(...values),
+          span = max - min || 1;
+        const trace = values
+          .map(
+            (v, i) =>
+              fmt((report.samples[i].time_s * 1000) / sim.duration, 3) +
+              "," +
+              fmt(156 - (146 * (v - min)) / span, 3),
+          )
+          .join(" ");
+        out =
+          '<div class="sc-row"><select id="scField" aria-label="Plot quantity">' +
+          Object.entries(opts)
+            .map(
+              ([key, [name, unit]]) =>
+                '<option value="' +
+                key +
+                '" ' +
+                (field === key ? "selected" : "") +
+                ">" +
+                safe(name) +
+                " · " +
+                safe(unit) +
+                "</option>",
+            )
+            .join("") +
+          '</select><b id="scLive"></b></div>';
+        out +=
+          '<div class="sc-chart"><div class="sc-scale"><span>' +
+          max.toPrecision(4) +
+          "</span><span>" +
+          min.toPrecision(4) +
+          '</span></div><div class="sc-rail" data-rail="' +
+          doc.satellite +
+          '"><svg viewBox="0 0 1000 166" preserveAspectRatio="none" role="img" aria-label="Selected channel versus elapsed time">' +
+          p.windows
+            .map(
+              (w) =>
+                '<rect x="' +
+                (w.start_s * 1000) / sim.duration +
+                '" width="' +
+                (w.duration_s * 1000) / sim.duration +
+                '" height="166" fill="#66ebbf24"/>',
+            )
+            .join("") +
+          '<polyline points="' +
+          trace +
+          '" fill="none" stroke="#84defe" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><i class="sc-needle"></i></div></div>';
+        out +=
+          '<div class="sc-ticks"><span>' +
+          s.epoch +
+          "</span><span>" +
+          S.utc(s, sim.duration).slice(0, 19) +
+          "Z</span></div><p>Click to seek · " +
+          values.length +
+          " samples · Shading marks geometric access. " +
+          (field === "custom"
+            ? "External values interpolate linearly between samples."
+            : "RF values outside access are theoretical only.") +
+          "</p>";
+      } else {
+        out =
+          '<div class="sc-connect"><div><h2>Work offline</h2><p>Download a script for ' +
+          safe(k.name) +
+          " and " +
+          safe(station.name) +
+          ". It contains " +
+          report.samples.length +
+          ' samples and an editable delay model. Run it with Python or MATLAB, then open the resulting JSON here to plot your curve. Rename an older output before rerunning.</p><div class="sc-actions"><button data-script="python">Python .py</button><button data-script="matlab">MATLAB .m</button><button id="scReturn">Open result</button></div></div>';
+        out +=
+          '<div><h2>Control a live session</h2><p>From the source folder run <code>node connect.js</code>. Open the private URL in a browser. Run either example in that folder and enter the same URL when prompted. Keep the URL private. Python and MATLAB run on your computer.</p><div class="sc-actions"><button data-example="python">Python</button><button data-example="matlab">MATLAB</button></div><pre id="scSnippet"></pre></div></div>';
+      }
+      $("Result").innerHTML = out;
+      if (page === "plot")
+        $("Field").onchange = (e) => {
+          field = e.target.value;
+          render();
+          paint();
+        };
+      if (page === "scripts") {
+        text("Snippet", ScenarioScripts.examples.python);
+        on("Return", () => $("File").click());
+      }
+    }
+    function choose(p) {
+      page = p;
+      render();
+      paint();
+    }
+    $("Tabs").onclick = (e) => {
+      if (e.target.dataset.page) choose(e.target.dataset.page);
+    };
+    $("Views").onclick = (e) => {
+      if (e.target.dataset.mode) setView(e.target.dataset.mode);
+    };
+    $("Objects").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.add) edit(b.dataset.add, -1);
+      else select(b.dataset.group, +b.dataset.id);
+    };
+    $("Result").onclick = (e) => {
+      const b = e.target.closest("button"),
+        rail = e.target.closest("[data-rail]"),
+        d = b?.dataset;
+      if (d?.sat !== undefined) select("satellites", +d.sat);
+      else if (d?.window !== undefined) {
+        const w = sim.windows[+d.window],
+          s = doc.scenario;
+        const i = s.satellites.findIndex((o) => o.name === w.satellite),
+          j = s.sites.findIndex((o) => o.name === w.site);
+        if (doc.satellite !== i || doc.site !== j) {
+          doc.satellite = i;
+          doc.site = j;
+          doc.channel = null;
+          changed();
+          refresh();
+        }
+        center();
+        seek(w.peak_s);
+        $("Canvas").scrollIntoView({ block: "center" });
+      } else if (rail) {
+        const rect = rail.getBoundingClientRect(),
+          t = d?.peak !== undefined ? +d.peak : ((e.clientX - rect.left) * sim.duration) / rect.width;
+        select("satellites", +rail.dataset.rail, t);
+      } else if (d?.example) text("Snippet", ScenarioScripts.examples[d.example]);
+      else if (d?.script)
+        download(
+          d.script === "python" ? "tandem_study.py" : "tandem_study.m",
+          ScenarioScripts.generate(d.script, doc, report.samples),
+          "text/plain;charset=utf-8",
+        );
+    };
+    on("Code", () => {
+      pause();
+      choose("scripts");
+      $("Result").scrollIntoView({ block: "center" });
+    });
+    on("Play", play);
+    on("Edit", () => edit(focusGroup, focusGroup === "satellites" ? doc.satellite : doc.site));
+    on("Config", () => edit("scenario", 0));
+    on("Close", () => $("Editor").close());
+    on("Plus", () => {
+      atlas.scale(1.15);
+      paint();
+    });
+    on("Minus", () => {
+      atlas.scale(1 / 1.15);
+      paint();
+    });
+    on("Tracks", () => {
+      tracks = !tracks;
+      $("Tracks").setAttribute("aria-pressed", tracks);
+      paint();
+    });
+    on("Next", () => {
+      const a = report.pair.windows;
+      const w = a.find((v) => v.peak_s > now + 0.01) || a[0];
+      if (w) seek(w.peak_s);
+    });
+    $("Seek").oninput = (e) => seek(+e.target.value);
+    $("Canvas").addEventListener("pointerup", () => {
+      if (mode === "follow" && !atlas.isFollowing()) {
+        mode = "globe";
+        syncView();
+      }
+    });
+    on("Png", () =>
+      $("Canvas").toBlob((b) => {
+        if (b) download("Tandem-scenario.png", b, "image/png");
+      }),
+    );
+    const json = (name, data) =>
+      download("Tandem-" + name + ".json", JSON.stringify(data, null, 2) + "\n", "application/json");
+    on("Report", () =>
+      json("report", { document: doc, ...report, windows: sim.windows, network: sim.network }),
+    );
+    on("SampleCsv", () =>
+      download(
+        "Tandem-samples.csv",
+        Experiment.csv(
+          report.samples.map((r, i) => (doc.channel ? { ...r, external: doc.channel.values[i] } : r)),
+        ),
+        "text/csv",
+      ),
+    );
+    on("PassCsv", () =>
+      download(
+        "Tandem-passes.csv",
+        Experiment.csv(sim.windows) ||
+          "satellite,site,start_s,stop_s,start_utc,stop_utc,duration_s,peak_s,peak_deg,range_at_peak_km,margin_at_peak_db\r\n",
+        "text/csv",
+      ),
+    );
+    on("Save", () => json("scenario", doc));
+    on("Open", () => $("File").click());
+    $("File").onchange = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const request = ++readGeneration;
+      pendingImport = request;
+      try {
+        if (file.size > 1500000) throw Error("Choose a scenario under 1.5 MB.");
+        const raw = await file.text();
+        if (request !== readGeneration) return;
+        const data = JSON.parse(raw);
+        install(data, "Opened file");
+        center();
+        if (doc.channel) $("Result").scrollIntoView({ block: "center" });
+      } catch (err) {
+        if (request === readGeneration) note("Cannot open file. " + err.message, true);
+      } finally {
+        if (pendingImport === request) pendingImport = null;
+      }
+    };
+    on("Demo", () => {
+      install(S.pack(), "Demo");
+      center();
+    });
+    on("Flight", () => {
+      install(S.pack(S.fromPlan(flight())), "Flight orbit at the demo epoch");
+      center();
+    });
+    new ResizeObserver(() => {
+      if (active) paint();
+    }).observe($("Canvas"));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+    });
+    async function api(url, body) {
+      const r = await fetch(url, {
+        headers: { "X-Tandem": match[1], "Content-Type": "application/json" },
+        method: body ? "POST" : "GET",
+        body: body ? JSON.stringify(body) : undefined,
+        redirect: "error",
+      });
+      const q = await r.json();
+      if (!r.ok) throw Error(q.error);
+      return q;
+    }
+    async function synchronize(action) {
+      if (busy || $("Editor").open || !active) return;
+      // A background refresh may announce a change, but only an explicit pull
+      // may supersede a file the user is currently opening.
+      if (action === "pull") readGeneration++;
+      busy = true;
+      $("Push").disabled = $("Pull").disabled = true;
+      $("Session").setAttribute("aria-busy", "true");
+      const previousCount = editCount,
+        previousRead = readGeneration;
+      if (action !== "poll") text("Sync", action === "push" ? "Publishing…" : "Pulling latest revision…");
+      try {
+        if (action === "poll") {
+          const v = await api("/revision");
+          if (v.revision === revision) {
+            text("Sync", dirty ? "Local edits · publish to share them" : "Following session");
+            return;
+          }
+          if (pendingImport === readGeneration) {
+            text("Sync", "Session update deferred while opening a file.");
+            return;
+          }
+          if (dirty) {
+            text("Sync", "New revision available. Save your edits to a file before pulling.");
+            return;
+          }
+        }
+        if (action === "push") {
+          if (revision == null) throw Error("Pull the session first.");
+          const v = await api("/publish", { revision, document: doc });
+          revision = v.revision;
+          if (previousCount !== editCount) {
+            text("Revision", "LIVE · " + revision);
+            return;
+          }
+        } else {
+          const v = await api("/state");
+          if (
+            $("Editor").open ||
+            !active ||
+            previousCount !== editCount ||
+            previousRead !== readGeneration ||
+            (action === "poll" && dirty)
+          )
+            return;
+          install(v.document, "Live session", false);
+          revision = v.revision;
+          center();
+        }
+        dirty = false;
+        text("Revision", "LIVE · " + revision);
+        text("Sync", "Following session");
+      } catch (e) {
+        text("Sync", "Sync paused · " + e.message);
+      } finally {
+        busy = false;
+        $("Push").disabled = $("Pull").disabled = false;
+        $("Session").setAttribute("aria-busy", "false");
+      }
+    }
+    if (connected) {
+      $("Session").hidden = false;
+      on("Push", () => synchronize("push"));
+      on("Pull", () => {
+        if (!dirty || window.confirm("Replace local edits with the latest published scenario?"))
+          synchronize("pull");
+      });
+      setInterval(() => {
+        if (!document.hidden) synchronize("poll");
+      }, 2000);
+    }
+    function tab(name) {
+      pause();
+      active = name === "scenario";
+      if (!active) return;
+      if (first) {
+        first = false;
+        install(S.pack(), "Demo", false);
+        center();
+      } else paint();
+      if (connected) synchronize("poll");
+    }
+    return { tab, connected };
+  }
+  return { create };
+})();
+</script>
+    <script>
+"use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
   const all = (s) => [...document.querySelectorAll(s)];
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    orbit: "M19 12a7 7 0 1 0-7 7M3 18Q0 13 11 7T22 6Q24 10 12 16T3 18M21 17a2 2 0 1 0-4 0 2 2 0 0 0 4 0",
+    code: "m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18",
     fleet: "M10 3h4v4h-4zM2 16h4v4H2zM18 16h4v4h-4zM5 14l4-6m6 0 4 6M8 18h8",
     compare: "M4 5h6v14H4zM14 5h6v14h-6z",
     book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
@@ -10835,6 +13115,7 @@ const Operations = (() => {
     }
     studio.tab(tab);
     operations.tab(tab);
+    workspace.tab(tab);
     if (tab === "deck") render(t);
     if (tab === "review") plot();
     window.scrollTo(0, 0);
@@ -11581,6 +13862,7 @@ const Operations = (() => {
     now: () => t,
   });
   const operations = Operations.create({ load, switchTo, inspect, download, clock });
+  const workspace = ScenarioUI.create({ download, flight: () => result.plan });
   Cinema.connect({
     scene,
     practice: studio.practiceCamera,
@@ -11589,6 +13871,10 @@ const Operations = (() => {
     freeze: studio.freeze,
   });
   load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
+  if (workspace.connected || location.hash === "#scenario") {
+    switchTo("scenario");
+    window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
+  }
 })();
 </script>
   </body>
