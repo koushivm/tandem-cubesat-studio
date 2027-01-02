@@ -1,0 +1,131 @@
+{
+  "type": "Tandem fleet",
+  "plan": {
+    "radial": 24,
+    "normal": 21,
+    "settle": 0,
+    "alignment": 2,
+    "turn": 0.25,
+    "authority": 0.18,
+    "capacity": 8,
+    "solar": 7.6,
+    "temperature": 20,
+    "hot": 60,
+    "inclination": 51.6,
+    "node": 61,
+    "anomaly": 355,
+    "latitude": 13.08,
+    "longitude": 80.27,
+    "mask": 10,
+    "radio": 16,
+    "payload": 6,
+    "storage": 256,
+    "network": 1,
+    "ops": [],
+    "altitude": 510,
+    "span": 56,
+    "outbound": 210,
+    "dwell": 150,
+    "inbound": 200,
+    "stagger": 55,
+    "final": 90,
+    "mass": 2.6,
+    "thrust": 30,
+    "budget": 2,
+    "charge": 83,
+    "reserve": 20,
+    "phase": 72,
+    "noise": 4,
+    "bias": 7,
+    "scatter": 6,
+    "seed": 42,
+    "fault": "none"
+  },
+  "config": {
+    "hours": 6,
+    "planes": 3,
+    "perPlane": 2,
+    "angle": 10,
+    "dayOnly": false,
+    "relay": true,
+    "policy": "priority",
+    "disabled": [],
+    "outage": -1,
+    "start": 30,
+    "length": 60,
+    "targets": [
+      {
+        "name": "Chennai",
+        "lat": 13.08,
+        "lon": 80.27,
+        "priority": 3
+      },
+      {
+        "name": "Mumbai",
+        "lat": 18.96,
+        "lon": 72.83,
+        "priority": 2
+      },
+      {
+        "name": "Jakarta",
+        "lat": -6.2,
+        "lon": 106.85,
+        "priority": 3
+      },
+      {
+        "name": "Osaka",
+        "lat": 34.69,
+        "lon": 135.5,
+        "priority": 2
+      },
+      {
+        "name": "Sydney",
+        "lat": -33.87,
+        "lon": 151.21,
+        "priority": 1
+      },
+      {
+        "name": "Manila",
+        "lat": 14.6,
+        "lon": 120.98,
+        "priority": 2
+      },
+      {
+        "name": "Cape Town",
+        "lat": -33.93,
+        "lon": 18.42,
+        "priority": 1
+      },
+      {
+        "name": "Lima",
+        "lat": -12.05,
+        "lon": -77.04,
+        "priority": 2
+      },
+      {
+        "name": "Rio",
+        "lat": -22.91,
+        "lon": -43.18,
+        "priority": 1
+      },
+      {
+        "name": "Miami",
+        "lat": 25.76,
+        "lon": -80.19,
+        "priority": 3
+      },
+      {
+        "name": "Mombasa",
+        "lat": -4.04,
+        "lon": 39.67,
+        "priority": 2
+      },
+      {
+        "name": "Lisbon",
+        "lat": 38.72,
+        "lon": -9.14,
+        "priority": 1
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 // Optional wider regression sweep. The LCG makes every failed case reproducible.
 "use strict";
 const assert = require("node:assert/strict");
+const Verification = require("../src/verification");
 const T = require("../src/mission"),
   N = require("../src/network"),
   A = require("../src/avionics");
@@ -33,6 +34,9 @@ for (let i = 0; i < count; i++) {
       net = N.analyze(sim),
       s = sim.summary;
     assert.equal(s.duration, sim.history.length - 1);
+    const audit = Verification.audit(sim, net);
+    assert.ok(audit.pass, JSON.stringify(audit.checks.filter((c) => c.pass === false)));
+    assert.ok(audit.gravity.every((g) => Number.isFinite(g.peak_mm)));
     assert.ok(s.coverage >= 0 && s.coverage <= 100);
     for (const [t, f] of sim.history.entries()) {
       frames++;

@@ -445,15 +445,7 @@ const Horizon = (() => {
           ? PlanetGL.renderer(textureAtlas)
           : null;
       const cap =
-        settings.detail === "high"
-          ? gpu
-            ? 1920
-            : 1250
-          : settings.detail === "eco"
-            ? 505
-            : gpu
-              ? 1250
-              : 710;
+        settings.detail === "high" ? (gpu ? 1920 : 1250) : settings.detail === "eco" ? 505 : gpu ? 1250 : 710;
       const scale = Math.min(
         1.08,
         cap / width,
@@ -471,8 +463,7 @@ const Horizon = (() => {
         cacheKey = key;
         canvas = surface(w, h);
         ctx = canvas.getContext("2d");
-        proj =
-          settings.framing === "space" ? null : projection(w, h, p.altitude, settings.framing, !!gpu);
+        proj = settings.framing === "space" ? null : projection(w, h, p.altitude, settings.framing, !!gpu);
         if (proj && !gpu) {
           planet = surface(w, h - proj.first);
           planetCtx = planet.getContext("2d");
@@ -520,6 +511,6 @@ const Horizon = (() => {
     }
     return { draw };
   }
-  return { orbitAt, ray, geographic, optics, defaults, palette, create };
+  return { orbitAt, ray, geographic, optics, defaults, palette, textureAtlas, create };
 })();
 if (typeof module === "object") module.exports = Horizon;

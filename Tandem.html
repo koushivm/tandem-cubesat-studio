@@ -1997,6 +1997,730 @@ body.cinema {
   }
 }
 </style>
+    <style>
+/* The header keeps all ten workspaces accessible at compact widths. */
+#methodsLink svg {
+  display: block;
+}
+#methodsLink.active {
+  color: var(--ice);
+  border-color: var(--ice);
+}
+.bar {
+  gap: 10px;
+}
+nav {
+  gap: 2px;
+}
+nav button {
+  padding-inline: 5px;
+  gap: 5px;
+}
+@media (max-width: 1630px) {
+  .tools button span {
+    display: none;
+  }
+}
+@media (max-width: 1530px) {
+  nav button svg {
+    display: none;
+  }
+}
+@media (max-width: 1290px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  nav {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    height: 43px;
+  }
+  nav button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  .tools button span {
+    display: inline;
+  }
+}
+@media (max-width: 870px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: auto;
+    gap: 0;
+  }
+  nav button {
+    white-space: normal;
+    padding: 4px 1px;
+    line-height: 1.08;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .tools button span {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  nav button {
+    font-size: 11px;
+  }
+  .tools button {
+    padding-inline: 5px;
+  }
+  #methodsLink,
+  #help {
+    min-width: 26px;
+    padding: 5px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 375px) {
+  .tools button {
+    font-size: 11px;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .bar .tools #methodsLink svg {
+    display: block;
+  }
+}
+.ops-title,
+.op-buttons,
+.op-strip,
+.ops-clock,
+.op-switch,
+.op-contact,
+.atlas-key,
+.atlas-zoom,
+#fSites,
+.r-info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ops-title,
+.op-strip,
+.r-info {
+  justify-content: space-between;
+}
+.ops-title h1 {
+  font-size: clamp(22px, 2.1vw, 32px);
+  letter-spacing: -0.9px;
+}
+.ops-kicker,
+.op-stats small {
+  font: 600 11px/1.45 var(--mono);
+  color: var(--ice);
+  letter-spacing: 1.4px;
+}
+.ops-msg {
+  color: #c2d3e6;
+  margin: 7px 0 18px;
+  line-height: 1.6;
+}
+.ops-layout,
+#rSplit,
+.op-methods,
+.op-form,
+.op-stats {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 2.15fr) minmax(330px, 1fr);
+}
+#recovery .ops-layout,
+#methods .ops-layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(380px, 1fr);
+}
+.ops-card {
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--panel);
+  overflow: hidden;
+  min-width: 0;
+}
+.ops-bottom {
+  margin-top: 16px;
+}
+.ops button,
+.op-modal button,
+.ops select,
+.op-modal select {
+  min-height: 33px;
+  padding: 6px 11px;
+  max-width: 100%;
+}
+.ops button[aria-pressed="true"] {
+  background: #183748;
+  border-color: #335669;
+  color: #a6efff;
+}
+.op-strip {
+  padding: 12px 16px;
+  background: #111c2a;
+  border-bottom: 1px solid var(--edge);
+}
+.op-strip h2 {
+  font-size: 15px;
+}
+.op-switch {
+  gap: 2px;
+  padding: 3px;
+  background: #080f19;
+  border-radius: 9px;
+}
+.op-switch button {
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: none;
+}
+.op-section {
+  padding: 16px 18px;
+  min-width: 0;
+}
+.op-section p {
+  font-size: 13px;
+  margin: 3px 0 12px;
+}
+.op-section > p:last-child {
+  margin-bottom: 0;
+}
+.atlas-wrap,
+.r-stage {
+  position: relative;
+  background: #061329;
+  height: clamp(400px, 50vh, 610px);
+  isolation: isolate;
+  overflow: hidden;
+}
+.atlas-overlay,
+.atlas-key,
+.atlas-zoom {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.atlas-overlay {
+  left: 19px;
+  top: 18px;
+  display: grid;
+  gap: 4px;
+  font: 12px var(--mono);
+  letter-spacing: 0.5px;
+  color: #c2ddee;
+  text-shadow: 0 1px 4px black;
+}
+.atlas-overlay b {
+  font: 600 12px var(--mono);
+  color: white;
+}
+.atlas-key {
+  left: 16px;
+  bottom: 14px;
+  font: 11px var(--mono);
+  gap: 12px;
+  padding: 7px 9px;
+  background: #06121fd9;
+  border-radius: 6px;
+  color: var(--hot);
+}
+.atlas-key span:nth-child(2) {
+  color: var(--mint);
+}
+.atlas-key span:last-child {
+  color: #c5acff;
+}
+.atlas-zoom {
+  right: 14px;
+  bottom: 14px;
+  pointer-events: auto;
+}
+.atlas-zoom button {
+  background: #0a1626c9;
+  padding: 5px;
+}
+.ops-clock {
+  padding: 13px 17px 10px;
+}
+.ops-clock b {
+  font: 600 17px var(--mono);
+  margin-left: 5px;
+}
+.ops-clock span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.ops-clock input {
+  flex: 1;
+  min-width: 90px;
+}
+.ops-clock .primary {
+  min-width: 65px;
+}
+.ops-timeline {
+  padding: 0 22px 12px;
+}
+.ops-timeline input {
+  margin: 0 0 4px 34px;
+  width: calc(100% - 34px);
+}
+#fTracks {
+  margin-left: 35px;
+  position: relative;
+}
+#fTracks:after {
+  content: "";
+  height: 100%;
+  width: 1.5px;
+  background: #fff;
+  position: absolute;
+  left: var(--cursor);
+  top: 0;
+  pointer-events: none;
+}
+#fTracks button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  min-height: 15px;
+}
+#fTracks b {
+  position: absolute;
+  right: calc(100% + 9px);
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+#fTracks span {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+#fTracks button:hover span {
+  outline: 1px solid var(--ice);
+}
+.op-foot {
+  border-bottom: 0;
+  border-top: 1px solid var(--edge);
+}
+.op-foot small {
+  flex: 1;
+  min-width: 140px;
+}
+.op-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+.op-stats b {
+  display: block;
+  font: 600 20px/1.5 var(--mono);
+  letter-spacing: -0.8px;
+}
+.op-stats small {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.op-contact {
+  padding: 12px 16px;
+  color: #cee8f4;
+  background: #0b1521;
+  font: 12px var(--mono);
+  border-block: 1px solid var(--edge);
+}
+.op-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--hot);
+}
+.op-dot.alt {
+  background: var(--mint);
+}
+.fleet-side {
+  display: flex;
+  flex-direction: column;
+}
+.op-log {
+  position: relative;
+  height: 320px;
+  flex: 1 1 0;
+  min-height: 270px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.op-log button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #1c2a39;
+  background: transparent;
+  padding: 11px 16px;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  gap: 16px;
+  white-space: normal;
+}
+.op-log button:hover,
+.op-log button[aria-current] {
+  background: #192e43;
+}
+.op-log time {
+  font: 12px var(--mono);
+  color: var(--ice);
+}
+.op-log button small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.op-table {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ops .op-table table {
+  width: 100%;
+  min-width: 0;
+  font: 12px var(--mono);
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.ops .op-table td,
+.ops .op-table th {
+  padding: 10px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--edge);
+}
+.ops .op-table th {
+  font: 600 12px system-ui;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ops .op-table :is(td, th):first-child {
+  text-align: left;
+}
+.op-table button,
+.ops #rSeeds button {
+  font: 12px var(--mono);
+  min-height: 28px;
+  padding: 5px 8px;
+}
+.op-table button {
+  color: var(--ice);
+}
+.op-section .op-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #0a121e;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.op-modal {
+  width: min(95vw, 660px);
+  max-width: 95vw;
+}
+.op-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 15px 0;
+}
+.op-form label {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 5px;
+  font-size: 13px;
+}
+.op-form input,
+.op-form select {
+  min-width: 0;
+  width: 100%;
+}
+.op-form input[type="text"] {
+  color: white;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #161f2c;
+  padding: 7px 10px;
+}
+#fSites {
+  margin-block: 10px;
+  gap: 8px 16px;
+}
+#fSites label {
+  font-size: 13px;
+}
+#rSplit,
+.op-methods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+#rSplit > div + div {
+  border-left: 1px solid var(--edge);
+}
+#rSplit strong {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.r-stage {
+  height: clamp(270px, 26vw, 420px);
+}
+.r-info {
+  font: 12px var(--mono);
+  color: #ccdaea;
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 16px;
+  min-height: 60px;
+}
+#rReset {
+  margin: 16px 0;
+}
+#rAt {
+  width: 80px;
+}
+#rChanges {
+  padding-top: 16px;
+}
+#rChanges p {
+  margin: 3px 0;
+}
+#rChanges p.ops-kicker {
+  color: var(--ice);
+  font-size: 11px;
+}
+#rSeeds button {
+  min-width: 49px;
+}
+.op-chart {
+  width: 100%;
+  height: auto;
+  background: #081523;
+  border-radius: 10px;
+}
+.op-chart text {
+  fill: #b3c7db;
+  font: 11px var(--mono);
+}
+.op-methods {
+  gap: 23px 30px;
+}
+.op-methods code {
+  display: block;
+  font-size: 13px;
+  color: var(--ice);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .ops-layout,
+  #recovery .ops-layout,
+  #methods .ops-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fleet-side .op-log {
+    max-height: 330px;
+  }
+  #fNow .op-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #rSplit,
+  .op-methods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .r-stage {
+    height: clamp(166px, 51vw, 290px);
+  }
+  .r-info {
+    min-height: 0;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  #rSplit .op-strip {
+    padding-block: 7px;
+  }
+  .ops-title {
+    gap: 12px;
+  }
+  .ops-title .op-buttons {
+    width: 100%;
+  }
+  .op-buttons,
+  .ops-clock {
+    gap: 5px;
+  }
+  .op-section,
+  .op-strip,
+  .ops-clock {
+    padding: 10px;
+  }
+  .ops button,
+  .ops select,
+  .op-modal button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .op-section .op-stats,
+  #fNow .op-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #rSeek {
+    min-width: 100%;
+    order: 3;
+  }
+  #rSplit > div + div {
+    border: 0;
+  }
+  .op-switch {
+    gap: 0;
+  }
+  .atlas-wrap {
+    height: clamp(308px, 100vw, 450px);
+  }
+  .atlas-key {
+    left: 7px;
+    bottom: 7px;
+    font-size: 10px;
+    gap: 7px;
+  }
+  .atlas-zoom {
+    right: 7px;
+    bottom: 7px;
+    gap: 3px;
+  }
+  .atlas-overlay {
+    top: 10px;
+    left: 10px;
+  }
+  #fViews,
+  #fPages {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #fPages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .op-switch button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .ops-msg {
+    font-size: 12px;
+  }
+  .ops-clock b {
+    font-size: 14px;
+  }
+  .ops .op-table :is(td, th) {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+}
+.op-launch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.op-launch button {
+  background: var(--panel);
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.op-launch button:hover {
+  background: #19293c;
+}
+.op-launch button svg {
+  color: var(--ice);
+  width: 23px;
+  height: 23px;
+}
+.op-launch small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+@media (max-width: 800px) {
+  .op-launch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+@media (min-width: 1291px) {
+  nav {
+    gap: 7px;
+  }
+  nav button {
+    padding-inline: 6px;
+  }
+}
+@media (min-width: 1380px) and (max-width: 1530px) {
+  nav {
+    gap: 10px;
+  }
+  nav button {
+    padding-inline: 7px;
+  }
+  #methodsLink span {
+    display: inline;
+  }
+}
+@media (min-width: 1531px) {
+  nav {
+    gap: 4px;
+  }
+  #methodsLink span {
+    display: inline;
+  }
+}
+.physics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(375px, 1fr);
+  gap: 20px;
+}
+.gravity-chart {
+  display: block;
+  width: 100%;
+  background: #081523;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.gravity-chart text {
+  fill: #b3c7db;
+  font: 12px var(--mono);
+}
+.physics-grid .op-table {
+  margin-bottom: 12px;
+}
+@media (max-width: 860px) {
+  .physics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+</style>
   <!--
 MIT License
 
@@ -2038,6 +2762,8 @@ SOFTWARE.
           <button data-tab="deck" data-icon="deck">Flight deck</button>
           <button data-tab="plan" data-icon="sliders">Mission plan</button>
           <button data-tab="pilot" data-icon="pilot">Docking</button>
+          <button data-tab="recovery" data-icon="compare">Recovery</button>
+          <button data-tab="fleet" data-icon="fleet">Fleet</button>
           <button data-tab="ground" data-icon="globe">Ground</button>
           <button data-tab="systems" data-icon="pulse">Systems</button>
           <button data-tab="design" data-icon="grid">Design lab</button>
@@ -2049,6 +2775,9 @@ SOFTWARE.
           <button id="import" data-icon="up" title="Load a JSON plan">Import<span> plan</span></button>
           <button id="export" data-icon="down" title="Download the active plan as JSON">
             Save<span> plan</span>
+          </button>
+          <button data-tab="methods" data-icon="book" aria-label="Research notebook" id="methodsLink">
+            <span>Methods</span>
           </button>
           <button id="help" data-icon="help" aria-label="Quick guide"></button>
         </div>
@@ -2161,6 +2890,272 @@ SOFTWARE.
             </article>
           </div>
         </div>
+        <div class="op-launch">
+          <button data-go="recovery" data-icon="compare">
+            <span>Recovery lab<small>Compare two flights and validate a fix</small></span>
+          </button>
+          <button data-go="fleet" data-icon="fleet">
+            <span>Constellation control<small>Schedule observations and ground links</small></span>
+          </button>
+          <button data-go="methods" data-icon="book">
+            <span>Research notebook<small>Verify this flight and export evidence</small></span>
+          </button>
+        </div>
+      </section>
+      <section id="fleet" class="tab ops" hidden>
+        <div class="ops-title">
+          <div>
+            <small class="ops-kicker">FOLLOW-ON OPERATIONS</small>
+            <h1>Constellation control</h1>
+          </div>
+          <div class="op-buttons">
+            <select id="fPreset" aria-label="Target collection"></select>
+            <button id="fOpen">Open fleet</button><input id="fFile" type="file" accept=".json" hidden />
+            <button id="fSave" data-icon="down">Save fleet</button>
+            <button id="fConfigure" class="primary" data-icon="sliders">Configure</button>
+          </div>
+        </div>
+        <div id="fNote" class="ops-msg" role="status"></div>
+        <div class="ops-layout">
+          <div class="ops-card">
+            <div class="op-strip">
+              <div class="op-switch" id="fViews">
+                <button data-map="globe" aria-pressed="true">Globe</button><button data-map="flat">Map</button
+                ><button data-map="follow">Follow</button>
+              </div>
+              <div class="op-buttons">
+                <button id="fOrbits" aria-pressed="true" data-icon="paths">Tracks</button>
+                <button id="fAdd" data-icon="plus">Target</button>
+                <button id="fPhoto" data-icon="down" aria-label="Download map as PNG"></button>
+              </div>
+            </div>
+            <div class="atlas-wrap">
+              <canvas
+                id="fCanvas"
+                role="img"
+                aria-label="Fleet orbits, imaging targets, contacts and relays"
+              ></canvas>
+              <div class="atlas-overlay"><b id="fTag"></b><span id="fPosition"></span></div>
+              <div class="atlas-key"><span>● Target</span><span>□ Ground</span><span>↗ Relay</span></div>
+              <div class="atlas-zoom">
+                <button id="fPlus" aria-label="Zoom globe in" data-icon="plus"></button
+                ><button id="fMinus" aria-label="Zoom globe out" data-icon="minus"></button>
+              </div>
+            </div>
+            <div class="ops-clock">
+              <button id="fPlay" class="primary">Play</button
+              ><select id="fRate" aria-label="Fleet replay speed">
+                <option value="5">5×</option>
+                <option value="60">60×</option>
+                <option value="300" selected>300×</option>
+                <option value="1200">1200×</option></select
+              ><b id="fTime"></b><span id="fClock"></span>
+            </div>
+            <div class="ops-timeline">
+              <input id="fSeek" type="range" min="0" step="1" value="0" aria-label="Fleet elapsed seconds" />
+              <div id="fTracks"></div>
+            </div>
+            <div class="op-strip op-foot">
+              <small id="fHint"></small><button id="fMoment">Next contact</button>
+            </div>
+          </div>
+          <div class="ops-card fleet-side">
+            <div class="op-strip">
+              <h2>Flight status</h2>
+              <select id="fCraft" aria-label="Tracked satellite"></select>
+            </div>
+            <div id="fNow"></div>
+            <div class="op-strip">
+              <h2>Activity</h2>
+              <select id="fFilter" aria-label="Activity filter">
+                <option value="All">All events</option>
+                <option>Image</option>
+                <option>Delivered</option>
+                <option>Forward</option>
+                <option>Downlink</option>
+                <option>Sun</option>
+                <option>Reserve</option>
+                <option>Outage</option>
+              </select>
+            </div>
+            <div class="op-log" id="fEvents"></div>
+          </div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <div class="op-switch" id="fPages">
+              <button data-page="targets" aria-pressed="true">Targets</button
+              ><button data-page="network">Network</button><button data-page="compare">Compare</button
+              ><button data-page="ledger">Ledger</button>
+            </div>
+            <div class="op-buttons">
+              <button id="fCSV">Targets CSV</button><button id="fLog">Events CSV</button>
+            </div>
+          </div>
+          <div class="op-section" id="fResults"></div>
+        </div>
+      </section>
+      <section id="recovery" class="tab ops" hidden>
+        <div class="ops-title">
+          <div>
+            <small class="ops-kicker">MATCHED FLIGHT REPLAY</small>
+            <h1>Recovery lab</h1>
+          </div>
+          <div class="op-buttons">
+            <select id="rCase" aria-label="Reference flight"></select>
+            <button id="rDownload" data-icon="down">Save alternative</button>
+            <button id="rApply" class="primary">Use on flight deck</button>
+          </div>
+        </div>
+        <div id="rNote" class="ops-msg" role="status"></div>
+        <div class="ops-card">
+          <div id="rSplit">
+            <div>
+              <div class="op-strip">
+                <h2><i class="op-dot"></i>Reference</h2>
+                <strong id="rBase"></strong>
+              </div>
+              <div class="r-stage"><canvas id="rA" aria-label="Reference flight replay"></canvas></div>
+              <div id="rInfoA" class="r-info"></div>
+            </div>
+            <div>
+              <div class="op-strip">
+                <h2><i class="op-dot alt"></i>Alternative</h2>
+                <strong id="rAlt"></strong>
+              </div>
+              <div class="r-stage"><canvas id="rB" aria-label="Alternative flight replay"></canvas></div>
+              <div id="rInfoB" class="r-info"></div>
+            </div>
+          </div>
+          <div class="ops-clock">
+            <button id="rPlay" class="primary">Play</button
+            ><select id="rRate" aria-label="Recovery speed">
+              <option value=".5">½×</option>
+              <option value="1">1×</option>
+              <option value="5" selected>5×</option>
+              <option value="25">25×</option></select
+            ><b id="rTime"></b
+            ><input id="rSeek" type="range" min="0" step="1" value="0" aria-label="Matched elapsed seconds" />
+            <select id="rCamera" aria-label="Compare camera">
+              <option value="home">Formation</option>
+              <option value="profile">Side view</option>
+              <option value="top">Top view</option>
+              <option value="nova">Nova</option>
+              <option value="aster">Aster</option>
+            </select>
+            <button id="rFault">First warning</button><button id="rReturn">Final approach</button>
+          </div>
+        </div>
+        <div class="ops-layout ops-bottom">
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Interventions</h2>
+              <select id="rFilter" aria-label="Intervention class">
+                <option value="">All alternatives</option>
+                <option>Command</option>
+                <option>Preflight</option>
+                <option>Combined</option>
+              </select>
+            </div>
+            <div class="op-section">
+              <div id="rOptions"></div>
+              <form id="rReset" class="op-buttons">
+                <span>Try a reset</span
+                ><select id="rWhich" aria-label="Reset recipient">
+                  <option value="0">Aster</option>
+                  <option value="1">Nova</option></select
+                ><label
+                  >at
+                  <input
+                    id="rAt"
+                    aria-label="Reset time in seconds"
+                    type="number"
+                    required
+                    min="0"
+                    max="3600"
+                    value="710"
+                  />
+                  s</label
+                ><button>Simulate</button>
+              </form>
+              <p class="op-caption">
+                Rows are ranked on one seed by mission success, latches, checks passed, fewer edits, lower Δv
+                and shorter duration. Preflight changes require a fresh launch. A reset cannot reverse an
+                abort.
+              </p>
+            </div>
+          </div>
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Outcome comparison</h2>
+              <button id="rJson">Report</button>
+            </div>
+            <div class="op-section">
+              <div id="rDelta"></div>
+              <div id="rChanges"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <h2>Paired validation</h2>
+            <div class="op-buttons">
+              <select id="rN" aria-label="Matched trials">
+                <option>10</option>
+                <option selected>25</option>
+                <option>50</option>
+                <option>100</option></select
+              ><button id="rRun" class="primary">Run pairs</button><button id="rCSV" disabled>CSV</button>
+            </div>
+          </div>
+          <div class="op-section">
+            <div id="rPairs" role="status"></div>
+            <div id="rSeeds"></div>
+          </div>
+        </div>
+      </section>
+      <section id="methods" class="tab ops" hidden>
+        <div class="ops-title">
+          <div>
+            <small class="ops-kicker">NUMERICAL VERIFICATION</small>
+            <h1>Research notebook</h1>
+          </div>
+          <div class="op-buttons">
+            <button id="mAgain">Recompute</button><button id="mCSV">Checks CSV</button
+            ><button id="mSave" class="primary" data-icon="down">Evidence JSON</button>
+          </div>
+        </div>
+        <div id="mSummary" class="ops-msg"></div>
+        <div class="ops-layout">
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Independent checks</h2>
+              <small>Absolute residuals</small>
+            </div>
+            <div class="op-section" id="mChecks"></div>
+          </div>
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Step refinement</h2>
+              <small>600 s test</small>
+            </div>
+            <div class="op-section" id="mSeries"></div>
+          </div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <h2>Linear model versus central gravity</h2>
+            <button id="mGravity">Residuals CSV</button>
+          </div>
+          <div class="op-section" id="mPhysics"></div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <h2>Methods &amp; limits</h2>
+            <small>Values use the active flight</small>
+          </div>
+          <div class="op-section" id="mText"></div>
+        </div>
       </section>
       <section id="plan" class="tab" hidden>
         <form id="editor">
@@ -2184,8 +3179,8 @@ SOFTWARE.
             ><button class="primary" type="submit">Run mission</button>
           </div>
           <p>
-            Edits take effect when you run the mission. Saving a plan exports the last simulation.
-            Selecting another scenario replaces pending edits.
+            Edits take effect when you run the mission. Saving a plan exports the last simulation. Selecting
+            another scenario replaces pending edits.
           </p>
         </form>
       </section>
@@ -2249,9 +3244,9 @@ SOFTWARE.
               </p>
               <p id="instructor"></p>
               <p>
-                Keep the dot inside the 50 mm ring, bring the full distance within 50 mm and reduce speed
-                to 25 mm/s or less for 3 seconds. Practice covers translation only. Main flight attitude,
-                latch faults and dwell are separate.
+                Keep the dot inside the 50 mm ring, bring the full distance within 50 mm and reduce speed to
+                25 mm/s or less for 3 seconds. Practice covers translation only. Main flight attitude, latch
+                faults and dwell are separate.
               </p>
             </article>
           </div>
@@ -2287,9 +3282,7 @@ SOFTWARE.
         <div class="heading">
           <div>
             <h1>Ground network</h1>
-            <p>
-              Explore the carrier’s subpoint, upcoming station access and the path of the survey data.
-            </p>
+            <p>Explore the carrier’s subpoint, upcoming station access and the path of the survey data.</p>
           </div>
           <div class="row">
             <button id="tracking">Follow</button><button id="mapToggle">Flat map</button
@@ -2300,20 +3293,14 @@ SOFTWARE.
           <div class="stack">
             <article>
               <div class="planet">
-                <canvas
-                  id="earth"
-                  aria-label="Earth, carrier ground track and receiver locations"
-                ></canvas>
+                <canvas id="earth" aria-label="Earth, carrier ground track and receiver locations"></canvas>
               </div>
               <div class="strip wrap">
                 <button id="orbitPlay">Play</button
-                ><input
-                  type="range"
-                  id="groundTime"
-                  min="0"
-                  value="0"
-                  aria-label="Forecast time"
-                /><select id="orbitRate" aria-label="Forecast speed">
+                ><input type="range" id="groundTime" min="0" value="0" aria-label="Forecast time" /><select
+                  id="orbitRate"
+                  aria-label="Forecast speed"
+                >
                   <option value="10">10×</option>
                   <option value="60" selected>60×</option>
                   <option value="240">240×</option></select
@@ -2355,8 +3342,8 @@ SOFTWARE.
             </div>
           </div>
           <p class="inset">
-            Windows use the simulated orbit and a rotating spherical Earth. Each capacity assumes
-            exclusive access. Selecting a pass moves the globe to its peak.
+            Windows use the simulated orbit and a rotating spherical Earth. Each capacity assumes exclusive
+            access. Selecting a pass moves the globe to its peak.
           </p>
           <div id="passes" class="scroll"></div>
         </article>
@@ -2408,8 +3395,8 @@ SOFTWARE.
           <div>
             <h1>Design lab</h1>
             <p>
-              Test two variables against the same seeds. Apply a candidate, then compare the new flight
-              with the original.
+              Test two variables against the same seeds. Apply a candidate, then compare the new flight with
+              the original.
             </p>
           </div>
           <button id="tradeExport" data-icon="down">Study CSV</button>
@@ -2470,8 +3457,8 @@ SOFTWARE.
           <div>
             <h1>Stress test</h1>
             <p>
-              Vary sensor noise, calibration and thrust gain across reproducible runs. Replay any trial on
-              the flight deck.
+              Vary sensor noise, calibration and thrust gain across reproducible runs. Replay any trial on the
+              flight deck.
             </p>
           </div>
           <div class="row">
@@ -2494,8 +3481,8 @@ SOFTWARE.
           <div id="sweep" hidden>
             <h2>Camera calibration sensitivity</h2>
             <p>
-              Each row uses the same trial seeds. Only the per-axis calibration standard deviation
-              changes. Select a row to inspect its trials.
+              Each row uses the same trial seeds. Only the per-axis calibration standard deviation changes.
+              Select a row to inspect its trials.
             </p>
             <div id="bands"></div>
           </div>
@@ -2569,8 +3556,8 @@ SOFTWARE.
           </div>
           <div id="verifications"></div>
           <p class="inset">
-            These engineering checks complement the primary docking and survey objectives. Data delivery
-            is evaluated at the end of the flight.
+            These engineering checks complement the primary docking and survey objectives. Data delivery is
+            evaluated at the end of the flight.
           </p>
         </article>
         <details id="reviewPlan">
@@ -2633,8 +3620,7 @@ SOFTWARE.
           settings apply to both exterior views and leave flight data unchanged.
         </p>
         <div class="row wrap">
-          <button id="resetFilm">Restore defaults</button
-          ><button id="doneFilm" class="primary">Done</button>
+          <button id="resetFilm">Restore defaults</button><button id="doneFilm" class="primary">Done</button>
         </div>
       </div>
     </dialog>
@@ -2652,9 +3638,7 @@ SOFTWARE.
               <option value="1">Nova</option>
             </select></label
           >
-          <label
-            >Mission second<input id="cmdAt" required type="number" min="0" max="3600" step="1"
-          /></label>
+          <label>Mission second<input id="cmdAt" required type="number" min="0" max="3600" step="1" /></label>
         </div>
         <label>Action<select id="cmd"></select></label>
         <p id="cmdDesc"></p>
@@ -2676,8 +3660,8 @@ SOFTWARE.
         <details id="exercises">
           <summary>Guided challenges · <span id="challengeCount"></span></summary>
           <p>
-            Start loads the original plan. Save any work you want to keep first. Each challenge requires
-            the flight objective and all listed checks.
+            Start loads the original plan. Save any work you want to keep first. Each challenge requires the
+            flight objective and all listed checks.
           </p>
           <div id="taskList"></div>
         </details>
@@ -2705,34 +3689,40 @@ SOFTWARE.
       <div class="panel">
         <h3>One carrier. Two viewpoints.</h3>
         <p>
-          Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold
-          a stereo baseline and return to separate ports. Success requires both captures and at least 90%
-          of the requested observation time.
+          Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold a
+          stereo baseline and return to separate ports. Success requires both captures and at least 90% of the
+          requested observation time.
         </p>
         <h3>Rehearse the return</h3>
         <p>
-          The initial view opens in the survey. Replay docking jumps to the final return at 5× speed.
-          Aster mates with port A and Nova with port B. Green clamps mark a successful simulated latch.
-          Restart at zero, press Space to play or pause, and use the arrow keys to step by a second.
-          Select any event to inspect that instant. Drag to orbit or track a deputy with the camera menu.
+          The initial view opens in the survey. Replay docking jumps to the final return at 5× speed. Aster
+          mates with port A and Nova with port B. Green clamps mark a successful simulated latch. Restart at
+          zero, press Space to play or pause, and use the arrow keys to step by a second. Select any event to
+          inspect that instant. Drag to orbit or track a deputy with the camera menu.
         </p>
         <h3>Watch Earth move</h3>
         <p>
           In Flight deck, press Replay docking. Use Port A or Port B for the last seconds of one attempt.
-          Earth opens the lighting and motion settings. Expand fills the window and Escape returns. Clean
-          view hides the overlays. Save frame exports the canvas as PNG. Record saves up to 90 seconds of
-          silent canvas video in supported browsers. Start playback, click Record, then Stop to download.
+          Earth opens the lighting and motion settings. Expand fills the window and Escape returns. Clean view
+          hides the overlays. Save frame exports the canvas as PNG. Record saves up to 90 seconds of silent
+          canvas video in supported browsers. Start playback, click Record, then Stop to download.
         </p>
         <p>
           Docking opens on the exterior camera. Select Port alignment for the reticle, or Flyaround for a
-          changing angle. The Earth advances on the trainer clock. In practice, the other vehicle is
-          already attached.
+          changing angle. The Earth advances on the trainer clock. In practice, the other vehicle is already
+          attached.
         </p>
         <h3>Break the plan</h3>
         <p>
           Choose Biased camera, then open Review. Nova sees a 12 cm offset on approach. Inspect its actual
-          miss distance against the 5 cm capture tolerance. Try Wide formation under Stress test to see
-          how small errors affect recovery.
+          miss distance against the 5 cm capture tolerance. Try Wide formation under Stress test to see how
+          small errors affect recovery.
+        </p>
+        <h3>Extend a flight</h3>
+        <p>
+          Use Fleet to task a constellation after the active flight, Recovery to replay proposed corrections
+          side by side, or the book icon to inspect numerical checks. Fleet experiments have their own Save
+          fleet and Open fleet buttons.
         </p>
         <h3>Read the instruments</h3>
         <p>
@@ -2742,10 +3732,10 @@ SOFTWARE.
           ring marks a 50 mm lateral radius. Capture also requires the full 3D range and speed checks.
         </p>
         <p>
-          Under Missions, open Guided challenges to solve six graded exercises. Open Command to inject a
-          fault or reset one. In Systems, scrub past the fault and inspect the battery and temperature.
-          The Ground clock also explores future passes. Docking is a separate translation exercise. Design
-          lab tests paired alternatives. Use Missions to pin a reference.
+          Under Missions, open Guided challenges to solve six graded exercises. Open Command to inject a fault
+          or reset one. In Systems, scrub past the fault and inspect the battery and temperature. The Ground
+          clock also explores future passes. Docking is a separate translation exercise. Design lab tests
+          paired alternatives. Use Missions to pin a reference.
         </p>
         <p>
           Models use linear relative motion, simplified angular channels, an idealized power budget and a
@@ -2753,6 +3743,93 @@ SOFTWARE.
           mechanics or collision certification.
         </p>
       </div>
+    </dialog>
+    <dialog id="fConfig" class="op-modal">
+      <form id="fSetup">
+        <div class="op-strip">
+          <h2>Configure fleet</h2>
+          <button
+            type="button"
+            data-close="fConfig"
+            data-icon="close"
+            aria-label="Close fleet settings"
+          ></button>
+        </div>
+        <div class="op-section">
+          <p id="fSeed"></p>
+          <div class="op-form">
+            <label>Orbital planes<input required type="number" min="1" max="4" name="planes" /></label>
+            <label
+              >Satellites per plane<input required type="number" min="1" max="4" name="perPlane"
+            /></label>
+            <label>Run time (h)<input required type="number" min="1" max="24" name="hours" /></label>
+            <label
+              >Target elevation floor (°)<input required type="number" min="5" max="80" name="angle"
+            /></label>
+            <label
+              >Schedule<select name="policy">
+                <option value="priority">Priority first</option>
+                <option value="nearest">Highest elevation</option>
+                <option value="delivery">Downlink first</option>
+              </select></label
+            >
+            <label
+              >Imaging<select name="dayOnly">
+                <option value="0">Day or night</option>
+                <option value="1">Sunlit targets only</option>
+              </select></label
+            >
+          </div>
+          <label><input type="checkbox" name="relay" /> Allow one relay hop at up to 8 Mb/s</label>
+          <h3>Receiving stations</h3>
+          <div id="fSites"></div>
+          <div class="op-form">
+            <label>Temporary outage<select name="outage"></select></label>
+            <label>Start (min)<input required type="number" min="0" max="1439" name="start" /></label>
+            <label>Duration (min)<input required type="number" min="1" max="1440" name="length" /></label>
+          </div>
+          <p class="op-caption">
+            Up to 12 satellites. Change the orbit, radio, storage and power in Mission plan. A higher
+            elevation floor narrows each camera's footprint.
+          </p>
+          <div id="fError" role="alert" class="warn"></div>
+        </div>
+        <div class="op-strip">
+          <button type="button" id="fDefaults">Default settings</button
+          ><button class="primary">Simulate fleet</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="fLocation" class="op-modal">
+      <form id="fTarget">
+        <div class="op-strip">
+          <h2 id="fEditing">Observation target</h2>
+          <button type="button" data-close="fLocation" data-icon="close" aria-label="Close target"></button>
+        </div>
+        <div class="op-section">
+          <div class="op-form">
+            <label>Name<input type="text" name="name" maxlength="32" required /></label>
+            <label
+              >Priority<select name="priority">
+                <option value="3">3 · Urgent</option>
+                <option value="2">2 · High</option>
+                <option value="1">1 · Normal</option>
+              </select></label
+            >
+            <label
+              >Latitude (° north)<input type="number" name="lat" required step="any" min="-90" max="90"
+            /></label>
+            <label
+              >Longitude (° east)<input type="number" name="lon" required step="any" min="-180" max="180"
+            /></label>
+          </div>
+          <p id="fLocError" class="warn" role="alert"></p>
+          <div class="op-buttons">
+            <button id="fPick" type="button">Pick on Earth</button
+            ><button class="primary">Apply target</button>
+          </div>
+        </div>
+      </form>
     </dialog>
     <script>
 "use strict";
@@ -5240,15 +6317,7 @@ const Horizon = (() => {
           ? PlanetGL.renderer(textureAtlas)
           : null;
       const cap =
-        settings.detail === "high"
-          ? gpu
-            ? 1920
-            : 1250
-          : settings.detail === "eco"
-            ? 505
-            : gpu
-              ? 1250
-              : 710;
+        settings.detail === "high" ? (gpu ? 1920 : 1250) : settings.detail === "eco" ? 505 : gpu ? 1250 : 710;
       const scale = Math.min(
         1.08,
         cap / width,
@@ -5266,8 +6335,7 @@ const Horizon = (() => {
         cacheKey = key;
         canvas = surface(w, h);
         ctx = canvas.getContext("2d");
-        proj =
-          settings.framing === "space" ? null : projection(w, h, p.altitude, settings.framing, !!gpu);
+        proj = settings.framing === "space" ? null : projection(w, h, p.altitude, settings.framing, !!gpu);
         if (proj && !gpu) {
           planet = surface(w, h - proj.first);
           planetCtx = planet.getContext("2d");
@@ -5315,7 +6383,7 @@ const Horizon = (() => {
     }
     return { draw };
   }
-  return { orbitAt, ray, geographic, optics, defaults, palette, create };
+  return { orbitAt, ray, geographic, optics, defaults, palette, textureAtlas, create };
 })();
 if (typeof module === "object") module.exports = Horizon;
 </script>
@@ -7257,12 +8325,2442 @@ const Studio = (() => {
 </script>
     <script>
 "use strict";
+// A deterministic follow-on experiment. Each slot represents the half-open
+// interval [t,t+10). Look angles and illumination are evaluated at its midpoint.
+const Fleet = (() => {
+  const T = typeof require === "function" ? require("./mission") : Tandem;
+  const N = typeof require === "function" ? require("./network") : Network;
+  const D = typeof require === "function" ? require("./dynamics") : Dynamics;
+  const step = 10,
+    rad = Math.PI / 180,
+    { sin, cos } = Math;
+  const themes = {
+    "Coastal watch": [
+      ["Chennai", 13.08, 80.27, 3],
+      ["Mumbai", 18.96, 72.83, 2],
+      ["Jakarta", -6.2, 106.85, 3],
+      ["Osaka", 34.69, 135.5, 2],
+      ["Sydney", -33.87, 151.21, 1],
+      ["Manila", 14.6, 120.98, 2],
+      ["Cape Town", -33.93, 18.42, 1],
+      ["Lima", -12.05, -77.04, 2],
+      ["Rio", -22.91, -43.18, 1],
+      ["Miami", 25.76, -80.19, 3],
+      ["Mombasa", -4.04, 39.67, 2],
+      ["Lisbon", 38.72, -9.14, 1],
+    ],
+    "River deltas": [
+      ["Cauvery", 10.83, 79.81, 2],
+      ["Ganges", 21.9, 89.3, 3],
+      ["Mekong", 9.63, 106.26, 3],
+      ["Nile", 31.25, 31.1, 2],
+      ["Niger", 4.9, 6.18, 2],
+      ["Amazon", -0.23, -50.2, 3],
+      ["Mississippi", 29.1, -89.3, 3],
+      ["Yangtze", 31.46, 121.98, 2],
+      ["Indus", 24.1, 67.42, 1],
+    ],
+    "Polar ice": [
+      ["Ross shelf", -80, 177, 3],
+      ["Larsen shelf", -67, -62, 3],
+      ["Svalbard", 78.2, 15.6, 2],
+      ["Baffin Bay", 73, -65, 1],
+      ["Fram Strait", 79, -5, 3],
+      ["Weddell Sea", -73, -40, 2],
+      ["Iceland", 65, -18, 1],
+      ["Greenland", 72, -39, 2],
+    ],
+    "Pacific response": [
+      ["Hilo", 19.72, -155.08, 3],
+      ["Tahiti", -17.65, -149.42, 1],
+      ["Suva", -18.14, 178.44, 2],
+      ["Guam", 13.45, 144.78, 3],
+      ["Sendai", 38.27, 140.87, 3],
+      ["Auckland", -36.85, 174.76, 1],
+      ["Port Vila", -17.73, 168.32, 3],
+      ["Samoa", -13.83, -171.75, 2],
+    ],
+  };
+  const points = (name) => themes[name].map(([name, lat, lon, priority]) => ({ name, lat, lon, priority }));
+  const defaults = () => ({
+    hours: 6,
+    planes: 3,
+    perPlane: 2,
+    angle: 10,
+    dayOnly: false,
+    relay: true,
+    policy: "priority",
+    disabled: [],
+    outage: -1,
+    start: 30,
+    length: 60,
+    targets: points("Coastal watch"),
+  });
+  const coord = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
+  const integer = (v, min, max) => Number.isInteger(v) && coord(v, min, max);
+  function validate(raw, stations) {
+    const initial = defaults();
+    if (
+      !raw ||
+      typeof raw !== "object" ||
+      Array.isArray(raw) ||
+      Object.keys(raw).some((k) => !Object.hasOwn(initial, k))
+    )
+      throw Error("Invalid fleet configuration.");
+    const o = { ...initial, ...raw };
+    if (!integer(o.planes, 1, 4) || !integer(o.perPlane, 1, 4) || o.perPlane * o.planes > 12)
+      throw Error("Choose up to 12 satellites in one to four planes.");
+    if (
+      !integer(o.hours, 1, 24) ||
+      !integer(o.angle, 5, 80) ||
+      !["priority", "delivery", "nearest"].includes(o.policy) ||
+      typeof o.dayOnly !== "boolean" ||
+      typeof o.relay !== "boolean"
+    )
+      throw Error("Check the horizon, look angle and scheduling policy.");
+    if (
+      !Array.isArray(o.disabled) ||
+      o.disabled.length > stations ||
+      !o.disabled.every((x) => integer(x, 0, stations - 1)) ||
+      !integer(o.outage, -1, stations - 1) ||
+      !integer(o.start, 0, 1439) ||
+      !integer(o.length, 1, 1440)
+    )
+      throw Error("Check station selection and outage times.");
+    if (!Array.isArray(o.targets) || o.targets.length > 24) throw Error("Choose up to 24 targets.");
+    o.targets = o.targets.map((t) => {
+      if (
+        !t ||
+        typeof t.name !== "string" ||
+        !/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,31}$/u.test(t.name) ||
+        !coord(t.lat, -90, 90) ||
+        !coord(t.lon, -180, 180) ||
+        !integer(t.priority, 1, 3)
+      )
+        throw Error("Check target name, coordinates and priority.");
+      return { name: t.name, lat: t.lat, lon: t.lon, priority: t.priority };
+    });
+    o.disabled = [...new Set(o.disabled)];
+    return o;
+  }
+  function formation(plan, o) {
+    return Array.from({ length: o.planes * o.perPlane }, (_, i) => {
+      const plane = Math.floor(i / o.perPlane),
+        slot = i % o.perPlane;
+      const node = plan.node + (360 * plane) / o.planes;
+      const anomaly = plan.anomaly + (360 * (slot + plane / o.planes)) / o.perPlane;
+      return {
+        plane,
+        id: i,
+        name: "K" + String(i + 1).padStart(2, "0"),
+        node,
+        anomaly,
+        path: N.orbit({ ...plan, node, anomaly }),
+      };
+    });
+  }
+  // The source phase fixes the direction of a common Sun in inertial space.
+  function sun(plan, missionSeconds) {
+    const u = (plan.anomaly - plan.phase) * rad,
+      i = plan.inclination * rad,
+      a = plan.node * rad - N.spin * missionSeconds;
+    return [
+      cos(u) * cos(a) - sin(u) * cos(i) * sin(a),
+      cos(u) * sin(a) + sin(u) * cos(i) * cos(a),
+      sin(u) * sin(i),
+    ];
+  }
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const radius = (r, angle) => Math.acos((N.R / r) * cos(angle * rad)) - angle * rad;
+  const blocked = (o, j, t) =>
+    o.disabled.includes(j) || (o.outage === j && t >= o.start * 60 && t < (o.start + o.length) * 60);
+  function run(flight, config = {}, record = true) {
+    const p = flight.plan,
+      begin = flight.summary.duration,
+      sites = N.sites(p),
+      o = validate(config, sites.length);
+    const craft = formation(p, o),
+      r = craft[0].path.r,
+      cosLimit = cos(radius(r, o.angle)),
+      night = -Math.sqrt(1 - (N.R / r) ** 2);
+    const initial = N.analyze(flight).summary.queue,
+      size = (p.payload * step) / 8;
+    const stations = sites.map((s) => ({ ...s, seconds: 0, received: 0, relayed: 0, conflicts: 0 }));
+    const jobs = o.targets.map((t, i) => ({
+      ...t,
+      id: i,
+      vec: N.unit(t.lat, t.lon),
+      captured: null,
+      delivered: null,
+      owner: -1,
+      opportunities: 0,
+      best: -90,
+      litSlots: 0,
+      sent: 0,
+    }));
+    const nodes = craft.map(({ id }) => {
+      const charge = id === 0 ? Math.min(...flight.summary.craft.map((v) => v.charge)) : p.charge;
+      return {
+        charge,
+        min: charge,
+        queue: id === 0 ? initial : 0,
+        files: id === 0 && initial > 0 ? [{ job: null, left: initial }] : [],
+        safe: false,
+        mode: "",
+        light: null,
+        sent: 0,
+        pictures: 0,
+        safeSeconds: 0,
+      };
+    });
+    const frames = [],
+      events = [];
+    let delivered = 0,
+      relayed = 0,
+      generated = 0,
+      completed = 0,
+      score = 0;
+    const event = (time, id, type, text) => {
+      if (record) events.push({ time_s: time, vehicle: id < 0 ? "Network" : craft[id].name, type, text });
+    };
+    function send(v, amount, end, id) {
+      let left = Math.min(amount, v.queue);
+      while (left > 1e-10 && v.files.length) {
+        const f = v.files[0],
+          part = Math.min(f.left, left);
+        left -= part;
+        f.left -= part;
+        v.queue -= part;
+        v.sent += part;
+        delivered += part;
+        if (f.job) f.job.sent += part;
+        if (f.left < 1e-9) {
+          v.files.shift();
+          if (f.job) {
+            f.job.delivered = end;
+            completed++;
+            score += f.job.priority;
+            event(end, id, "Delivered", f.job.name + " · " + f.job.priority + " pts");
+          }
+        }
+      }
+      if (!v.files.length) v.queue = 0;
+    }
+    const duration = o.hours * 3600;
+    for (let t = 0; t <= duration; t += step) {
+      const end = t + step,
+        mid = begin + t + step / 2,
+        solar = sun(p, mid);
+      const pos = craft.map((k) => k.path.sample(mid));
+      const lights = pos.map((q) => dot(q.vec, solar) >= night);
+      const state = nodes.map((v, i) => ({
+        charge: v.charge,
+        queue: v.queue,
+        light: lights[i],
+        mode: "Idle",
+        peer: -1,
+        station: -1,
+        target: -1,
+        mb: 0,
+      }));
+      if (record) frames.push({ t, state, completed, score, delivered, relayed, generated });
+      if (t === duration) {
+        state.forEach((s) => (s.mode = "End"));
+        break;
+      }
+      if (o.outage >= 0 && !o.disabled.includes(o.outage)) {
+        if (t === o.start * 60) event(t, -1, "Outage", sites[o.outage].name + " offline");
+        if (t === (o.start + o.length) * 60) event(t, -1, "Restored", sites[o.outage].name + " online");
+      }
+      const free = new Set(),
+        stationUsed = new Set();
+      nodes.forEach((v, i) => {
+        if (v.light !== null && v.light !== lights[i]) event(t, i, "Sun", lights[i] ? "Sunrise" : "Eclipse");
+        v.light = lights[i];
+        if (v.charge <= p.reserve) v.safe = true;
+        if (v.charge >= p.reserve + 5) v.safe = false;
+        if (v.safe) {
+          state[i].mode = "Reserve";
+          v.safeSeconds += step;
+        } else free.add(i);
+      });
+      const candidates = [];
+      for (const j of jobs) {
+        if (j.captured !== null) continue;
+        const lit = dot(j.vec, solar) > 0;
+        let visible = false;
+        for (let i = 0; i < pos.length; i++) {
+          const c = dot(pos[i].vec, j.vec);
+          if (c < cosLimit - 1e-12) continue;
+          visible = true;
+          const el = N.access(pos[i], j, r).elevation;
+          j.best = Math.max(j.best, el);
+          if (size > 0 && (!o.dayOnly || lit) && nodes[i].queue + size <= p.storage + 1e-9)
+            candidates.push({ i, j, el });
+        }
+        if (visible) {
+          j.opportunities++;
+          if (lit) j.litSlots++;
+        }
+      }
+      function image() {
+        candidates.sort(
+          (a, b) =>
+            (o.policy === "nearest" ? 0 : b.j.priority - a.j.priority) ||
+            b.el - a.el ||
+            a.i - b.i ||
+            a.j.id - b.j.id,
+        );
+        for (const { i, j } of candidates) {
+          if (!free.has(i) || j.captured !== null) continue;
+          free.delete(i);
+          state[i].mode = "Image";
+          state[i].target = j.id;
+          state[i].mb = size;
+          j.owner = i;
+          j.captured = end;
+          nodes[i].queue += size;
+          nodes[i].pictures++;
+          generated += size;
+          nodes[i].files.push({ job: j, left: size });
+          event(end, i, "Image", j.name + " · " + size.toFixed(1) + " MB");
+        }
+      }
+      if (o.policy !== "delivery") image();
+      const offers = [];
+      for (let s = 0; s < sites.length; s++) {
+        if (blocked(o, s, t) || p.radio === 0) continue;
+        const bidders = new Set();
+        for (const via of free) {
+          const el = N.access(pos[via], sites[s], r).elevation;
+          if (el < p.mask) continue;
+          const rate = N.downlink(el, p);
+          for (const i of free) {
+            if (nodes[i].queue <= 1e-10) continue;
+            const relay = i !== via;
+            // Equal orbital radii. The chord midpoint must clear Earth's surface by 10 km.
+            if (relay && (!o.relay || dot(pos[i].vec, pos[via].vec) < 2 * ((N.R + 10) / r) ** 2 - 1))
+              continue;
+            const mb = Math.min(nodes[i].queue, (step / 8) * (relay ? Math.min(8, rate) : rate));
+            offers.push({ i, via, s, mb, relay, el });
+            bidders.add(i);
+          }
+        }
+        if (bidders.size > 1) stations[s].conflicts++;
+      }
+      offers.sort(
+        (a, b) => b.mb - a.mb || Number(a.relay) - Number(b.relay) || b.el - a.el || a.i - b.i || a.s - b.s,
+      );
+      for (const { i, via, s, mb, relay } of offers) {
+        if (!free.has(i) || !free.has(via) || stationUsed.has(s)) continue;
+        stationUsed.add(s);
+        free.delete(i);
+        free.delete(via);
+        const station = stations[s];
+        station.received += mb;
+        station.seconds += step;
+        if (relay) {
+          station.relayed += mb;
+          relayed += mb;
+          Object.assign(state[via], { mode: "Relay", peer: i, station: s, mb });
+        }
+        Object.assign(state[i], {
+          mode: relay ? "Forward" : "Downlink",
+          peer: relay ? via : -1,
+          station: s,
+          mb,
+        });
+        send(nodes[i], mb, end, i);
+      }
+      if (o.policy === "delivery") image();
+      nodes.forEach((v, i) => {
+        const f = state[i],
+          tag = [f.mode, f.station, f.peer].join("/");
+        if (
+          v.mode !== tag &&
+          f.mode !== "Image" &&
+          (f.mode !== "Idle" || (v.safeSeconds && v.mode.startsWith("Reserve")))
+        ) {
+          const target = f.station >= 0 ? stations[f.station].name : "";
+          event(
+            t,
+            i,
+            f.mode,
+            f.peer >= 0
+              ? craft[f.peer].name + " · " + target
+              : target || (v.safe ? "Charging only" : "Back online"),
+          );
+        }
+        v.mode = tag;
+        const watts = { Idle: 2.6, Reserve: 0.8, Image: 6.2, Downlink: 5.4, Forward: 4.2, Relay: 6.5 }[
+          f.mode
+        ];
+        v.charge = D.clamp(
+          v.charge + (((lights[i] ? p.solar : 0) - watts) * step) / (36 * p.capacity),
+          0,
+          100,
+        );
+        v.min = Math.min(v.min, v.charge);
+      });
+    }
+    const waiting = nodes.reduce((s, v) => s + v.queue, 0);
+    const summary = {
+      duration,
+      begin,
+      satellites: craft.length,
+      initial,
+      generated,
+      delivered,
+      waiting,
+      relayed,
+      completed,
+      lastReceipt: Math.max(0, ...jobs.map((j) => j.delivered || 0)) || null,
+      captured: jobs.filter((j) => j.captured !== null).length,
+      requests: jobs.length,
+      score,
+      possible: jobs.reduce((s, j) => s + j.priority, 0),
+      minCharge: Math.min(...nodes.map((v) => v.min)),
+      conflicts: stations.reduce((s, j) => s + j.conflicts, 0),
+    };
+    return {
+      plan: p,
+      o,
+      craft,
+      stations,
+      jobs,
+      frames,
+      events: events.sort((a, b) => a.time_s - b.time_s),
+      summary,
+      resources: nodes.map(({ charge, min, queue, sent, pictures, safeSeconds }) => ({
+        charge,
+        min,
+        queue,
+        sent,
+        pictures,
+        safeSeconds,
+      })),
+    };
+  }
+  function rows(result) {
+    return result.jobs.map((j) => ({
+      target: j.name,
+      latitude: j.lat,
+      longitude: j.lon,
+      priority: j.priority,
+      craft: result.craft[j.owner]?.name || "",
+      visible_s: j.opportunities * step,
+      sunlit_s: j.litSlots * step,
+      captured_s: j.captured ?? "",
+      delivered_s: j.delivered ?? "",
+      sent_MB: j.sent,
+    }));
+  }
+  function encode(result) {
+    return JSON.stringify({ type: "Tandem fleet", plan: result.plan, config: result.o }, null, 2) + "\n";
+  }
+  function decode(text) {
+    if (typeof text !== "string" || text.length > 65536) throw Error("Choose a fleet file up to 64 KB.");
+    const data = JSON.parse(text);
+    if (data?.type !== "Tandem fleet" || !data.config || !Array.isArray(data.config.targets))
+      throw Error("Choose a Tandem fleet file.");
+    const plan = T.validate(data.plan);
+    return { plan, config: validate(data.config, N.sites(plan).length) };
+  }
+  return {
+    step,
+    themes,
+    points,
+    defaults,
+    validate,
+    formation,
+    sun,
+    dot,
+    radius,
+    blocked,
+    run,
+    rows,
+    encode,
+    decode,
+  };
+})();
+if (typeof module === "object") module.exports = Fleet;
+</script>
+    <script>
+"use strict";
+// Orthographic globe and equirectangular map use the same Earth-fixed vectors.
+const Atlas = (() => {
+  const N = Network,
+    F = Fleet,
+    rad = N.rad,
+    { sin, cos, asin, atan2, PI, sqrt } = Math;
+  const cyan = "#80edff",
+    coral = "#ffac66",
+    mint = "#70efbf",
+    violet = "#b39aff",
+    white = "#f0faff";
+  const colors = [cyan, coral, violet, mint];
+  const V = (lon, lat) => [cos(lat) * cos(lon), cos(lat) * sin(lon), sin(lat)];
+  const wrap = (x) => atan2(sin(x), cos(x));
+  function create(canvas, select, place) {
+    const ctx = canvas.getContext("2d"),
+      tile = document.createElement("canvas"),
+      tex = tile.getContext("2d");
+    let longitude = 84 * rad,
+      latitude = 18 * rad,
+      flat = false,
+      follow = false,
+      zoom = 1,
+      position,
+      lastKey = "",
+      last,
+      drag,
+      marks = [];
+    function basis() {
+      const front = V(longitude, latitude),
+        right = V(longitude + PI / 2, 0),
+        up = V(longitude, latitude + PI / 2);
+      const { w, h } = position;
+      const R = flat ? Math.min((w - 16) / 2, h - 18) : Math.min(w, h) * 0.345 * zoom;
+      function project(v, s = 1) {
+        if (flat)
+          return [w / 2 + (atan2(v[1], v[0]) * R) / PI, h / 2 - (asin(Dynamics.clamp(v[2], -1, 1)) * R) / PI];
+        const z = F.dot(v, front);
+        if (z < 0 && s * s * (1 - z * z) < 0.9999999) return null;
+        return [w / 2 + R * s * F.dot(v, right), h / 2 - R * s * F.dot(v, up)];
+      }
+      function inverse(x, y) {
+        if (flat) return Math.abs(x) <= 1 && Math.abs(y) <= 0.5 ? V(PI * x, PI * y) : null;
+        const q = 1 - x * x - y * y;
+        if (q < 0) return null;
+        const z = sqrt(q);
+        return front.map((v, i) => z * v + x * right[i] + y * up[i]);
+      }
+      return { front, right, up, project, inverse, R };
+    }
+    // Cache a per-camera raster. Shadows change with the shared solar vector.
+    function surface(b, sun, time) {
+      const n = flat ? 960 : Math.min(660, Math.ceil(b.R * 2.3));
+      const key = [flat, n, longitude, latitude, ...sun].join("/");
+      if (key === lastKey) return;
+      const height = flat ? n / 2 : n;
+      tile.width = n;
+      tile.height = height;
+      const { mask, terrain, clouds, cities } = Horizon.textureAtlas(),
+        frame = tex.createImageData(n, height),
+        a = frame.data;
+      for (let y = 0; y < height; y++)
+        for (let x = 0; x < n; x++) {
+          const dx = ((x + 0.5) * 2) / n - 1,
+            dy = (height - 1 - 2 * y) / n;
+          let X,
+            Y,
+            Z,
+            u,
+            v,
+            rim = 0;
+          if (flat) {
+            u = (x + 0.5) / n;
+            v = (y + 0.5) / height;
+            X = cos(PI * dy) * cos(PI * dx);
+            Y = cos(PI * dy) * sin(PI * dx);
+            Z = sin(PI * dy);
+          } else {
+            const q = 1 - dx * dx - dy * dy;
+            if (q < 0) continue;
+            const z = sqrt(q);
+            rim = (1 - z) ** 3;
+            X = z * b.front[0] + dx * b.right[0] + dy * b.up[0];
+            Y = z * b.front[1] + dx * b.right[1] + dy * b.up[1];
+            Z = z * b.front[2] + dy * b.up[2];
+            u = 0.5 + atan2(Y, X) / (2 * PI);
+            v = 0.5 - asin(Dynamics.clamp(Z, -1, 1)) / PI;
+          }
+          const m = Math.min(1535, (v * 1536) | 0) * 3072 + (((u * 3072) | 0) % 3072),
+            j = Math.min(1023, (v * 1024) | 0) * 1024 + (((u * 1024) | 0) % 1024);
+          const land = mask[m] / 255,
+            h = terrain[j] / 255,
+            cloud = clouds[j] / 255;
+          const light = X * sun[0] + Y * sun[1] + Z * sun[2],
+            d = Dynamics.clamp(0.39 + light * 1.45, 0, 1);
+          const haze = cloud * (18 + 95 * d),
+            city = (cities[j] / 255) * land * (1 - d);
+          const glacier = Math.max(0, Math.abs(Z) - 0.94) * 12 * d;
+          const k = (y * n + x) * 4;
+          a[k] = 6 + land * (9 + d * (16 + 56 * h)) + haze + rim * 67 + city * 244 + glacier * 160;
+          a[k + 1] =
+            22 + d * 35 + land * (19 + d * (28 + 44 * h)) + haze + rim * 123 + city * 155 + glacier * 143;
+          a[k + 2] =
+            48 + d * 67 + land * (9 + d * (10 * h - 34)) + haze + rim * 156 + city * 46 + glacier * 118;
+          a[k + 3] = 255;
+        }
+      tex.putImageData(frame, 0, 0);
+      lastKey = key;
+    }
+    function draw(data, frame, elapsed, focus, adding, tracks) {
+      last = [data, frame, elapsed, focus, adding, tracks];
+      const { width: w, height: h } = canvas.getBoundingClientRect();
+      if (!w || !h) return;
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+        canvas.width = Math.round(w * d);
+        canvas.height = Math.round(h * d);
+      }
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      const t = data.summary.begin + elapsed;
+      const pts = data.craft.map((k) => k.path.sample(t));
+      if (follow && !flat) {
+        longitude = (Math.round(pts[focus].lon * 2) * rad) / 2;
+        latitude = (Math.round(pts[focus].lat * 2) * rad) / 2;
+      }
+      position = { w, h };
+      const b = basis(),
+        { R, project } = b,
+        sky = ctx.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, w * 0.72);
+      sky.addColorStop(0, "#122f54");
+      sky.addColorStop(0.65, "#071526");
+      sky.addColorStop(1, "#040913");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+      function disc([x, y], r, fill, edge) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, PI * 2);
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        if (edge) {
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+      for (let j = 1; j < 430; j++)
+        disc(
+          [(((j * 977) % 2239) / 2239) * w, (((j * 573) % 1123) / 1123) * h],
+          j % 23 ? 0.55 : 1.1,
+          j % 5 ? "#b6cde44d" : "#c7e7ffbb",
+        );
+      const sun = F.sun(data.plan, Math.floor(t / 30) * 30);
+      surface(b, sun, t);
+      ctx.save();
+      ctx.shadowColor = "#229eff";
+      ctx.shadowBlur = flat ? 0 : 24;
+      ctx.drawImage(tile, w * 0.5 - R, h * 0.5 - (flat ? R / 2 : R), R * 2, flat ? R : R * 2);
+      ctx.restore();
+      if (!flat) disc([w / 2, h / 2], R, null, "#88ddfcbd");
+      const line = (points, color, width = 1, dash = []) => {
+        ctx.beginPath();
+        let prev;
+        for (const p of points) {
+          if (p) {
+            if (!prev || (flat && Math.abs(prev[0] - p[0]) > R)) ctx.moveTo(...p);
+            else ctx.lineTo(...p);
+          }
+          prev = p;
+        }
+        ctx.lineWidth = width;
+        ctx.strokeStyle = color;
+        ctx.setLineDash(dash);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      const curve = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn(i / n));
+      for (let j = -60; j <= 60; j += 30)
+        line(
+          curve(104, (u) => project(V((u * 2 - 1) * PI, j * rad))),
+          j ? "#caeaff1e" : "#caeaff42",
+        );
+      for (let j = -150; j <= 180; j += 30)
+        line(
+          curve(80, (u) => project(V(j * rad, (u - 0.5) * PI))),
+          "#caeaff1e",
+        );
+      const scale = 1.31;
+      if (tracks) {
+        for (const k of data.craft) {
+          if (!flat && k.id % data.o.perPlane !== 0) continue;
+          const path = k.path;
+          const trace = curve(180, (u) => {
+            const dt = (u - 0.5) * path.period;
+            const vec = flat ? path.sample(t + dt).vec : [0, 0, 0];
+            if (!flat) {
+              const a = k.anomaly * rad + path.n * t + u * PI * 2,
+                node = k.node * rad - N.spin * t,
+                i = data.plan.inclination * rad;
+              vec[0] = cos(a) * cos(node) - sin(a) * cos(i) * sin(node);
+              vec[1] = cos(a) * sin(node) + sin(a) * cos(i) * cos(node);
+              vec[2] = sin(a) * sin(i);
+            }
+            return project(vec, scale);
+          });
+          line(
+            trace,
+            colors[k.plane] + (flat ? (k.id === focus ? "d9" : "39") : "95"),
+            flat && k.id !== focus ? 0.8 : 1.35,
+          );
+        }
+      }
+      const sel = pts[focus],
+        alpha = F.radius(data.craft[0].path.r, data.o.angle),
+        east = V(sel.lon * rad + PI / 2, 0),
+        north = V(sel.lon * rad, sel.lat * rad + PI / 2);
+      const field = curve(78, (u) =>
+        project(
+          sel.vec.map(
+            (v, k) => v * cos(alpha) + sin(alpha) * (east[k] * cos(2 * PI * u) + north[k] * sin(2 * PI * u)),
+          ),
+        ),
+      );
+      line(field, "#fae19bcb", 1.3, [4, 3]);
+      const sat = pts.map((p) => project(p.vec, scale));
+      marks = [];
+      function name(point, text, color, dy = 0) {
+        const x = point[0] + 10,
+          y = point[1] + dy;
+        ctx.font = "bold 11px monospace";
+        ctx.textBaseline = "middle";
+        const width = ctx.measureText(text).width,
+          tx = Math.min(w - width - 8, Math.max(6, x));
+        ctx.fillStyle = "#041121dc";
+        ctx.fillRect(tx - 4, y - 8, width + 8, 16);
+        ctx.fillStyle = color;
+        ctx.fillText(text, tx, y);
+      }
+      for (const [i, j] of data.stations.entries()) {
+        const xy = project(j.vec);
+        if (!xy) continue;
+        const color = F.blocked(data.o, i, frame.t) ? "#ff7c84" : mint;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(xy[0] - 3.5, xy[1] - 3.5, 7, 7);
+        if (flat && w > 690) name(xy, j.name, color, 12);
+      }
+      for (const j of data.jobs) {
+        const xy = project(j.vec);
+        if (!xy) continue;
+        const done = j.delivered !== null && j.delivered <= frame.t,
+          captured = j.captured !== null && j.captured <= frame.t;
+        const color = done ? mint : captured ? violet : coral;
+        disc(xy, 3, color, "#081629");
+        disc(xy, 6, null, color + "99");
+        if ((flat && w > 650) || frame.state[focus].target === j.id) name(xy, j.name, color, -10);
+      }
+      for (const [i, f] of frame.state.entries()) {
+        const start = sat[i],
+          end =
+            f.mode === "Forward"
+              ? sat[f.peer]
+              : f.station >= 0
+                ? project(data.stations[f.station].vec)
+                : f.target >= 0
+                  ? project(data.jobs[f.target].vec)
+                  : null;
+        if (!start || !end) continue;
+        const color = f.mode === "Forward" ? violet : f.mode === "Image" ? coral : mint;
+        line([start, end], color + "44", 6);
+        line([start, end], color, 1.8, [5, 3]);
+      }
+      const order = data.craft
+        .map((k) => k.id)
+        .filter((i) => i !== focus)
+        .concat(focus);
+      for (const i of order) {
+        const xy = sat[i];
+        if (!xy) continue;
+        marks.push({ xy, i });
+        const accent = colors[data.craft[i].plane];
+        if (i === focus) {
+          disc(xy, 19, accent + "22", accent + "bd");
+          line([xy, project(pts[i].vec)], accent, 1, [2, 3]);
+        }
+        ctx.save();
+        ctx.translate(...xy);
+        ctx.rotate(-0.36);
+        for (const sign of [-1, 1]) {
+          ctx.fillStyle = "#183567";
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 0.95;
+          ctx.fillRect(sign * 5, -3.5, sign * 9, 7);
+          ctx.strokeRect(sign * 5, -3.5, sign * 9, 7);
+          line(
+            [
+              [sign * 9.5, -3.5],
+              [sign * 9.5, 3.5],
+            ],
+            accent,
+            0.6,
+          );
+        }
+        ctx.fillStyle = frame.state[i].light ? "#ffe4b8" : white;
+        ctx.fillRect(-3.5, -4.5, 7, 9);
+        ctx.restore();
+        name([xy[0] + 5, xy[1]], data.craft[i].name, i === focus ? white : accent, -12);
+      }
+      canvas.style.cursor = adding ? "crosshair" : flat ? "pointer" : "grab";
+      return pts[focus];
+    }
+    canvas.onpointerdown = (e) => {
+      drag = { x: e.clientX, y: e.clientY, longitude, latitude };
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onpointermove = (e) => {
+      if (!drag || !last || flat || last[4]) return;
+      const x = e.clientX - drag.x,
+        y = e.clientY - drag.y;
+      if (Math.hypot(x, y) < 4) return;
+      follow = false;
+      longitude = wrap(drag.longitude - x * 0.006);
+      latitude = Dynamics.clamp(drag.latitude + y * 0.006, -PI / 2, PI / 2);
+      draw(...last);
+    };
+    canvas.onpointercancel = canvas.onlostpointercapture = () => (drag = null);
+    canvas.onpointerup = (e) => {
+      const a = drag;
+      drag = null;
+      if (!a || !last || Math.hypot(e.clientX - a.x, e.clientY - a.y) > 5) return;
+      const { left, top } = canvas.getBoundingClientRect(),
+        x = e.clientX - left,
+        y = e.clientY - top;
+      if (last[4]) {
+        const b = basis(),
+          v = b.inverse((x - position.w / 2) / b.R, (position.h / 2 - y) / b.R);
+        if (v) place(asin(Dynamics.clamp(v[2], -1, 1)) / rad, atan2(v[1], v[0]) / rad);
+      } else {
+        const hit = marks.find((m) => Math.hypot(m.xy[0] - x, m.xy[1] - y) < 18);
+        if (hit) select(hit.i);
+      }
+    };
+    return {
+      draw,
+      mode(v) {
+        flat = v === "flat";
+        follow = v === "follow";
+        zoom = 1;
+      },
+      center(lat, lon) {
+        flat = false;
+        follow = false;
+        latitude = lat * rad;
+        longitude = lon * rad;
+      },
+      scale(f) {
+        zoom = Dynamics.clamp(zoom * f, 0.8, 1.9);
+      },
+      isFollowing: () => follow,
+      flat: () => flat,
+    };
+  }
+  return { create };
+})();
+</script>
+    <script>
+"use strict";
+// Independent arithmetic for the audit. Do not call the production controller
+// or transition from the RK4 implementation.
+const Verification = (() => {
+  const D = typeof require === "function" ? require("./dynamics") : Dynamics;
+  const N = typeof require === "function" ? require("./network") : Network;
+  const T = typeof require === "function" ? require("./mission") : Tandem;
+  const norm = (a) => Math.hypot(...a);
+  function rk4(y, acc, n, h) {
+    function derivative([x, , z, vx, vy, vz]) {
+      return [vx, vy, vz, 3 * n * n * x + 2 * n * vy + acc[0], -2 * n * vx + acc[1], -n * n * z + acc[2]];
+    }
+    const at = (k, w) => y.map((a, i) => a + h * w * k[i]);
+    const a = derivative(y),
+      b = derivative(at(a, 0.5)),
+      c = derivative(at(b, 0.5)),
+      d = derivative(at(c, 1));
+    return y.map((v, i) => v + (h * (a[i] + 2 * b[i] + 2 * c[i] + d[i])) / 6);
+  }
+  function convergence(n) {
+    const state = [30, -15, 6, 0, 0.03, 0.005],
+      acc = [0.00002, -0.00001, 0.00001];
+    const exact = D.transition(n, 600)(state, acc);
+    let previous;
+    return [120, 60, 30, 15, 7.5].map((h) => {
+      let y = state.slice();
+      for (let k = 0; k < 600 / h; k++) y = rk4(y, acc, n, h);
+      const error = norm(y.slice(0, 3).map((v, i) => v - exact[i]));
+      const row = {
+        step_s: h,
+        error_m: error,
+        order: previous && error ? Math.log2(previous / error) : null,
+      };
+      previous = error;
+      return row;
+    });
+  }
+  // Propagate a separate inertial deputy with central gravity, then subtract
+  // the analytical circular carrier. Acceleration commands rotate with LVLH
+  // even at the half-steps. No controller feedback is recomputed here.
+  function inertialReplay(result, substeps = 2) {
+    if (![1, 2, 4, 8].includes(substeps)) throw Error("Choose 1, 2, 4 or 8 gravity substeps.");
+    const radius = (6371 + result.plan.altitude) * 1000,
+      mu = 3.98600435507e14,
+      n = Math.sqrt(mu / radius ** 3);
+    const { cos, sin } = Math;
+    function advance(y, acc, t, h) {
+      function rate([x, y, z, vx, vy, vz], at) {
+        const q = mu / (x * x + y * y + z * z) ** 1.5,
+          c = cos(n * at),
+          s = sin(n * at);
+        return [
+          vx,
+          vy,
+          vz,
+          -q * x + c * acc[0] - s * acc[1],
+          -q * y + s * acc[0] + c * acc[1],
+          -q * z + acc[2],
+        ];
+      }
+      const update = (k, d) => y.map((x, j) => x + d * k[j]);
+      const a = rate(y, t),
+        b = rate(update(a, h / 2), t + h / 2),
+        c = rate(update(b, h / 2), t + h / 2),
+        d = rate(update(c, h), t + h);
+      return y.map((x, j) => x + (h * (a[j] + 2 * b[j] + 2 * c[j] + d[j])) / 6);
+    }
+    return result.summary.craft.map((v, id) => {
+      const [x, y, z, vx, vy, vz] = result.history[0].craft[id].state;
+      let state = [radius + x, y, z, vx - n * y, vy + n * (radius + x), vz];
+      let peak = 0,
+        at = 0,
+        square = 0;
+      const values = [0];
+      const stop = (v.finish ?? result.summary.duration) - (v.mode === "Docked" ? 1 : 0);
+      for (let t = 1; t <= stop; t++) {
+        const a = result.history[t - 1].craft[id].applied;
+        for (let j = 0; j < substeps; j++) state = advance(state, a, t - 1 + j / substeps, 1 / substeps);
+        const c = cos(n * t),
+          s = sin(n * t),
+          ref = result.history[t].craft[id].state;
+        const dx = state[0] * c + state[1] * s - radius - ref[0],
+          dy = -state[0] * s + state[1] * c - ref[1];
+        const mm = 1000 * Math.hypot(dx, dy, state[2] - ref[2]);
+        values.push(mm);
+        square += mm * mm;
+        if (mm > peak) {
+          peak = mm;
+          at = t;
+        }
+      }
+      return {
+        vehicle: v.name,
+        end_s: stop,
+        peak_mm: peak,
+        peak_s: at,
+        rms_mm: Math.sqrt(square / values.length),
+        samples_mm: values,
+      };
+    });
+  }
+  function audit(result, network = N.analyze(result)) {
+    const { plan: p, history: H, summary: s, orbital } = result;
+    if (!H.length) throw Error("Run the simulation with telemetry to audit it.");
+    let science = 0,
+      steps = 0,
+      latch = 0,
+      finite = 0;
+    const observations = {};
+    function keep(label, error, t, id) {
+      const e = Math.abs(error);
+      if (!Number.isFinite(e)) {
+        finite++;
+        return;
+      }
+      if (!observations[label] || observations[label].error < e) observations[label] = { error: e, t, id };
+    }
+    const n = Math.sqrt(398600.435507 / (6371 + p.altitude) ** 3);
+    for (let k = 0; k < H.length; k++) {
+      const f = H[k],
+        g = H[k + 1],
+        rec = network.frames[k];
+      keep("Production", rec.generated - (science * p.payload) / 8, k, -1);
+      keep("Data balance", rec.generated - rec.delivered - rec.dropped - rec.queue, k, -1);
+      keep("Orbital radius", (norm(rec.vec) - 1) * (6371 + p.altitude), k, -1);
+      keep("Science clock", f.science - science, k, -1);
+      const relative = f.craft[0].state.slice(0, 3).map((x, i) => x - f.craft[1].state[i]);
+      const qualified =
+        f.craft.every((v) => v.mode === "Survey" && v.error < 0.5) && Math.abs(norm(relative) - p.span) < 1;
+      keep("Science gate", Number(f.collecting !== qualified), k, -1);
+      if (qualified && g) science++;
+      f.craft.forEach((v, i) => {
+        if (![...v.state, ...v.angle, ...v.rate, v.charge, v.temp, v.dv, ...v.applied].every(Number.isFinite))
+          finite++;
+        const after = g?.craft[i];
+        if (!after) return;
+        keep("Impulse", after.dv - v.dv - norm(v.applied), k, i);
+        const off = ["Docked", "Parked", "Uncontrolled"].includes(v.mode);
+        const predicted = D.clamp(
+          v.charge + (off ? 0 : (v.production - v.watts) / (36 * p.capacity)),
+          0,
+          100,
+        );
+        keep("Battery", after.charge - predicted, k, i);
+        if (v.mode === "Docked" && after.mode !== "Docked") latch++;
+        const temp = v.temp + (off ? 0 : (0.71 * v.watts + 0.9 * v.production - 0.18 * (v.temp + 7)) / 265);
+        keep("Thermal step", after.temp - temp, k, i);
+        if (off || after.mode === "Docked") return;
+        const ref = rk4(v.state, v.applied, n, 1);
+        const e = ref.map((value, j) => value - after.state[j]);
+        keep("RK4 position", norm(e.slice(0, 3)), k, i);
+        keep("RK4 velocity", norm(e.slice(3)), k, i);
+        steps++;
+      });
+    }
+    for (const [id, v] of s.craft.entries()) {
+      const a = v.attempt;
+      const first = H.findIndex((f) => f.craft[id].mode === "Docked");
+      if (first >= 0 !== (v.mode === "Docked")) latch++;
+      if (first < 0) continue;
+      if (
+        !a ||
+        a.t !== first ||
+        a.reason ||
+        a.range > T.limits.position ||
+        a.speed > T.limits.speed ||
+        a.angle > p.alignment ||
+        a.rate > p.turn ||
+        H[first].craft[id].lockedOut
+      )
+        latch++;
+      for (let k = first - p.settle; k < first; k++) {
+        const u = H[k]?.craft[id];
+        if (
+          !u ||
+          u.mode !== "Settling" ||
+          u.lockedOut ||
+          u.speed > T.limits.speed ||
+          u.portRange > T.limits.position ||
+          u.attitude > p.alignment ||
+          u.spin > p.turn
+        )
+          latch++;
+      }
+    }
+    const series = convergence(n);
+    const checks = [];
+    function add(name, value, limit, unit, t = null, id = -1, available = true) {
+      checks.push({
+        name,
+        value: available ? value : null,
+        limit,
+        unit,
+        pass: available ? Number.isFinite(value) && value <= limit : null,
+        time_s: t,
+        vehicle: T.vehicles[id] || null,
+      });
+    }
+    for (const [label, limit, unit] of [
+      ["RK4 position", 1e-8, "m"],
+      ["RK4 velocity", 1e-9, "m/s"],
+      ["Impulse", 1e-9, "m/s"],
+      ["Battery", 1e-8, "% point"],
+      ["Thermal step", 1e-8, "°C"],
+      ["Science gate", 0, "errors"],
+      ["Science clock", 0, "s"],
+      ["Production", 1e-7, "MB"],
+      ["Data balance", 1e-7, "MB"],
+      ["Orbital radius", 1e-8, "km"],
+    ]) {
+      const o = observations[label];
+      add(label, o?.error, limit, unit, o?.t, o?.id, !!o);
+    }
+    add("Time base", Math.abs(H.length - 1 - s.duration) + H.filter((f, k) => f.t !== k).length, 0, "errors");
+    add("Latch logic", latch, 0, "errors", null, -1, s.recovered > 0 || latch > 0);
+    add("Finite state", finite, 0, "errors");
+    add("Orbital period", Math.abs((2 * Math.PI) / n - orbital.period), 1e-8, "s");
+    add("Step refinement", Math.abs(series[3].order - 4), 0.12, "order");
+    return {
+      pass: checks.every((c) => c.pass !== false),
+      checks,
+      steps,
+      series,
+      gravity: inertialReplay(result),
+      seed: p.seed,
+      samples: H.length,
+    };
+  }
+  return { rk4, convergence, inertialReplay, audit };
+})();
+if (typeof module === "object") module.exports = Verification;
+</script>
+    <script>
+"use strict";
+const Recovery = (() => {
+  const T = typeof require === "function" ? require("./mission") : Tandem;
+  const X = typeof require === "function" ? require("./analysis") : Experiment;
+  const B = typeof require === "function" ? require("./trades") : Trades;
+  const N = typeof require === "function" ? require("./network") : Network;
+  function changes(a, b) {
+    const edits = T.fields
+      .filter(([key]) => a[key] !== b[key])
+      .map(([key, name, unit]) => name + " " + a[key] + " → " + b[key] + " " + unit);
+    const pending = a.ops.slice();
+    for (const op of b.ops) {
+      const i = pending.findIndex((x) => x.action === op.action && x.id === op.id && x.at === op.at);
+      if (i < 0) edits.push(T.vehicles[op.id] + " · " + op.action + " at " + op.at + " s");
+      else pending.splice(i, 1);
+    }
+    return edits;
+  }
+  // Generate alternatives without modifying the input flight or changing a pass criterion.
+  function options(source) {
+    const p = source.plan,
+      list = [],
+      seen = new Set();
+    const add = (label, patch, kind = "Preflight") => {
+      const plan = T.validate({ ...p, ...patch });
+      const key = JSON.stringify(plan);
+      if (!changes(p, plan).length || seen.has(key)) return;
+      seen.add(key);
+      list.push({ label, kind, plan });
+    };
+    const incidents = source.events.filter(
+      (e) => e.kind === "warn" && T.vehicles.includes(e.who) && !e.text.includes("ignored"),
+    );
+    for (const delay of [5, 25, 60]) {
+      const extra = incidents
+        .map((e) => ({ at: e.t + delay, id: T.vehicles.indexOf(e.who), action: "restore" }))
+        .filter(
+          (op) =>
+            op.at <= 3600 && !p.ops.some((a) => a.id === op.id && a.at === op.at && a.action === "restore"),
+        );
+      if (extra.length && p.ops.length + extra.length <= 32)
+        add("Reset after " + delay + " s", { ops: [...p.ops, ...extra] }, "Command");
+    }
+    const power = { charge: Math.max(p.charge, 95), capacity: Math.max(p.capacity, 14) };
+    const precision = {
+      noise: Math.min(p.noise, 2),
+      bias: Math.min(p.bias, 2),
+      scatter: Math.min(p.scatter, 3),
+    };
+    const pacing = {
+      outbound: Math.min(420, p.outbound + 50),
+      inbound: Math.min(420, p.inbound + 60),
+      final: Math.min(180, p.final + 30),
+    };
+    add("Calibrate sensors", precision);
+    add("Extend transfers", pacing);
+    add("Raise launch reserve", power);
+    add("Cool the starting bus", {
+      temperature: Math.min(10, p.temperature),
+      solar: Math.min(7, p.solar),
+      ...power,
+    });
+    add("Increase control margin", {
+      thrust: Math.max(55, p.thrust),
+      budget: Math.max(4, p.budget),
+      authority: Math.max(0.28, p.authority),
+    });
+    add("Improve data return", {
+      storage: Math.max(2048, p.storage),
+      network: 1,
+      radio: Math.max(40, p.radio),
+    });
+    add("Tune approach", {
+      ...precision,
+      ...pacing,
+      thrust: Math.max(50, p.thrust),
+      budget: Math.max(4, p.budget),
+    });
+    if (!list.length) add("Adjust departure", { outbound: p.outbound === 420 ? 419 : 420 });
+    if (list[0]?.kind === "Command")
+      add("Reset and recalibrate", { ...precision, ...power, ops: list[0].plan.ops }, "Combined");
+    return list;
+  }
+  function evaluate(source, c) {
+    const sim = T.simulate(c.plan),
+      summary = sim.summary,
+      net = N.analyze(sim);
+    const checks = B.checks(sim, net),
+      passes = checks.filter((r) => r[1]).length;
+    return { ...c, summary, passes, checks, network: net.summary, edits: changes(source.plan, c.plan) };
+  }
+  function rank(rows) {
+    return rows
+      .slice()
+      .sort(
+        (a, b) =>
+          Number(b.summary.success) - Number(a.summary.success) ||
+          b.summary.recovered - a.summary.recovered ||
+          b.passes - a.passes ||
+          a.edits.length - b.edits.length ||
+          a.summary.totalDv - b.summary.totalDv ||
+          a.summary.duration - b.summary.duration,
+      );
+  }
+  function search(source) {
+    return rank(options(source).map((c) => evaluate(source, c)));
+  }
+  function manual(source, id, at) {
+    return evaluate(source, {
+      label: "Manual reset",
+      kind: "Command",
+      plan: T.validate({ ...source.plan, ops: [...source.plan.ops, { id, at, action: "restore" }] }),
+    });
+  }
+  // Seed zero in the experiment is the case used for screening. Exclude it from paired replay.
+  function pair(a, b, index) {
+    if (a.seed !== b.seed || !Number.isInteger(index) || index < 1 || index > 1000)
+      throw Error("Pair two plans with the same source seed and a trial from 1 to 1000.");
+    return { before: X.assess(X.planFor(a, index)), after: X.assess(X.planFor(b, index)) };
+  }
+  function summarize(pairs) {
+    if (!pairs.length || pairs.some((r) => r.before.seed !== r.after.seed))
+      throw Error("Expected matched trials.");
+    const wins = pairs.filter((r) => r.after.success && !r.before.success).length;
+    const losses = pairs.filter((r) => !r.after.success && r.before.success).length;
+    const n = pairs.length;
+    return {
+      n,
+      wins,
+      losses,
+      unchanged: n - wins - losses,
+      delta: (wins - losses) / n,
+      before: X.summarize(pairs.map((r) => r.before)),
+      after: X.summarize(pairs.map((r) => r.after)),
+    };
+  }
+  function rows(pairs) {
+    return pairs.map(({ before: a, after: b }) => ({
+      seed: a.seed,
+      before_success: a.success,
+      after_success: b.success,
+      before_docked: a.docked,
+      after_docked: b.docked,
+      before_dv_m_s: a.total_dv_m_s,
+      after_dv_m_s: b.total_dv_m_s,
+      before_duration_s: a.duration_s,
+      after_duration_s: b.duration_s,
+      before_outcome: a.outcome,
+      after_outcome: b.outcome,
+    }));
+  }
+  return { changes, options, evaluate, rank, search, manual, pair, summarize, rows };
+})();
+if (typeof module === "object") module.exports = Recovery;
+</script>
+    <script>
+"use strict";
+const Operations = (() => {
+  const $ = (id) => document.getElementById(id),
+    F = Fleet,
+    R = Recovery,
+    T = Tandem,
+    X = Experiment;
+  const fmt = (x, n = 1) => (Number.isFinite(x) ? x.toFixed(n) : "—");
+  const safe = (s) =>
+    String(s).replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const stamp = (v) =>
+    v === null
+      ? "—"
+      : [Math.floor(v / 3600), Math.floor(v / 60) % 60, Math.floor(v % 60)]
+          .map((x) => String(x).padStart(2, "0"))
+          .join(":");
+  const opt = (v, s) => '<option value="' + safe(v) + '">' + safe(s) + "</option>";
+  const tr = (...cells) => "<tr>" + cells.map((s) => "<td>" + s + "</td>").join("") + "</tr>";
+  const table = (labels, body) =>
+    '<div class="op-table"><table><thead><tr>' +
+    labels
+      .split("|")
+      .map((s) => "<th>" + s + "</th>")
+      .join("") +
+    "</tr></thead><tbody>" +
+    body +
+    "</tbody></table></div>";
+  const action = (k, i, s, active = false) =>
+    "<button data-" + k + '="' + i + '"' + (active ? ' aria-pressed="true"' : "") + ">" + s + "</button>";
+  const stats = (xs) =>
+    '<div class="op-stats">' +
+    xs.map(([s, v]) => "<div><small>" + s + "</small><b>" + v + "</b></div>").join("") +
+    "</div>";
+  const text = (id, value) => ($(id).textContent = value);
+  const on = (id, fn) => ($(id).onclick = fn);
+  function toggle(id, key, value) {
+    for (const el of $(id).querySelectorAll("[data-" + key + "]"))
+      el.setAttribute("aria-pressed", el.dataset[key] === value);
+  }
+  function watch(id, key, fn) {
+    $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("[data-" + key + "]");
+      if (b) fn(b.dataset[key]);
+    });
+  }
+  function timeline(prefix, paint) {
+    let t = 0,
+      max = 0,
+      raf = 0,
+      previous = 0;
+    const btn = $(prefix + "Play"),
+      seek = $(prefix + "Seek");
+    function pause() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      btn.textContent = "Play";
+    }
+    function set(v) {
+      t = Math.min(max, Math.max(0, v));
+      seek.value = Math.floor(t);
+      text(prefix + "Time", stamp(t));
+      paint(t);
+    }
+    function tick(now) {
+      if (document.querySelector("dialog[open]") || document.hidden) {
+        pause();
+        return;
+      }
+      if (now - previous >= 32) {
+        const dt = Math.min(250, now - previous);
+        previous = now;
+        set(t + (dt / 1000) * Number($(prefix + "Rate").value));
+      }
+      if (t >= max) pause();
+      else raf = requestAnimationFrame(tick);
+    }
+    btn.onclick = () => {
+      if (raf) {
+        pause();
+        return;
+      }
+      if (t >= max) set(0);
+      btn.textContent = "Pause";
+      previous = performance.now();
+      raf = requestAnimationFrame(tick);
+    };
+    seek.oninput = () => {
+      pause();
+      set(+seek.value);
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pause();
+    });
+    return {
+      pause,
+      seek(v) {
+        pause();
+        set(v);
+      },
+      start(n, v) {
+        pause();
+        max = n;
+        seek.max = n;
+        set(v);
+      },
+      paint: () => set(t),
+      now: () => t,
+    };
+  }
+  function create({ load, inspect, download, clock, switchTo }) {
+    const csv = (name, rows) => download("Tandem-" + name + ".csv", X.csv(rows), "text/csv");
+    const json = (name, data) =>
+      download("Tandem-" + name + ".json", JSON.stringify(data, null, 2) + "\n", "application/json");
+    let active, title, current;
+    let fleet,
+      config = F.defaults(),
+      focused = 0,
+      picking = false,
+      editing = -1,
+      tracks = true,
+      page = "targets",
+      highlight = -1;
+    const atlas = Atlas.create(
+      $("fCanvas"),
+      (i) => selectCraft(i, false),
+      (lat, lon) => {
+        const form = $("fTarget").elements;
+        form.namedItem("lat").value = fmt(lat, 4);
+        form.namedItem("lon").value = fmt(lon, 4);
+        picking = false;
+        $("fLocation").showModal();
+        fTime.paint();
+      },
+    );
+    const fTime = timeline("f", paintFleet);
+    function mapMode(type) {
+      atlas.mode(type);
+      toggle("fViews", "map", type);
+      $("fPlus").disabled = $("fMinus").disabled = type === "flat";
+      fTime.paint();
+    }
+    watch("fViews", "map", mapMode);
+    $("fCanvas").addEventListener("pointerup", () => {
+      if (!atlas.flat() && !atlas.isFollowing()) toggle("fViews", "map", "globe");
+    });
+    on("fOrbits", () => {
+      tracks = !tracks;
+      $("fOrbits").setAttribute("aria-pressed", tracks);
+      fTime.paint();
+    });
+    on("fPlus", () => {
+      atlas.scale(1.18);
+      fTime.paint();
+    });
+    on("fMinus", () => {
+      atlas.scale(1 / 1.18);
+      fTime.paint();
+    });
+    on("fPhoto", () => {
+      $("fCanvas").toBlob((blob) => {
+        if (blob) download("Tandem-fleet.png", blob, "image/png");
+      }, "image/png");
+    });
+    function selectCraft(i, follow) {
+      focused = i;
+      $("fCraft").value = String(i);
+      if (follow && !atlas.flat()) mapMode("follow");
+      else fTime.paint();
+    }
+    $("fCraft").onchange = () => selectCraft(+$("fCraft").value, true);
+    const hues = {
+      Idle: "#35475e",
+      Reserve: "#e77670",
+      Forward: "#b5a3ff",
+      Relay: "#b5a3ff",
+      Downlink: "#71e9b3",
+      Image: "#ffb26a",
+    };
+    function lanes() {
+      const n = fleet.frames.length - 1;
+      $("fTracks").innerHTML = fleet.craft
+        .map((k, i) => {
+          let chunks = "",
+            start = 0;
+          for (let a = 1; a <= n; a++) {
+            const f = fleet.frames[start].state[i],
+              g = fleet.frames[a].state[i];
+            if (a === n || f.light !== g.light || f.mode !== g.mode) {
+              const shade = f.mode === "Idle" && !f.light ? "#1e2a3e" : hues[f.mode];
+              chunks +=
+                '<i style="flex:' +
+                (a - start) +
+                ";background:" +
+                shade +
+                '" title="' +
+                stamp(start * F.step) +
+                " · " +
+                f.mode +
+                '"></i>';
+              start = a;
+            }
+          }
+          return (
+            '<button type="button" data-lane="' +
+            i +
+            '" aria-label="Seek ' +
+            k.name +
+            ' timeline"><b>' +
+            k.name +
+            "</b><span>" +
+            chunks +
+            "</span></button>"
+          );
+        })
+        .join("");
+    }
+    $("fTracks").onclick = (e) => {
+      const button = e.target.closest("[data-lane]");
+      if (!button) return;
+      const rect = button.querySelector("span").getBoundingClientRect();
+      selectCraft(+button.dataset.lane, true);
+      if (e.detail && e.clientX >= rect.x)
+        fTime.seek(((e.clientX - rect.x) / rect.width) * fleet.summary.duration);
+    };
+    function log() {
+      const mode = $("fFilter").value;
+      const items = fleet.events.map((e, k) => {
+        if (mode !== "All" && mode !== e.type) return "";
+        return (
+          '<button data-event="' +
+          k +
+          '"><time>' +
+          stamp(e.time_s) +
+          "</time><span><b>" +
+          safe(e.vehicle) +
+          " · " +
+          safe(e.type) +
+          "</b><small>" +
+          safe(e.text) +
+          "</small></span></button>"
+        );
+      });
+      $("fEvents").innerHTML = items.join("") || '<p class="op-section">No events in this filter.</p>';
+      highlight = -1;
+    }
+    $("fFilter").onchange = () => {
+      log();
+      fTime.paint();
+    };
+    watch("fEvents", "event", (k) => {
+      const e = fleet.events[+k],
+        i = fleet.craft.findIndex((s) => s.name === e.vehicle);
+      if (i >= 0) selectCraft(i, true);
+      fTime.seek(e.type === "Image" || e.type === "Delivered" ? Math.max(0, e.time_s - F.step) : e.time_s);
+      if (window.innerWidth < 880) $("fCanvas").scrollIntoView({ block: "center" });
+    });
+    on("fMoment", () => {
+      const links = fleet.events.filter((e) => ["Downlink", "Forward"].includes(e.type));
+      const e = links.find((x) => x.time_s > fTime.now()) || links[0];
+      if (e) {
+        selectCraft(
+          fleet.craft.findIndex((k) => k.name === e.vehicle),
+          true,
+        );
+        fTime.seek(e.time_s);
+      }
+    });
+    function paintFleet(t) {
+      if (!fleet || current !== "fleet") return;
+      const f = fleet.frames[Math.floor(t / F.step)],
+        s = f.state[focused],
+        k = fleet.craft[focused];
+      const q = atlas.draw(fleet, f, t, focused, picking, tracks);
+      if (!q) return;
+      text("fTag", k.name + "   /   " + s.mode.toUpperCase() + "  ·  " + (s.light ? "SUN" : "ECLIPSE"));
+      text("fPosition", fmt(q.lat, 2) + "° lat   " + fmt(q.lon, 2) + "° lon");
+      text("fClock", " / " + stamp(fleet.summary.duration));
+      text(
+        "fHint",
+        picking
+          ? "Select a point on Earth or press Escape."
+          : atlas.flat()
+            ? "Tracks show ± half an orbit. Click a satellite."
+            : "Drag Earth or select a satellite. Orbital height is exaggerated.",
+      );
+      const pickLabel = picking ? "Cancel pick" : "+ Target";
+      if ($("fAdd").textContent !== pickLabel) text("fAdd", pickLabel);
+      $("fTracks").style.setProperty("--cursor", (100 * t) / fleet.summary.duration + "%");
+      const jobs = fleet.summary.requests;
+      const dest =
+        s.target >= 0
+          ? fleet.jobs[s.target].name
+          : s.station >= 0
+            ? (s.peer >= 0 ? fleet.craft[s.peer].name + " / " : "") + fleet.stations[s.station].name
+            : "No active link";
+      const status =
+        stats([
+          ["Charge", fmt(s.charge) + "%"],
+          ["Buffer", fmt(s.queue) + " MB"],
+          ["Delivered", f.completed + " / " + jobs],
+          ["Fleet data", fmt(f.delivered) + " MB"],
+        ]) +
+        '<div class="op-contact"><i class="op-dot" style="background:' +
+        (hues[s.mode] || "#aaa") +
+        '"></i>' +
+        safe(k.name + " · " + s.mode + " · " + dest) +
+        "</div>";
+      if ($("fNow").dataset.last !== status) {
+        $("fNow").innerHTML = status;
+        $("fNow").dataset.last = status;
+      }
+      let i = -1;
+      for (let j = 0; j < fleet.events.length && fleet.events[j].time_s <= t; j++)
+        if ($("fFilter").value === "All" || fleet.events[j].type === $("fFilter").value) i = j;
+      if (i !== highlight) {
+        const list = $("fEvents"),
+          el = list.querySelector('[data-event="' + i + '"]');
+        list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+        highlight = i;
+        if (el) {
+          el.setAttribute("aria-current", "true");
+          if (!list.matches(":hover")) list.scrollTop = el.offsetTop - list.clientHeight * 0.38;
+        } else list.scrollTop = 0;
+      }
+    }
+    function simulate(next, start = 0) {
+      const fresh = F.run(active, next);
+      fleet = fresh;
+      config = fleet.o;
+      focused = Math.min(focused, fleet.craft.length - 1);
+      picking = false;
+      const s = fleet.summary;
+      text(
+        "fNote",
+        s.satellites +
+          " spacecraft · " +
+          config.planes +
+          " planes · starts after " +
+          title +
+          " at T+" +
+          stamp(s.begin) +
+          ". Forecast at " +
+          config.hours +
+          " h — " +
+          s.completed +
+          "/" +
+          s.requests +
+          " targets delivered · " +
+          s.score +
+          "/" +
+          s.possible +
+          " points.",
+      );
+      $("fCraft").innerHTML = fleet.craft
+        .map((k) => opt(k.id, k.name + " · Plane " + (k.plane + 1)))
+        .join("");
+      $("fCraft").value = String(focused);
+      $("fPreset").value =
+        Object.keys(F.themes).find(
+          (name) => JSON.stringify(F.points(name)) === JSON.stringify(config.targets),
+        ) || "";
+      $("fMoment").disabled = !fleet.events.some((e) => ["Downlink", "Forward"].includes(e.type));
+      $("fCSV").disabled = !s.requests;
+      $("fLog").disabled = !fleet.events.length;
+      lanes();
+      log();
+      fTime.start(s.duration, start);
+      results(page);
+    }
+    function reason(j) {
+      if (j.delivered !== null) return "Delivered";
+      if (j.captured !== null) return "On board";
+      if (!j.opportunities) return "Outside footprint";
+      if (config.dayOnly && !j.litSlots) return "Dark passes";
+      if (!active.plan.payload) return "Camera off";
+      if (active.plan.storage < (active.plan.payload * F.step) / 8) return "File too large";
+      return "Busy, full or in reserve";
+    }
+    function results(which) {
+      page = which;
+      toggle("fPages", "page", page);
+      const s = fleet.summary;
+      let body = "";
+      if (page === "targets") {
+        body =
+          "<p>Forecast for the full run. Each image takes one 10 s slot. A target earns its priority points once the entire file reaches Earth. Select a time to inspect the transfer.</p>";
+        const jump = (t, i) => (t === null ? "—" : action("job", i + "-" + t, stamp(t)));
+        body += table(
+          "Target|Priority|Access|Captured|Received|Result|Edit",
+          fleet.jobs
+            .map((j) =>
+              tr(
+                action("locate", j.id, safe(j.name)),
+                j.priority,
+                j.opportunities * F.step + " s",
+                jump(j.captured, j.id),
+                jump(j.delivered, j.id),
+                reason(j),
+                action("edit", j.id, "Edit") + " " + action("remove", j.id, "Remove"),
+              ),
+            )
+            .join(""),
+        );
+        if (!s.requests) body += "<p>Add a target above or select a collection.</p>";
+      } else if (page === "network") {
+        body =
+          "<p>One receiver serves one transmission per slot. A contested slot has more than one eligible source. Relay data is part of the received total.</p>";
+        body += table(
+          "Station|Availability|Contact used|Received|Via relay|Contested",
+          fleet.stations
+            .map((v, j) =>
+              tr(
+                safe(v.name),
+                config.disabled.includes(j)
+                  ? "Offline"
+                  : j === config.outage
+                    ? stamp(config.start * 60) + " outage"
+                    : "Enabled",
+                v.seconds + " s",
+                fmt(v.received, 2) + " MB",
+                fmt(v.relayed, 2) + " MB",
+                v.conflicts + " slots",
+              ),
+            )
+            .join(""),
+        );
+      } else if (page === "ledger") {
+        const e = s.initial + s.generated - s.delivered - s.waiting;
+        body = stats([
+          ["Inherited", fmt(s.initial, 2) + " MB"],
+          ["New images", fmt(s.generated, 2) + " MB"],
+          ["Received", fmt(s.delivered, 2) + " MB"],
+          ["Remaining", fmt(s.waiting, 2) + " MB"],
+        ]);
+        body +=
+          "<p>Incoming + generated − delivered − remaining = " +
+          e.toExponential(2) +
+          " MB. K01 inherits the recorder balance and the lower final deputy charge. Other spacecraft start with empty recorders and the plan’s starting charge.</p>";
+        body += table(
+          "Spacecraft|Pictures|Sent|Remaining|Min. charge|Reserve mode",
+          fleet.resources
+            .map((v, i) =>
+              tr(
+                fleet.craft[i].name,
+                v.pictures,
+                fmt(v.sent) + " MB",
+                fmt(v.queue) + " MB",
+                fmt(v.min) + "%",
+                v.safeSeconds + " s",
+              ),
+            )
+            .join(""),
+        );
+      } else {
+        body =
+          "<p>Rerun with the same targets, time span and receiver outages. Each row changes only the named setting. Last receipt is the time of the last complete image, even if some targets remain unfinished.</p>";
+        const scenarios = [
+          ["Current", null],
+          ["Single craft", { planes: 1, perPlane: 1 }],
+          ["Direct only", { relay: false }],
+          ["Relay enabled", { relay: true }],
+          ["Highest elevation", { policy: "nearest" }],
+          ["Downlink first", { policy: "delivery" }],
+          ["Sunlit only", { dayOnly: true }],
+        ];
+        body += table(
+          "Strategy|Captured|Delivered|Last receipt|Points|Through relay|Min. charge",
+          scenarios
+            .map(([label, change]) => {
+              const q = change ? F.run(active, { ...config, ...change }, false).summary : s;
+              return tr(
+                label,
+                q.captured,
+                q.completed,
+                q.lastReceipt == null ? "—" : q.lastReceipt + " s",
+                q.score + " / " + q.possible,
+                fmt(q.relayed) + " MB",
+                fmt(q.minCharge) + "%",
+              );
+            })
+            .join(""),
+        );
+      }
+      $("fResults").innerHTML = body;
+    }
+    watch("fPages", "page", results);
+    watch("fResults", "job", (code) => {
+      const [id, t] = code.split("-").map(Number);
+      selectCraft(fleet.jobs[id].owner, true);
+      fTime.seek(t - F.step);
+      $("fCanvas").scrollIntoView({ block: "center" });
+    });
+    watch("fResults", "locate", (i) => {
+      const j = fleet.jobs[i];
+      mapMode("globe");
+      atlas.center(j.lat, j.lon);
+      fTime.paint();
+      $("fCanvas").scrollIntoView({ block: "center" });
+    });
+    watch("fResults", "edit", (i) => edit(+i));
+    watch("fResults", "remove", (i) =>
+      simulate({ ...config, targets: config.targets.filter((_, j) => j !== +i) }),
+    );
+    $("fPreset").innerHTML =
+      '<option value="" disabled>Custom targets</option>' +
+      Object.keys(F.themes)
+        .map((s) => opt(s, s))
+        .join("");
+    $("fPreset").onchange = (e) => simulate({ ...config, targets: F.points(e.target.value) });
+    function edit(index) {
+      if (index < 0 && config.targets.length >= 24) {
+        text("fNote", "Remove a target before adding another. The limit is 24.");
+        return;
+      }
+      fTime.pause();
+      editing = index;
+      text("fEditing", index < 0 ? "Add observation target" : "Edit observation target");
+      text("fLocError", "");
+      const q = fleet.craft[focused].path.sample(fleet.summary.begin + fTime.now());
+      const j = config.targets[index] || {
+        name: "Site " + (config.targets.length + 1),
+        lat: fmt(q.lat, 4),
+        lon: fmt(q.lon, 4),
+        priority: 3,
+      };
+      for (const key of ["name", "lat", "lon", "priority"])
+        $("fTarget").elements.namedItem(key).value = j[key];
+      $("fLocation").showModal();
+    }
+    on("fAdd", () => {
+      if (picking) {
+        picking = false;
+        fTime.paint();
+      } else edit(-1);
+    });
+    on("fPick", () => {
+      $("fLocation").close();
+      picking = true;
+      fTime.paint();
+      $("fCanvas").scrollIntoView({ block: "center" });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && picking) {
+        picking = false;
+        fTime.paint();
+      }
+    });
+    $("fTarget").onsubmit = (e) => {
+      e.preventDefault();
+      const fields = new FormData(e.currentTarget),
+        targets = config.targets.slice();
+      targets[editing < 0 ? targets.length : editing] = {
+        name: fields.get("name").trim(),
+        lat: +fields.get("lat"),
+        lon: +fields.get("lon"),
+        priority: +fields.get("priority"),
+      };
+      try {
+        simulate({ ...config, targets });
+        $("fLocation").close();
+      } catch (e) {
+        text("fLocError", e.message);
+      }
+    };
+    function populate(o) {
+      text("fError", "");
+      text(
+        "fSeed",
+        active.plan.altitude +
+          " km · " +
+          active.plan.inclination +
+          "° inclination · " +
+          active.plan.radio +
+          " Mb/s peak · " +
+          active.plan.storage +
+          " MB per recorder",
+      );
+      const fields = $("fSetup").elements;
+      fields.outage.innerHTML = opt(-1, "No outage") + fleet.stations.map((s, i) => opt(i, s.name)).join("");
+      for (const key of ["planes", "perPlane", "hours", "angle", "policy", "outage", "start", "length"])
+        fields.namedItem(key).value = o[key];
+      fields.dayOnly.value = Number(o.dayOnly);
+      fields.relay.checked = o.relay;
+      $("fSites").innerHTML = fleet.stations
+        .map(
+          (s, i) =>
+            '<label><input type="checkbox" value="' +
+            i +
+            '" ' +
+            (o.disabled.includes(i) ? "" : "checked") +
+            ">" +
+            safe(s.name) +
+            "</label>",
+        )
+        .join("");
+    }
+    on("fConfigure", () => {
+      fTime.pause();
+      populate(config);
+      $("fConfig").showModal();
+    });
+    on("fDefaults", () => populate(F.defaults()));
+    $("fSetup").onsubmit = (e) => {
+      e.preventDefault();
+      const fields = e.currentTarget.elements,
+        patch = { ...config };
+      for (const key of ["planes", "perPlane", "hours", "angle", "outage", "start", "length"])
+        patch[key] = +fields.namedItem(key).value;
+      patch.policy = fields.policy.value;
+      patch.dayOnly = !!Number(fields.dayOnly.value);
+      patch.relay = fields.relay.checked;
+      patch.disabled = [...$("fSites").querySelectorAll("input:not(:checked)")].map((el) => +el.value);
+      try {
+        simulate(patch);
+        $("fConfig").close();
+      } catch (e) {
+        text("fError", e.message);
+      }
+    };
+    on("fCSV", () => csv("targets", F.rows(fleet)));
+    on("fLog", () => csv("events", fleet.events));
+    on("fSave", () => download("Tandem-fleet.json", F.encode(fleet), "application/json"));
+    on("fOpen", () => {
+      fTime.pause();
+      $("fFile").click();
+    });
+    $("fFile").onchange = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        if (file.size > 65536) throw Error("Fleet files must be under 64 KB.");
+        const item = F.decode(await file.text());
+        load(item.plan, "Imported fleet", 0);
+        config = item.config;
+        switchTo("fleet");
+      } catch (e) {
+        text("fNote", "Could not open fleet. " + e.message);
+      }
+    };
+    new ResizeObserver(() => {
+      if (current === "fleet" && fleet) fTime.paint();
+    }).observe($("fCanvas"));
+    let base,
+      alternate,
+      cases = [],
+      choice,
+      views,
+      job = null,
+      pairs = [],
+      reference,
+      example = false;
+    const rTime = timeline("r", paintPair);
+    function renderPair(sim, view, panel, t) {
+      const end = sim.summary.duration,
+        at = Math.min(t, end),
+        idx = Math.floor(at);
+      view.paint(sim, idx, at - idx);
+      const f = sim.history[idx];
+      const status = f.craft
+        .map(
+          (v, i) =>
+            '<span><b class="' +
+            (i ? "amber" : "ice") +
+            '">' +
+            T.vehicles[i] +
+            "</b> " +
+            safe(v.mode) +
+            " · " +
+            (v.portRange < 1 ? fmt(1000 * v.portRange, 1) + " mm" : fmt(v.portRange, 2) + " m") +
+            "</span>",
+        )
+        .join("");
+      $(panel).innerHTML = status + (t > end ? "<small>Held at " + clock(end) + "</small>" : "");
+    }
+    function paintPair(t) {
+      if (!views || !base || !alternate || current !== "recovery") return;
+      renderPair(base, views[0], "rInfoA", t);
+      renderPair(alternate, views[1], "rInfoB", t);
+    }
+    function clearPairs() {
+      job = null;
+      pairs = [];
+      $("rCSV").disabled = true;
+      $("rN").disabled = false;
+      text("rRun", "Run pairs");
+      text(
+        "rPairs",
+        "Replay the two plans on matched seeds, excluding the seed used to choose the alternative. Count gains and regressions separately.",
+      );
+      text("rSeeds", "");
+    }
+    function listCases() {
+      const filter = $("rFilter").value;
+      const shown = cases
+        .map((v, i) =>
+          filter && filter !== v.kind
+            ? ""
+            : tr(
+                action("case", i, safe(v.label), choice === v),
+                v.kind,
+                v.summary.recovered + "/2",
+                v.passes + "/8",
+                fmt(v.summary.totalDv, 3),
+              ),
+        )
+        .join("");
+      $("rOptions").innerHTML = shown
+        ? table("Try|Class|Locks|Checks|Δv (m/s)", shown)
+        : "<p>No matching intervention. Try a manual reset below.</p>";
+    }
+    const explanation = () => {
+      const a = base.summary,
+        issue = a.craft.find((v) => v.reason),
+        w = base.events.find((e) => e.kind === "warn");
+      const note = issue
+        ? issue.name + " · " + issue.reason + (issue.attempt?.reason ? " (" + issue.attempt.reason + ")" : "")
+        : a.success
+          ? "Flight objectives met. Compare engineering margins."
+          : "Stereo time is below the required duration.";
+      return (
+        (example ? "Sandbox example · " : "Active flight · ") +
+        reference +
+        " — " +
+        note +
+        (w ? " · First warning at " + clock(w.t) + "." : "")
+      );
+    };
+    function choose(item, keepValidation = false) {
+      if (!item) return;
+      if (!keepValidation) {
+        choice = item;
+        clearPairs();
+        listCases();
+      }
+      alternate = T.simulate(item.plan);
+      const a = base.summary,
+        b = alternate.summary;
+      text("rBase", reference + " · " + a.recovered + "/2");
+      text("rAlt", choice.label + " · " + b.recovered + "/2");
+      text("rNote", explanation());
+      const x = Network.analyze(base).summary,
+        y = item.network;
+      const values = [
+        ["Mission", a.success ? "Pass" : "Miss", b.success ? "Pass" : "Miss"],
+        ["Latches", a.recovered, b.recovered],
+        ["Stereo (s)", a.science, b.science],
+        ["Finish", clock(a.duration), clock(b.duration)],
+        ["Total Δv (m/s)", fmt(a.totalDv, 3), fmt(b.totalDv, 3)],
+        ["Min. charge", fmt(a.minCharge) + "%", fmt(b.minCharge) + "%"],
+        ["Delivered (MB)", fmt(x.delivered), fmt(y.delivered)],
+        ["Dropped (MB)", fmt(x.dropped), fmt(y.dropped)],
+      ];
+      $("rDelta").innerHTML = table("Measure|Reference|Alternative", values.map((v) => tr(...v)).join(""));
+      const misses = item.checks.filter((r) => !r[1]).map((r) => r[0]);
+      $("rChanges").innerHTML =
+        '<p class="ops-kicker">CHANGES</p>' +
+        choice.edits.map((x) => "<p>" + safe(x) + "</p>").join("") +
+        '<p class="' +
+        (misses.length ? "amber" : "good") +
+        '">' +
+        (misses.length ? "Check · " + misses.join(" / ") : "All eight engineering checks pass") +
+        "</p>";
+      const fail = base.events.find((e) => e.kind === "bad"),
+        warn = base.events.find((e) => e.kind === "warn");
+      $("rFault").disabled = !warn && !fail;
+      let t = fail?.t ?? Math.min(a.duration, b.duration);
+      if (fail?.t > Math.max(...b.craft.map((v) => v.finish || 0))) t = Math.min(t, b.duration + 1);
+      rTime.start(Math.max(a.duration, b.duration), Math.max(0, t));
+    }
+    function screen() {
+      const key = $("rCase").value;
+      example = !!key;
+      reference = key || title;
+      base = example ? T.simulate(T.presets[key]) : active;
+      if (!views)
+        views = ["rA", "rB"].map((k) =>
+          Scene.create($(k), { ...Cinema.settings, clean: true, scope: false, grid: false }),
+        );
+      views.forEach((v) => v.control("home"));
+      $("rCamera").value = "home";
+      const first = base.events.find((e) => e.kind === "warn" && T.vehicles.includes(e.who));
+      $("rWhich").value = first?.who === "Aster" ? "0" : "1";
+      $("rAt").value = Math.min(3600, (first?.t ?? T.geometry(base.plan, 1).capture) + 5);
+      $("rFilter").value = "";
+      cases = R.search(base);
+      choose(cases[0]);
+    }
+    $("rCase").onchange = screen;
+    $("rFilter").onchange = () => {
+      const f = $("rFilter").value,
+        first = cases.find((v) => !f || v.kind === f);
+      if (first) choose(first);
+      else listCases();
+    };
+    watch("rOptions", "case", (i) => choose(cases[+i]));
+    on("rApply", () => {
+      const t = Math.floor(Math.min(rTime.now(), alternate.summary.duration));
+      load(alternate.plan, "Recovery plan", t);
+    });
+    on("rDownload", () =>
+      download("Tandem-alternative.json", X.serialize(alternate.plan), "application/json"),
+    );
+    on("rFault", () =>
+      rTime.seek(Math.max(0, (base.events.find((e) => ["warn", "bad"].includes(e.kind))?.t || 0) - 2)),
+    );
+    on("rReturn", () => {
+      const at = [base, alternate].flatMap((s) =>
+        s.events.filter((e) => e.text === "Approach").map((e) => e.t),
+      );
+      rTime.seek(
+        at.length
+          ? Math.max(0, Math.min(...at) - 3)
+          : Math.max(0, Math.min(base.summary.duration, alternate.summary.duration) - 60),
+      );
+    });
+    $("rCamera").onchange = (e) => views.forEach((v) => v.control(e.target.value));
+    $("rReset").onsubmit = (e) => {
+      e.preventDefault();
+      try {
+        const c = R.manual(base, +$("rWhich").value, +$("rAt").value);
+        cases = [c, ...cases.filter((x) => x.label !== c.label)];
+        $("rFilter").value = "";
+        choose(c);
+      } catch (e) {
+        text("rNote", e.message);
+      }
+    };
+    function pairReport() {
+      const a = R.summarize(pairs);
+      const pct = (v) => fmt(v * 100) + "%",
+        interval = (v) => pct(v.rate) + " (" + pct(v.lower) + " – " + pct(v.upper) + ")";
+      $("rPairs").innerHTML =
+        stats([
+          ["Gains", a.wins],
+          ["Losses", a.losses],
+          ["Unchanged", a.unchanged],
+          ["Success Δ", fmt(a.delta * 100) + " pp"],
+        ]) +
+        "<p>Reference " +
+        interval(a.before) +
+        " · Alternative " +
+        interval(a.after) +
+        ". Separate 95% Wilson intervals describe each success fraction. They do not measure uncertainty in the paired difference.</p>";
+      $("rSeeds").innerHTML =
+        '<p class="op-caption">Select a trial to replay both sides. Green indicates a gain, orange a loss and grey an unchanged outcome. The main flight remains untouched.</p><div class="op-buttons">' +
+        pairs
+          .map(
+            ({ before: a, after: b }, i) =>
+              '<button class="' +
+              (a.success === b.success ? "" : b.success ? "good" : "amber") +
+              '" data-pair="' +
+              i +
+              '">' +
+              (i + 1) +
+              (a.success === b.success ? " =" : b.success ? " +" : " −") +
+              "</button>",
+          )
+          .join("") +
+        "</div>";
+      $("rCSV").disabled = false;
+    }
+    let screened;
+    watch("rSeeds", "pair", (index) => {
+      const seed = pairs[+index].before.seed;
+      base = T.simulate({ ...screened[0], seed });
+      alternate = T.simulate({ ...screened[1], seed });
+      const p = R.evaluate(base, { label: choice.label, kind: choice.kind, plan: alternate.plan });
+      choose(p, true);
+      for (const b of $("rSeeds").querySelectorAll("button"))
+        b.setAttribute("aria-pressed", String(b.dataset.pair === index));
+      text(
+        "rNote",
+        "Trial " +
+          (+index + 1) +
+          " · seed " +
+          seed +
+          " · paired replay. The intervention table uses the original seed. Select a row to return to screening.",
+      );
+      $("rSplit").scrollIntoView({ block: "center" });
+    });
+    const revertScreen = () => {
+      if (base.plan.seed !== cases[0].plan.seed) {
+        base = T.simulate({ ...base.plan, seed: cases[0].plan.seed });
+        choose(choice);
+      }
+    };
+    $("rOptions").addEventListener(
+      "click",
+      (e) => {
+        if (e.target.closest("[data-case]")) revertScreen();
+      },
+      true,
+    );
+    $("rFilter").addEventListener("change", revertScreen, true);
+    $("rReset").addEventListener("submit", revertScreen, true);
+    on("rRun", () => {
+      if (job) {
+        clearPairs();
+        text("rPairs", "Run cancelled. No partial result retained.");
+        return;
+      }
+      revertScreen();
+      rTime.pause();
+      clearPairs();
+      screened = [base.plan, alternate.plan];
+      const n = +$("rN").value,
+        token = (job = {});
+      text("rRun", "Cancel");
+      $("rN").disabled = true;
+      function step() {
+        if (job !== token) return;
+        try {
+          pairs.push(R.pair(...screened, pairs.length + 1));
+          text("rPairs", "Testing matched flights · " + pairs.length + " of " + n);
+          if (pairs.length < n) {
+            setTimeout(step, 0);
+            return;
+          }
+          job = null;
+          $("rN").disabled = false;
+          text("rRun", "Run pairs");
+          pairReport();
+        } catch (e) {
+          clearPairs();
+          text("rPairs", e.message);
+        }
+      }
+      step();
+    });
+    on("rCSV", () => csv("pairs", R.rows(pairs)));
+    on("rJson", () =>
+      json("recovery", {
+        reference: Trades.brief(base),
+        alternative: Trades.brief(alternate),
+        changes: choice.edits,
+        validation:
+          !job && pairs.length ? { screened, summary: R.summarize(pairs), pairs: R.rows(pairs) } : null,
+      }),
+    );
+    let audit;
+    function verify() {
+      const v = (audit = Verification.audit(active)),
+        p = active.plan,
+        o = active.orbital;
+      const pass = v.checks.filter((c) => c.pass === true).length,
+        applied = v.checks.filter((c) => c.pass !== null).length;
+      text(
+        "mSummary",
+        title +
+          " · seed " +
+          v.seed +
+          " · " +
+          pass +
+          "/" +
+          applied +
+          " applicable checks passed over " +
+          v.samples +
+          " timestamps and " +
+          v.steps +
+          " integrated vehicle steps. Mission outcome: " +
+          (active.summary.success ? "success" : "miss") +
+          ".",
+      );
+      $("mChecks").innerHTML =
+        table(
+          "Check|Maximum error|Tolerance|Status",
+          v.checks
+            .map((c) =>
+              tr(
+                c.time_s == null ? c.name : action("audit", c.time_s, c.name),
+                c.value === null ? "—" : (c.value === 0 ? "0" : c.value.toExponential(2)) + " " + c.unit,
+                c.limit ? c.limit.toExponential() : "0",
+                c.pass === null
+                  ? "N/A"
+                  : c.pass
+                    ? '<span class="good">Pass</span>'
+                    : '<span class="amber">Check</span>',
+              ),
+            )
+            .join(""),
+        ) +
+        '<p class="op-caption">Select a linked check to inspect its worst sample. Numerical tolerances are regression limits. Mission requirements are evaluated separately in Review.</p>';
+      const dots = v.series.map((s, i) => [
+        75 + 65 * i,
+        Math.min(126, 12 - 23 * Math.log10(s.error_m / v.series[0].error_m)),
+      ]);
+      $("mSeries").innerHTML =
+        '<svg class="op-chart" role="img" aria-label="Decreasing position error on a logarithmic scale as the integration step halves" viewBox="0 0 370 158">' +
+        dots
+          .map(
+            ([x, y], i) =>
+              '<path d="M65 ' +
+              y +
+              'H353" stroke="#263e55"/><text x="2" y="' +
+              (y + 3) +
+              '">' +
+              v.series[i].error_m.toExponential(1) +
+              '</text><text x="' +
+              x +
+              '" y="149" text-anchor="middle">' +
+              v.series[i].step_s +
+              " s</text>",
+          )
+          .join("") +
+        '<polyline stroke="#7de2ff" stroke-width="2" fill="none" points="' +
+        dots.map((x) => x.join(",")).join(" ") +
+        '"/>' +
+        dots.map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#7de2ff"/>').join("") +
+        "</svg>" +
+        table(
+          "Step (s)|Position error (m)|Order",
+          v.series.map((r) => tr(r.step_s, r.error_m.toExponential(3), fmt(r.order, 3))).join(""),
+        ) +
+        '<p class="op-caption">Vertical axis shows position error in metres on a log scale. Halving the step should reduce fourth-order integration error by roughly 16×. Order = log₂(previous error / current error).</p>';
+      const gravity = v.gravity,
+        end = Math.max(1, ...gravity.map((g) => g.end_s)),
+        height = Math.max(1e-6, ...gravity.map((g) => g.peak_mm));
+      const x = (t) => 86 + (655 * t) / end,
+        y = (d) => 164 - (148 * d) / height;
+      const chart =
+        '<svg class="gravity-chart" viewBox="0 0 780 202" role="img" aria-label="Position difference in millimetres versus seconds for Aster and Nova">' +
+        Array.from({ length: 5 }, (_, k) => {
+          const val = (k * height) / 4,
+            t = Math.round((k * end) / 4);
+          return (
+            '<path stroke="#263e55" d="M86 ' +
+            y(val) +
+            "H741 M" +
+            x(t) +
+            ' 16V164"/><text x="78" y="' +
+            (y(val) + 4) +
+            '" text-anchor="end">' +
+            val.toPrecision(3) +
+            '</text><text x="' +
+            x(t) +
+            '" y="187" text-anchor="middle">' +
+            t +
+            " s</text>"
+          );
+        }).join("") +
+        gravity
+          .map(
+            (g, i) =>
+              '<polyline stroke="' +
+              (i ? "#ffab63" : "#7de2ff") +
+              '" fill="none" stroke-width="2" points="' +
+              g.samples_mm.map((d, t) => fmt(x(t), 2) + "," + fmt(y(d), 2)).join(" ") +
+              '"/>',
+          )
+          .join("") +
+        "</svg>";
+      $("mPhysics").innerHTML =
+        '<div class="physics-grid"><div><small>Position difference (mm) · elapsed time (s)</small>' +
+        chart +
+        "</div><div>" +
+        table(
+          "Vehicle|Peak (mm)|RMS (mm)|At",
+          gravity
+            .map((g, i) =>
+              tr(
+                '<span class="' + (i ? "amber" : "ice") + '">' + g.vehicle + "</span>",
+                fmt(g.peak_mm, 4),
+                fmt(g.rms_mm, 4),
+                action("peak", g.peak_s, clock(g.peak_s)),
+              ),
+            )
+            .join(""),
+        ) +
+        "<p>Each deputy is integrated in an inertial frame under point-mass gravity with 0.5 s RK4 steps, using the original rotating thrust commands. The curves stop before the latch reset or at the end of controlled flight.</p></div></div>" +
+        "<p>These differences include model truncation, integration and roundoff. They describe an open-loop replay, not the expected navigation accuracy of a real satellite. Select a peak time to inspect the flight.</p>";
+      const cards = [
+        [
+          "Relative motion",
+          "n = √(μ / r³) · P = 2π / n",
+          "At " +
+            p.altitude +
+            " km, n = " +
+            o.n.toFixed(8) +
+            " rad/s and P = " +
+            fmt(o.period, 2) +
+            " s. x is outward, y along track and z normal to the orbital plane. The model linearizes relative motion around a circular reference orbit. It excludes drag and oblateness.",
+        ],
+        [
+          "Independent integration",
+          "x″ = 3n²x + 2ny′ + aₓ · y″ = −2nx′ + aᵧ · z″ = −n²z + a𝓏",
+          "We integrate each one-second interval with classical fourth-order Runge–Kutta (RK4) using the recorded acceleration. Accepted latches and terminal holds use discrete state changes and are excluded from the position comparison. The separate refinement study starts at (30, −15, 6) m with velocity (0, 0.03, 0.005) m/s and acceleration (2, −1, 1) × 10⁻⁵ m/s².",
+        ],
+        [
+          "Capture and propulsion",
+          "Δv = Σ ‖a‖ Δt",
+          "The active model requires range ≤ 50 mm, speed ≤ 25 mm/s, angle ≤ " +
+            p.alignment +
+            "°, angular rate ≤ " +
+            p.turn +
+            "°/s and an available latch for " +
+            p.settle +
+            " s. The audit uses pre-latch readings. The enlarged meshes are illustrative. Docking does not model contact forces.",
+        ],
+        [
+          "Energy and science",
+          "ΔSOC = 100 (Psolar − Pload) Δt / (3600 C)",
+          "C = " +
+            p.capacity +
+            " Wh. Charge is clipped to 0–100%. Science accrues when both deputies survey with tracking errors under 0.5 m and separation within 1 m of the baseline. Flight success requires both latches and at least 90% of the requested dwell.",
+        ],
+        [
+          "Thermal balance",
+          "ΔT = (0.71 Pload + 0.9 Psolar − 0.18 (T + 7)) Δt / 265",
+          "This lumped model has an effective heat capacity of 265 J/K and a linear 0.18 W/K loss coefficient. The current thermal limit is " +
+            p.hot +
+            " °C. Heating and battery updates stop in terminal states.",
+        ],
+        [
+          "Ground links",
+          "Dgenerated = Dreceived + Dstored + Dlost",
+          "Recorder capacity is " +
+            p.storage +
+            " MB. Rates are in megabits per second. Divide by eight for decimal MB/s. Above the " +
+            p.mask +
+            "° mask, rate = " +
+            p.radio +
+            " × (0.18 + 0.82 sin elevation). The station network and radio law are illustrative.",
+        ],
+        [
+          "Fleet tasking",
+          "ψ = acos(R cos ε / r) − ε",
+          "A target is visible when its central angle is at most ψ for elevation floor ε. The scheduler samples 10 s slots at their midpoints and assigns one activity per spacecraft. Priority is a planning preference, not a guaranteed optimum. The globe exaggerates altitude. No terrain, weather or physical close-approach screening is modeled.",
+        ],
+        [
+          "Matched experiments",
+          "seedᵢ = 1 + ((seed₀ − 1 + 7919 i) mod 999999)",
+          "Both alternatives use identical seed sequences beginning at i = 1. The screening seed is excluded. Success Δ is (gains − losses) / pairs. A small sample cannot establish reliability beyond these assumed error distributions.",
+        ],
+        [
+          "Reproducibility",
+          "Plan → commands → trajectory → residuals",
+          "Evidence JSON includes the plan, engineering checks, recorded events, numerical errors and refinement series. Recreate the active flight from Save plan. These checks cover implementation consistency. Real spacecraft performance requires independent flight data.",
+        ],
+      ];
+      $("mText").innerHTML =
+        '<div class="op-methods">' +
+        cards
+          .map(([a, b, c]) => "<div><h3>" + a + "</h3><code>" + b + "</code><p>" + c + "</p></div>")
+          .join("") +
+        "</div>";
+    }
+    watch("mPhysics", "peak", (v) => inspect(+v));
+    on("mGravity", () => {
+      const [a, b] = audit.gravity;
+      csv(
+        "gravity",
+        Array.from({ length: 1 + Math.max(a.end_s, b.end_s) }, (_, i) => ({
+          time_s: i,
+          aster_mm: a.samples_mm[i] ?? "",
+          nova_mm: b.samples_mm[i] ?? "",
+        })),
+      );
+    });
+    watch("mChecks", "audit", (v) => inspect(+v));
+    on("mAgain", verify);
+    on("mCSV", () => csv("checks", audit.checks));
+    on("mSave", () => json("evidence", { flight: Trades.brief(active), verification: audit }));
+    function bind(sim, name) {
+      clearPairs();
+      const sameNetwork =
+        active && ["network", "latitude", "longitude"].every((k) => active.plan[k] === sim.plan[k]);
+      if (!sameNetwork) config = { ...config, disabled: [], outage: -1 };
+      active = sim;
+      title = name;
+      fleet = null;
+      choice = null;
+      base = null;
+      alternate = null;
+      audit = null;
+
+      $("rCase").innerHTML =
+        opt("", "Active · " + name) +
+        Object.keys(T.presets)
+          .map((k) => opt(k, k))
+          .join("");
+      $("rCase").value = sim.summary.success && name === "Stereo survey" ? "Jammed collar" : "";
+    }
+    function tab(id) {
+      fTime.pause();
+      rTime.pause();
+      picking = false;
+      if (job) clearPairs();
+      current = id;
+      if (id === "fleet") {
+        if (fleet) fTime.paint();
+        else simulate(config);
+      }
+      if (id === "recovery") {
+        if (base) rTime.paint();
+        else screen();
+      }
+      if (id === "methods") verify();
+    }
+    return { bind, tab };
+  }
+  return { create };
+})();
+</script>
+    <script>
+"use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
   const all = (s) => [...document.querySelectorAll(s)];
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    fleet: "M10 3h4v4h-4zM2 16h4v4H2zM18 16h4v4h-4zM5 14l4-6m6 0 4 6M8 18h8",
+    compare: "M4 5h6v14H4zM14 5h6v14h-6z",
+    book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
     pilot: "M12 2v6m0 8v6M2 12h6m8 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
     globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20",
     pulse: "M4 4h16v16H4zM4 12h4l2-5 4 10 2-5h4",
@@ -7300,13 +10798,7 @@ const Studio = (() => {
   const who = (name) => (name === "Aster" ? "ice" : name === "Nova" ? "amber" : "muted");
   const clock = (t) => [Math.floor(t / 60), t % 60].map((n) => String(n).padStart(2, "0")).join(":");
   const metric = (name, v, u = "") =>
-    '<div class="metric"><span>' +
-    name +
-    "</span><strong>" +
-    v +
-    "</strong><small>" +
-    u +
-    "</small></div>";
+    '<div class="metric"><span>' + name + "</span><strong>" + v + "</strong><small>" + u + "</small></div>";
   const unit = (v, n, u) => v.toFixed(n) + " " + u;
   const option = (v, name) => '<option value="' + v + '">' + name + "</option>";
   const note = (message) => {
@@ -7334,6 +10826,7 @@ const Studio = (() => {
       else el.removeAttribute("aria-current");
     }
     studio.tab(tab);
+    operations.tab(tab);
     if (tab === "deck") render(t);
     if (tab === "review") plot();
     window.scrollTo(0, 0);
@@ -7368,8 +10861,7 @@ const Studio = (() => {
         for (let i = 0; i <= history.length; i++) {
           const mode = history[i]?.craft[id].mode;
           if (mode === prev) continue;
-          if (prev)
-            seg += '<i style="flex:' + (i - start) + ";background:" + phaseColors[prev] + '"></i>';
+          if (prev) seg += '<i style="flex:' + (i - start) + ";background:" + phaseColors[prev] + '"></i>';
           if (mode) seen.add(mode);
           prev = mode;
           start = i;
@@ -7597,11 +11089,9 @@ const Studio = (() => {
     none: "Position noise changes each second. Calibration error and thrust gain stay fixed through each trial.",
     dropout:
       "Nova holds for 30 seconds, starting 15 seconds before the approach gate. Its local clock pauses.",
-    offset:
-      "At the approach gate Nova develops a 120 mm radial camera bias. Capture uses its true position.",
+    offset: "At the approach gate Nova develops a 120 mm radial camera bias. Capture uses its true position.",
     weak: "When Aster starts its return, its thrust falls to 12% of the realized value.",
-    shade:
-      "The solar arrays provide no power for either deputy, even during sunlit portions of the orbit.",
+    shade: "The solar arrays provide no power for either deputy, even during sunlit portions of the orbit.",
   };
   $("groups").innerHTML = specs
     .map(
@@ -8056,6 +11546,7 @@ const Studio = (() => {
     Cinema.mission(sim);
     $("camera").value = "home";
     studio.bind(sim, name);
+    operations.bind(sim, name);
     populate();
     lanes();
     report();
@@ -8081,6 +11572,7 @@ const Studio = (() => {
     option,
     now: () => t,
   });
+  const operations = Operations.create({ load, switchTo, inspect, download, clock });
   Cinema.connect({
     scene,
     practice: studio.practiceCamera,

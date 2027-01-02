@@ -3,11 +3,11 @@
 [![Verify Tandem](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-73dcbc)](LICENSE)
 
-**Plan a stereo survey, fly the last two metres yourself and recover two satellites on opposite sides of a carrier.**
+**Fly a two-satellite docking mission. Test a recovery command. Find out when the last image from a six-satellite survey reaches Earth.**
 
 Kestrel, a simulated 8U carrier, releases two 2U satellites called Aster and Nova. Fly them to opposite viewpoints in low Earth orbit, collect simultaneous observations and bring each back to its own port. Rehearse a jammed latch, recover a drifting spacecraft or work out how much data will reach Earth before the flight ends. Tandem runs offline, in a browser or from a command line.
 
-[**Open the standalone file on GitHub**](Tandem.html) · [Mission exercises](docs/operations.md) · [Model and assumptions](docs/model.md) · [Reproduction guide](docs/experiments.md)
+[**Download Tandem.html**](https://github.com/koushivm/tandem-cubesat-studio/raw/refs/heads/main/Tandem.html) · [Mission exercises](docs/operations.md) · [Model](docs/model.md) · [Experiments](docs/experiments.md) · [Research guide](docs/research.md) · [Contribute](CONTRIBUTING.md)
 
 ![Accelerated docking replay with Earth passing from daylight to night below both ports](docs/orbital-docking.gif)
 
@@ -22,6 +22,20 @@ Press **Replay docking** on the [flight deck](docs/flight-deck.png). Watch the g
 5. Choose **Stereo survey → Stress test → Calibration sweep**. Run 100 trials per setting, select the 7 mm row and filter to **Misses only**. Replay trial 85. Its failure has a different cause.
 
 The app runs entirely on your machine. No API keys, accounts, build step or external assets are needed. Use **Save plan** to keep an experiment before closing the tab.
+
+## Run a study
+
+**Can a relay get the last image home sooner?** Open **Fleet → Compare** on the default flight. Select **Map** to see the ground tracks, or follow one satellite through each contact. Use **Targets** to check when a specific image was collected and delivered. **Ledger** shows how much data remains on board.
+
+![Accelerated playback of a six-satellite coastal campaign on the interactive globe](docs/fleet-replay.gif)
+
+In the six-hour [Coastal watch](docs/coastal-watch.json) experiment, direct links and relays both deliver 12 images. Allowing a relay moves the final delivery from 13,090 to 12,640 seconds. Disable every receiver and all 90 MB stay in orbit. Try your own coordinates and exchange the experiment with **Save fleet** and **Open fleet**. A fleet file includes its starting mission.
+
+**Can you rescue a flight without changing the hardware?** In **Recovery**, select **Jammed collar**, try a reset on Nova at 710 seconds and press **Simulate**. Scrub the two flights together, then use **Run pairs** to see whether the improvement persists on new seeds. The sandbox leaves your original flight alone until you choose **Use on flight deck**.
+
+**How do you know the numbers make sense?** Open **Research notebook** from the flight deck or the book icon. Inspect the largest residuals, compare two gravity models and download the records behind the plots. An aborted mission can pass every applicable arithmetic check.
+
+[Globe](docs/fleet.png) · [Global map](docs/world-map.png) · [Matched replays](docs/recovery.png) · [Numerical checks](docs/notebook.png) · [Equations and worked examples](docs/research.md)
 
 ## Watch both ports latch
 
@@ -52,13 +66,16 @@ In **Biased camera**, the controller steers toward a false center. The simulated
 
 In **Stereo survey**, trial 85 reaches the port plane limit *before* its planned capture. Replay seed `665238` to see the retreat at 11:39. Even a small static bias can interact with transient tracking errors.
 
-## Explore the new workspaces
+## Explore the workspaces
 
 | Workspace | What to try |
 | --- | --- |
 | Flight deck | Scrub both return paths, branch the mission with a command and follow either deputy through capture. |
 | Mission plan | Change any of 37 numeric inputs, select a preset fault and rerun the current timeline. Import current or older mission plans. |
 | Docking | Fly with keyboard or touch controls, switch to assisted flight, inspect a top view and download the 10 Hz training trace. |
+| Fleet | Schedule up to 12 satellites and 24 targets over 1–24 hours. Try outages, sunlight limits and one-hop relays. |
+| Recovery | Rank interventions, inspect before-and-after telemetry and replay gains or losses on matched seeds. |
+| Research notebook | Check 15 numerical criteria, inspect convergence and compare against an inertial gravity replay. |
 | Ground | Rotate the globe or follow the flat map. Check elevation, handovers and actual data delivery. Jump to any forecast peak up to 24 hours ahead. |
 | Systems | Scrub nine channels, read thermal and battery margins, filter the flight recorder and export selected samples. |
 | Design lab | Compare a saved reference to the active run. Explore two variables with up to 49 designs and 25 trials each. |
@@ -110,10 +127,16 @@ node cli.js --preset "Jammed collar" --command 710:1:restore --view report
 node cli.js --view link --csv ground.csv
 node cli.js --view passes --hours 24 --csv contacts.csv
 node cli.js --grid span,bias,5 --runs 10 --csv designs.csv
+node cli.js --view verify --csv residuals.csv
+node cli.js --view fleet --fleet-file docs/coastal-watch.json --csv targets.csv
+node cli.js --view recovery --preset "Jammed collar" --pairs 25 --csv pairs.csv
+node study.js > study-output.json
 node cli.js --help
 ```
 
 A single run writes a JSON summary to standard output. With `--runs`, the summary describes the batch. CSV and saved plans use new paths to prevent overwriting prior results.
+
+The recovery command tests the top-ranked intervention. The [replication script](study.js) instead fixes the reset time at 710 seconds and also runs five fleet experiments and the audit for every preset. See the [research guide](docs/research.md) for expected outputs and limitations.
 
 ## Develop and verify
 
@@ -127,12 +150,13 @@ Keep the name **Tandem** and the download filenames `Tandem.html` and `Tandem.zi
 
 The build creates `dist/Tandem.html`. After changing the source, copy the rebuilt file to `Tandem.html` in the repository root. CI runs the numerical and command-line tests on both Node versions and checks the bundled application byte for byte against a fresh build.
 
-The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run all three scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline at eight viewport widths.
+The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run all four scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline. The operations suite checks eleven viewport widths from 320 to 1650 pixels.
 
 ```sh
 python tests/browser_smoke.py
 python tests/studio_smoke.py
 python tests/cinema_smoke.py
+python tests/operations_smoke.py
 ```
 
 | Module | Responsibility |
@@ -150,6 +174,10 @@ python tests/cinema_smoke.py
 | [Trades](src/trades.js) | Scenario checks, reports, paired design grids and non-dominated candidates |
 | [Challenges](src/challenges.js) | Guided exercises, allowed edits and objective checks |
 | [Studio](src/studio.js) and [instruments](src/instruments.js) | Operator controls, exercise history, globe, reticle and interactive comparisons |
+| [Fleet](src/fleet.js) and [atlas](src/atlas.js) | Orbit phasing, target admission, power, radio scheduling and interactive maps |
+| [Recovery](src/recovery.js) | Intervention construction, ranking and held-out comparisons |
+| [Verification](src/verification.js) | Independent integration, step refinement, accounting residuals and event checks |
+| [Operations](src/operations.js) | Fleet editor, synchronized replays, research notebook and exports |
 | [Tests](tests) | Independent numerical cross-checks, regression cases, CLI and browser exercises |
 
 ## Scope and license
