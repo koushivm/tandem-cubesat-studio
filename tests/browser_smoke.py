@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def smoke(page, html):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(html.as_uri())
+    page.goto(html.as_uri() + "#deck")
     page.set_default_timeout(7000)
     find = page.locator
     click = page.click
@@ -127,6 +127,8 @@ def smoke(page, html):
     for width in (320, 375, 390, 540, 740, 895, 1024, 1440):
         page.set_viewport_size({"width": width, "height": 860})
         for tab in ("deck", "plan", "batch", "review"):
+            if page.locator("#toolNav").is_hidden():
+                click("#openRail")
             click("[data-tab=" + tab + "]")
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
             assert overflow <= 1, (width, tab, overflow)

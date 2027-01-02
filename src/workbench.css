@@ -1,0 +1,1284 @@
+/* The same shell surrounds the project browser and every mission tool. */
+:root {
+  --bg: #090f19;
+  --panel: #101925;
+  --edge: #263343;
+  --muted: #9cabbf;
+  --ice: #80cdfc;
+  --blue: #83ccff;
+  --line: #233042;
+  --rail: 212px;
+}
+body {
+  background: var(--bg);
+  padding-left: var(--rail);
+  color: #ecf2fb;
+  -webkit-font-smoothing: antialiased;
+}
+body.collapsed {
+  --rail: 0px;
+}
+body.collapsed #rail {
+  display: none;
+}
+#rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 0 13px 14px;
+  background: #0d1521;
+  border-right: 1px solid var(--line);
+  z-index: 32;
+  scrollbar-width: thin;
+}
+.identity {
+  padding: 22px 7px 20px 9px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.identity .brand {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  gap: 9px;
+}
+.identity .brand b {
+  font-weight: 690;
+  margin-top: -15px;
+}
+.identity .brand svg {
+  width: 40px;
+  height: 40px;
+  color: var(--blue);
+}
+.identity > span {
+  position: absolute;
+  top: 47px;
+  left: 59px;
+  color: #9ab3c9;
+  font-size: 10.5px;
+  letter-spacing: 1.12px;
+  text-transform: uppercase;
+  font-weight: 590;
+}
+#rail #hideRail {
+  display: none;
+}
+#toolNav,
+#hubNav,
+#recentLinks,
+#railBottom {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  order: 0;
+  height: auto;
+  flex-shrink: 0;
+}
+#rail button {
+  justify-content: flex-start;
+  min-height: 38px;
+  height: auto;
+  width: 100%;
+  gap: 11px;
+  color: #b4c1d2;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  text-align: left;
+}
+#rail button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#rail button svg {
+  color: #8ea4bd;
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+#rail button:hover {
+  background: #182333;
+  color: white;
+}
+#rail button[aria-current] {
+  color: #b9e2ff;
+  background: #19324a;
+  font-weight: 600;
+}
+#rail button[aria-current] svg,
+#rail button:hover svg {
+  color: var(--blue);
+}
+#rail .railLabel {
+  margin: 22px 12px 6px;
+  font-size: 10px;
+  font-weight: 630;
+  letter-spacing: 1.5px;
+  color: #8596ae;
+  text-transform: uppercase;
+}
+#hubNav > .railLabel:first-child {
+  margin-top: 9px;
+}
+#rail #backHome {
+  color: var(--blue);
+  box-shadow: 0 1px var(--line);
+  border-radius: 0;
+  padding-bottom: 15px;
+}
+#railBottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+#rail #help {
+  display: flex;
+}
+#localStatus {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 8px 4px 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 9px;
+  color: #9aacbe;
+  font-size: 12px;
+}
+#localStatus i,
+#featured i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #65e2bb;
+  box-shadow: 0 0 0 3px #17403a;
+}
+#top {
+  background: #0d1521;
+  border-bottom: 1px solid var(--line);
+}
+.appbar,
+main {
+  width: 100%;
+  max-width: 1650px;
+  margin: auto;
+  padding-inline: clamp(18px, 2vw, 36px);
+}
+.appbar,
+#hubActions,
+#fileActions,
+.libraryHeader,
+.projectHeading,
+.layoutSwitch,
+.query,
+.specs,
+.specs > span,
+.category,
+.dialogActions,
+.cardButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.appbar {
+  height: 62px;
+}
+#hubActions,
+#fileActions {
+  flex: 1;
+}
+#openRail,
+#editProject,
+#seeAll,
+.layoutSwitch button,
+.cardButtons button,
+#starFeature {
+  background: transparent;
+  border: 0;
+}
+#openRail {
+  margin-left: -7px;
+  color: #9eb3cb;
+}
+#openRail svg {
+  width: 19px;
+  height: 19px;
+}
+#editProject:hover,
+#openRail:hover,
+.layoutSwitch button:hover,
+.cardButtons button:hover {
+  background: #21334a;
+}
+#top .workTitle,
+#editProject {
+  font-size: 14px;
+  font-weight: 580;
+  color: #e0edfb;
+}
+.workTitle,
+#toolTitle {
+  margin-right: auto;
+}
+#toolTitle,
+.workTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#toolTitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+#toolTitle:before {
+  content: "/";
+  color: #637b92;
+  margin-right: 15px;
+}
+#editProject {
+  max-width: 48%;
+  min-width: 48px;
+  gap: 9px;
+}
+#editProject:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: solid #90aec6;
+  border-width: 0 1.5px 1.5px;
+  margin: -4px 3px 0 0;
+}
+#projectTitle {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#top #openProject {
+  padding-inline: 13px;
+}
+#saveProject span {
+  margin-left: -4px;
+}
+#top button.primary,
+#projects button.primary,
+body:not(.cinema) button.primary {
+  color: #061828;
+  background: var(--blue);
+  border-color: transparent;
+  font-weight: 650;
+}
+#top .primary:hover,
+#projects button.primary:hover,
+body:not(.cinema) button.primary:hover {
+  background: #abe0ff;
+}
+#projects {
+  max-width: 1420px;
+  margin: auto;
+  padding: 34px clamp(0px, 1.3vw, 24px) 38px;
+  border: 0;
+}
+body[data-tab="projects"] :is(.mission, #exercise, #error, footer) {
+  display: none;
+}
+.libraryHeader {
+  gap: 14px;
+  margin-bottom: 25px;
+}
+.libraryHeader h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  font-weight: 610;
+  margin-right: auto;
+}
+.query,
+.layoutSwitch {
+  height: 37px;
+  border: 1px solid var(--edge);
+  background: #0e1622;
+  border-radius: 8px;
+}
+.query {
+  padding: 0 12px;
+  width: min(25vw, 267px);
+}
+.query svg {
+  width: 17px;
+  flex: none;
+}
+.query input {
+  background: none;
+  border: none;
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+  color: #e3effd;
+}
+.query input:focus {
+  outline: none;
+}
+.query:focus-within {
+  border-color: var(--blue);
+}
+.query input::placeholder {
+  color: #879ab2;
+}
+.layoutSwitch {
+  padding: 3px;
+  gap: 2px;
+}
+.layoutSwitch button[aria-label] {
+  min-height: 29px;
+  padding: 5px 7px;
+  color: #8a9db4;
+  border-radius: 5px;
+}
+.layoutSwitch button[aria-pressed="true"] {
+  background: #23374d;
+  color: var(--blue);
+}
+#featured {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(300px, 23vw, 380px);
+  border: 1px solid #2d425d;
+  background: #0f1d30;
+  border-radius: 16px;
+}
+#cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+#featured:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #101f33 1%,
+    #102038 25%,
+    #102038 32%,
+    #0e2038e3 36%,
+    #0e203812 51%,
+    transparent 65%
+  );
+  z-index: -1;
+}
+.featureCopy {
+  padding: 32px clamp(25px, 3vw, 54px);
+  width: 48%;
+}
+#featured .kicker {
+  color: #8fcfff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 10.5px system-ui;
+  letter-spacing: 1.75px;
+}
+#featured i {
+  background: #7dccff;
+  box-shadow: 0 0 0 3px #1c3a55;
+}
+#featured h2 {
+  font-size: clamp(30px, 2.75vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -1.35px;
+  margin: 14px 0 10px;
+  font-weight: 620;
+}
+#featured p {
+  font-size: 14px;
+  line-height: 1.57;
+  max-width: 365px;
+  color: #c0cede;
+}
+.specs {
+  font-size: 12px;
+  gap: 22px;
+  margin: 17px 0 26px;
+  color: #cbe0f3;
+}
+.specs > span {
+  gap: 7px;
+}
+.specs svg {
+  width: 16px;
+  color: #8fb9de;
+}
+#featured .row button {
+  padding: 9px 16px;
+  min-height: 40px;
+}
+#previewDock {
+  background: #13243aab;
+  border-color: #3d536c;
+}
+#previewDock:hover {
+  background: #284563;
+}
+#previewDock svg {
+  width: 13px;
+  color: #bddfff;
+}
+#featured #starFeature {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  border-radius: 50%;
+  background: #0a14249c;
+  color: #eee;
+  border: 1px solid #ffffff42;
+}
+#projects :is(#starFeature, .starCard)[aria-pressed="true"] svg {
+  fill: #ffc16c;
+  color: #ffc16c;
+}
+.projectHeading {
+  justify-content: space-between;
+  margin: 28px 0 13px;
+  min-height: 30px;
+}
+.projectHeading h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+#sortProjects,
+#seeAll {
+  font-size: 12px;
+  color: #a0b7d0;
+  background: none;
+  border-color: transparent;
+  min-height: 30px;
+  padding: 5px;
+}
+#seeAll {
+  color: var(--blue);
+}
+#seeAll:hover {
+  text-decoration: underline;
+}
+#seeAll svg {
+  width: 15px;
+}
+.cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.projectCard {
+  position: relative;
+  border-radius: 12px;
+  --hue: #7accff;
+  background: #111c2b;
+}
+.projectCard:hover {
+  border-color: #4a6d8c;
+}
+.projectCard.fleet {
+  --hue: #71dfbe;
+}
+.projectCard.trainer {
+  --hue: #80f1ea;
+}
+.projectCard.recovery {
+  --hue: #ffb66b;
+}
+.projectCard.custom {
+  --hue: #c0b4ff;
+}
+.openCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: normal;
+}
+.openCard:focus-visible {
+  outline-offset: -2px;
+}
+.openCard:hover {
+  background: #152235;
+}
+.openCard canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.35;
+  object-fit: cover;
+  background: #10243b;
+  border-bottom: 1px solid var(--edge);
+}
+.cardBody {
+  display: grid;
+  gap: 6px;
+  padding: 17px 18px 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  align-content: start;
+}
+.category {
+  color: var(--hue);
+  font-size: 11px;
+  gap: 7px;
+  font-weight: 550;
+  letter-spacing: 0.15px;
+}
+.category svg {
+  width: 15px;
+  height: 15px;
+}
+.openCard strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+.brief,
+.cardDate {
+  color: #a2b3c6;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.cardDate {
+  font-size: 12px;
+}
+.cardButtons {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  gap: 4px;
+}
+.cardButtons button[aria-label] {
+  min-height: 31px;
+  min-width: 31px;
+  padding: 6px;
+  background: #0a1523a8;
+  border: 1px solid #ffffff25;
+  color: #dce8f7;
+}
+.cardButtons .manage svg {
+  stroke-width: 3.5;
+}
+#myGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+#myGrid .openCard,
+.listMode .openCard {
+  flex-direction: row;
+  align-items: center;
+  padding-right: 90px;
+}
+#myGrid .cardButtons,
+.listMode .cardButtons {
+  top: 50%;
+  transform: translateY(-50%);
+}
+#myGrid .openCard canvas,
+.listMode .openCard canvas {
+  width: 105px;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  border: none;
+}
+#myGrid .cardBody,
+.listMode .cardBody {
+  margin-left: 105px;
+  padding: 15px;
+}
+#myGrid .openCard strong,
+.listMode .openCard strong {
+  font-size: 15px;
+}
+#projects.listMode .cards {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+#mySection .projectHeading {
+  margin-top: 0;
+}
+#emptyProjects {
+  display: grid;
+  justify-items: center;
+  padding: 65px 10px;
+  text-align: center;
+}
+#emptyProjects p {
+  margin-bottom: 18px;
+}
+.studioDialog {
+  width: min(440px, 93vw);
+  color: #eef6ff;
+  padding: 0;
+  border-radius: 14px;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.studioDialog .strip {
+  padding: 15px 22px;
+}
+.studioDialog h2 {
+  font-size: 18px;
+}
+.dialogContent,
+.dialogContent label {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.dialogContent {
+  padding: 22px;
+}
+.dialogContent label {
+  gap: 7px;
+  color: #c9daec;
+  font-size: 13px;
+  font-weight: 500;
+}
+.dialogContent :is(input, textarea, select) {
+  display: block;
+  background: #0b131f;
+  border: 1px solid #36475d;
+  font: 14px system-ui;
+  padding: 10px 12px;
+  color: white;
+  width: 100%;
+  min-width: 0;
+  border-radius: 7px;
+  resize: vertical;
+}
+.dialogContent p {
+  font-size: 13px;
+  margin: 0;
+}
+.dialogContent #templateHint {
+  margin-top: -7px;
+}
+.dialogActions {
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+.dialogContent :is(#detailTitle, #detailNotes) {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.dialogContent #deleteLocal,
+#storageWarning,
+#editMessage,
+#leaveError {
+  color: var(--red);
+}
+#studioToast {
+  position: fixed;
+  z-index: 60;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #21334a;
+  color: #eaf4ff;
+  border: 1px solid #465f7d;
+  border-radius: 9px;
+  box-shadow: 0 12px 30px #03090f44;
+  max-width: 90vw;
+  width: max-content;
+  padding: 13px 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#cover {
+  left: auto;
+}
+#projects .openCard canvas {
+  position: static;
+  height: auto;
+  cursor: pointer;
+  touch-action: auto;
+  pointer-events: none;
+}
+#myGrid .openCard canvas,
+#projects.listMode .openCard canvas {
+  position: absolute;
+  height: 100%;
+  right: auto;
+}
+#projectEditor form {
+  margin: 0;
+}
+#projects .cardBody {
+  flex: 1;
+}
+#rail button {
+  display: flex;
+}
+body:not(.cinema) .tab:not(#projects) article,
+body:not(.cinema) #ribbon,
+details {
+  border-radius: 11px;
+}
+body .mission {
+  gap: 10px;
+  padding-block: 14px;
+}
+body .mission > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+body .mission .eyebrow {
+  margin: 0;
+  font: 12px system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+body #presets {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  background-color: var(--panel);
+  padding: 6px 37px 6px 12px;
+  background-position: right 10px center;
+  background-size: 15px;
+}
+body #orbit {
+  font: 12px var(--mono);
+  gap: 12px;
+  color: #a5b8ce;
+  margin-left: 6px;
+}
+#deck #ribbon {
+  margin-bottom: 12px;
+  background: #101d2c;
+}
+body:not(.cinema) #deck #screen {
+  gap: 12px;
+}
+#deck .split {
+  gap: 14px;
+}
+#deck .side {
+  gap: 12px;
+}
+body:not(.cinema) #deck .viewer .strip {
+  padding-block: 7px;
+}
+body:not(.cinema) #deck .timeline {
+  padding-block: 12px;
+}
+#deck #ribbon button {
+  padding-block: 10px;
+}
+@media (min-width: 961px) {
+  body:not(.cinema) #deck .stage {
+    min-height: clamp(315px, calc(100dvh - 480px), 580px);
+  }
+  body #deck .split {
+    grid-template-columns: minmax(0, 1fr) clamp(322px, 24vw, 380px);
+  }
+  body:not(.cinema) #deck .side #log {
+    max-height: clamp(120px, calc(100dvh - 710px), 320px);
+  }
+}
+@media (min-width: 1151px) and (max-width: 1350px), (min-width: 961px) and (max-width: 1080px) {
+  #orbit span:nth-child(2),
+  body .mission .eyebrow {
+    display: none;
+  }
+  .appbar,
+  main {
+    padding-inline: 18px;
+  }
+  #deck .timeline .controls {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #deck .timeline .row {
+    gap: 2px;
+  }
+  #deck .timeline .controls button {
+    padding-inline: 8px;
+  }
+  #deck #ribbon button {
+    padding-inline: 12px;
+  }
+  #deck .viewer .strip {
+    gap: 6px;
+  }
+  #deck .toolbar {
+    gap: 2px;
+  }
+}
+@media (max-height: 850px) {
+  #rail .railLabel {
+    margin-top: 14px;
+    margin-bottom: 3px;
+  }
+  .identity {
+    padding-bottom: 12px;
+    margin-bottom: 0;
+  }
+  #rail button {
+    min-height: 34px;
+    padding-block: 7px;
+  }
+  #railBottom {
+    padding-top: 17px;
+  }
+  #projects {
+    padding-top: 22px;
+  }
+  .libraryHeader {
+    margin-bottom: 18px;
+  }
+  .featureCopy {
+    padding-block: 24px;
+  }
+  #featured {
+    min-height: 284px;
+  }
+  .projectHeading {
+    margin: 19px 0 11px;
+  }
+  .openCard canvas {
+    aspect-ratio: 2.65;
+  }
+  .appbar {
+    height: 56px;
+  }
+}
+@media (max-width: 1150px) {
+  body {
+    --rail: 0px;
+  }
+  #rail {
+    width: min(280px, 86vw);
+    visibility: hidden;
+  }
+  body.drawer #rail {
+    visibility: visible;
+  }
+  body.drawer {
+    overflow: hidden;
+  }
+  #rail #hideRail {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    top: 22px;
+    right: 4px;
+  }
+  #shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #020814aa;
+    z-index: 31;
+    border: 0;
+    border-radius: 0;
+  }
+}
+@media (max-width: 960px) {
+  body .mission .eyebrow,
+  #orbit span:nth-child(4) {
+    display: none;
+  }
+  body #orbit {
+    font-size: 11px;
+    gap: 8px;
+    margin: 0;
+    padding-left: 10px;
+  }
+  body .mission {
+    gap: 7px;
+  }
+  .featureCopy {
+    width: 51%;
+    padding: 24px;
+  }
+  #featured .row button {
+    padding-inline: 11px;
+  }
+  #featured p {
+    font-size: 13px;
+  }
+  .cards {
+    gap: 12px;
+  }
+  .cardBody {
+    padding: 13px 13px 17px;
+  }
+  .openCard strong {
+    font-size: 15px;
+  }
+  .appbar,
+  main {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 780px) {
+  #projects {
+    padding: 23px 0;
+  }
+  #editProject {
+    max-width: 55%;
+  }
+  .featureCopy {
+    width: 54%;
+    padding: 22px;
+  }
+  .appbar,
+  .libraryHeader,
+  #hubActions,
+  #fileActions {
+    gap: 7px;
+  }
+  #editProject {
+    margin-right: auto;
+  }
+  #toolTitle {
+    display: none;
+  }
+  #top .workTitle {
+    font-size: 12px;
+  }
+  #featured h2 {
+    font-size: 27px;
+  }
+  #featured .row button {
+    font-size: 12px;
+  }
+  #projects :is(#myGrid, .cards) {
+    grid-template-columns: 1fr;
+  }
+  .projectCard .openCard {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 85px;
+  }
+  #projects .projectCard .openCard canvas {
+    width: 98px;
+    position: absolute;
+    height: 100%;
+    right: auto;
+  }
+  #projects .projectCard .cardBody {
+    margin-left: 98px;
+    padding: 14px;
+  }
+  #projects .projectCard .cardButtons {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .query {
+    width: min(40vw, 260px);
+  }
+  .libraryHeader h1 {
+    font-size: 24px;
+  }
+  body .mission {
+    flex-wrap: wrap;
+  }
+  body #orbit {
+    width: 100%;
+    order: 5;
+    padding: 0;
+    border: 0;
+  }
+  body #orbit span {
+    display: inline;
+  }
+}
+@media (max-width: 680px) {
+  body #top .workTitle {
+    display: none;
+  }
+  #openProject {
+    margin-left: auto;
+  }
+  #featured {
+    align-items: flex-end;
+    min-height: 0;
+    padding-top: clamp(160px, 45vw, 250px);
+  }
+  #cover {
+    top: 0;
+    width: 100%;
+    height: clamp(208px, 57vw, 310px);
+  }
+  #featured:before {
+    background: linear-gradient(0deg, #101e32 0%, #101e32 54%, transparent 77%);
+  }
+  .featureCopy {
+    width: 100%;
+    padding: 12px 21px 23px;
+  }
+  #featured h2 {
+    font-size: 29px;
+    margin: 10px 0;
+  }
+  #featured p {
+    max-width: 420px;
+  }
+  #featured .row button {
+    flex: 1;
+    max-width: 170px;
+    padding-inline: 5px;
+  }
+  #featured .specs {
+    margin: 13px 0 18px;
+  }
+  #featured #starFeature {
+    top: 10px;
+    right: 10px;
+  }
+  #saveProject span {
+    display: none;
+  }
+  #projects .projectCard .cardBody {
+    margin-left: 84px;
+    padding: 13px;
+  }
+  #projects .projectCard .openCard canvas {
+    width: 84px;
+  }
+  .projectCard .openCard:has(.brief) {
+    padding-right: 0;
+  }
+  .libraryHeader {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .libraryHeader .query {
+    width: 100%;
+    order: 3;
+  }
+  .libraryHeader h1 {
+    font-size: 25px;
+  }
+  #projects .projectHeading {
+    margin-top: 20px;
+  }
+  #projects #mySection .projectHeading {
+    margin-top: 0;
+  }
+  #featured .row {
+    gap: 8px;
+  }
+  body #presets {
+    max-width: 39vw;
+  }
+  #top #editProject {
+    padding-inline: 0;
+    max-width: calc(100% - 141px);
+  }
+}
+@media (max-width: 540px) {
+  .appbar,
+  main {
+    padding-inline: 12px;
+  }
+  .appbar {
+    height: 56px;
+  }
+  #projects {
+    padding-top: 16px;
+  }
+  .libraryHeader {
+    margin-bottom: 16px;
+  }
+  #projects .projectCard .cardButtons {
+    right: 8px;
+    gap: 3px;
+  }
+  #projects .projectCard .cardBody {
+    padding: 13px 9px;
+    margin-left: 73px;
+  }
+  #projects .projectCard .openCard canvas {
+    width: 73px;
+  }
+  #projects .projectCard .openCard:not(:has(.brief)) {
+    padding-right: 43px;
+  }
+  #projects #myGrid .openCard {
+    padding-right: 73px;
+  }
+  #projects .cardBody strong {
+    font-size: 14px;
+  }
+  .projectHeading h2 {
+    font-size: 16px;
+  }
+  .category {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .category svg {
+    width: 13px;
+  }
+  .projectHeading #sortProjects {
+    padding: 0;
+  }
+  body #archive {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  body #archive svg {
+    display: none;
+  }
+  body #presets {
+    font-size: 13px;
+    padding-left: 8px;
+  }
+  body #orbit {
+    gap: 5px 10px;
+    justify-content: space-between;
+  }
+  body .mission {
+    padding-block: 10px;
+  }
+  body #orbit span:nth-child(4) {
+    display: none;
+  }
+  body #deck #ribbon button {
+    padding-block: 7px;
+  }
+  .cardDate {
+    font-size: 11px;
+  }
+  #top #editProject {
+    min-width: 0;
+    flex: 1;
+  }
+  #projects .brief {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  #top #openProject,
+  #newProject,
+  #saveProject {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  #top #editProject {
+    font-size: 13px;
+  }
+  .featureCopy {
+    padding-inline: 14px;
+  }
+  #featured .row button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #featured h2 {
+    font-size: 25px;
+  }
+  #featured .specs {
+    gap: 14px;
+  }
+  #featured .specs span {
+    font-size: 11px;
+  }
+  #projects #myGrid .openCard canvas {
+    display: none;
+  }
+  #projects #myGrid .cardBody {
+    margin-left: 0;
+  }
+  #orbit span:nth-child(2) {
+    display: none;
+  }
+  body #presets {
+    max-width: 38vw;
+  }
+}
+@media print {
+  body {
+    padding: 0;
+  }
+  #rail,
+  #top,
+  #shade,
+  #studioToast {
+    display: none;
+  }
+}
+.mission .tools button:is(#export, #import) svg {
+  display: block;
+}
+#rail nav button {
+  padding-block: 8px;
+}
+@media (max-width: 680px) {
+  #hubActions::before {
+    content: "Tandem";
+    font-weight: 650;
+    letter-spacing: -0.25px;
+  }
+}
+@media (max-width: 370px) {
+  #hubActions::before {
+    font-size: 12px;
+  }
+  #top #openProject,
+  #newProject {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@media (min-width: 681px) and (max-width: 1365px) {
+  #cover {
+    width: 62%;
+    right: -3%;
+  }
+  #featured:before {
+    background: linear-gradient(90deg, #101f33, #102038 41%, #102038bb 45%, transparent 55%);
+  }
+  .featureCopy {
+    width: 47%;
+  }
+}
+@media (min-width: 681px) and (max-width: 814px) {
+  #featured .featureCopy {
+    padding-inline: 18px;
+    width: 48%;
+  }
+  #featured .row {
+    gap: 6px;
+  }
+  #featured .row button {
+    padding-inline: 7px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}

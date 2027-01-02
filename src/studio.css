@@ -1,21 +1,7 @@
 /* Tandem shared controls */
-.bar {
-  gap: 14px;
-}
 .brand {
   letter-spacing: 2px;
   gap: 7px;
-}
-nav {
-  gap: 7px;
-}
-nav button {
-  font-size: 13px;
-  gap: 6px;
-  padding-inline: 7px;
-}
-nav button svg {
-  width: 16px;
 }
 .tags {
   gap: 14px;
@@ -327,36 +313,7 @@ button:disabled {
 .wideStats .metric strong {
   font-size: 22px;
 }
-@media (max-width: 1410px) {
-  nav button svg {
-    display: none;
-  }
-  nav {
-    gap: 3px;
-  }
-  .tools button span {
-    display: none;
-  }
-}
 @media (max-width: 1130px) {
-  .bar {
-    flex-wrap: wrap;
-    padding-top: 9px;
-    gap: 4px;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    height: 44px;
-  }
-  nav button {
-    padding: 5px 10px;
-    font-size: 13px;
-  }
-  .tools button span {
-    display: inline;
-  }
   .viewer .strip .command svg {
     display: none;
   }
@@ -392,22 +349,8 @@ button:disabled {
   }
 }
 @media (max-width: 780px) {
-  nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    height: auto;
-    gap: 0;
-  }
-  nav button {
-    font-size: 12px;
-    padding: 5px 2px;
-    min-height: 33px;
-  }
   .brand {
     font-size: 15px;
-  }
-  .tools button span {
-    display: none;
   }
   .tags {
     order: 3;
@@ -539,9 +482,6 @@ button:disabled {
   }
 }
 @media (max-width: 375px) {
-  .tools svg:not(#help svg) {
-    display: none;
-  }
   #deck .viewer .strip {
     padding-inline: 6px;
   }
@@ -565,12 +505,8 @@ button:disabled {
   .tags span:nth-child(3) {
     display: none;
   }
-  nav button {
-    font-size: 10.8px;
-  }
 }
 @media print {
-  .bar,
   .ribbon,
   #archive,
   #dossier,

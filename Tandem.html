@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090e15" />
-    <title>Tandem</title>
+    <title>Tandem CubeSat Studio</title>
     <style>
 :root {
   color-scheme: dark;
@@ -132,9 +132,7 @@ p {
 }
 .row,
 .tools,
-.bar,
 .brand,
-nav,
 .strip,
 .toolbar,
 .mission,
@@ -150,7 +148,6 @@ footer,
   align-items: center;
   gap: 10px;
 }
-.bar,
 main {
   width: min(1510px, 95vw);
   margin: auto;
@@ -158,11 +155,6 @@ main {
 header {
   border-bottom: 1px solid var(--edge);
   background: #0c121b;
-}
-.bar {
-  min-height: 68px;
-  justify-content: space-between;
-  gap: 24px;
 }
 .brand {
   font-size: 19px;
@@ -175,11 +167,6 @@ header {
 .brand b {
   font-weight: 800;
 }
-nav {
-  align-self: stretch;
-  gap: 20px;
-}
-nav button,
 .link,
 #help,
 .toolbar button,
@@ -189,20 +176,6 @@ nav button,
   background: transparent;
   border: 0;
 }
-nav button {
-  height: 100%;
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  padding: 3px 6px 0;
-  font-size: 14px;
-  gap: 9px;
-}
-nav button.active {
-  color: #fff;
-  border-color: var(--hot);
-}
-nav button.active svg,
 .amber {
   color: var(--hot);
 }
@@ -210,9 +183,6 @@ nav button.active svg,
 .toolbar,
 .controls .row {
   gap: 5px;
-}
-.tools button span {
-  margin-left: -3px;
 }
 .mission {
   padding: 24px 0 22px;
@@ -743,18 +713,6 @@ dialog h3:not(:first-child) {
   padding: 12px 0;
 }
 @media (max-width: 1120px) {
-  nav {
-    gap: 6px;
-  }
-  nav button {
-    font-size: 13px;
-  }
-  .bar {
-    gap: 10px;
-  }
-  .tools button span {
-    display: none;
-  }
   .tags {
     gap: 12px;
     font-size: 12px;
@@ -767,21 +725,8 @@ dialog h3:not(:first-child) {
   }
 }
 @media (max-width: 960px) {
-  .bar {
-    flex-wrap: wrap;
-    padding-top: 11px;
-  }
   .brand {
     margin-right: auto;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    height: 48px;
-  }
-  nav button {
-    padding: 6px 12px;
   }
   .split {
     grid-template-columns: 1fr;
@@ -839,13 +784,6 @@ dialog h3:not(:first-child) {
   .tags span:nth-child(2) {
     display: inline;
   }
-  nav button {
-    padding: 6px 2px;
-    font-size: 12.5px;
-  }
-  nav svg {
-    display: none;
-  }
   #stats .metrics,
   #score {
     grid-template-columns: 1fr 1fr;
@@ -860,12 +798,8 @@ dialog h3:not(:first-child) {
   }
 }
 @media (max-width: 540px) {
-  .bar,
   main {
     width: 94vw;
-  }
-  .bar {
-    gap: 5px;
   }
   .brand {
     font-size: 15px;
@@ -946,7 +880,6 @@ dialog h3:not(:first-child) {
   #groups .panel {
     gap: 14px;
   }
-  .tools button span,
   .tags span:nth-child(2) {
     display: none;
   }
@@ -965,11 +898,7 @@ dialog h3:not(:first-child) {
     width: 100%;
     justify-content: space-between;
   }
-  nav button {
-    font-size: 11px;
-  }
-  .edit svg,
-  .tools button:not(#help) svg {
+  .edit svg {
     display: none;
   }
   .clock {
@@ -1117,23 +1046,9 @@ dialog h3:not(:first-child) {
 </style>
     <style>
 /* Tandem shared controls */
-.bar {
-  gap: 14px;
-}
 .brand {
   letter-spacing: 2px;
   gap: 7px;
-}
-nav {
-  gap: 7px;
-}
-nav button {
-  font-size: 13px;
-  gap: 6px;
-  padding-inline: 7px;
-}
-nav button svg {
-  width: 16px;
 }
 .tags {
   gap: 14px;
@@ -1445,36 +1360,7 @@ button:disabled {
 .wideStats .metric strong {
   font-size: 22px;
 }
-@media (max-width: 1410px) {
-  nav button svg {
-    display: none;
-  }
-  nav {
-    gap: 3px;
-  }
-  .tools button span {
-    display: none;
-  }
-}
 @media (max-width: 1130px) {
-  .bar {
-    flex-wrap: wrap;
-    padding-top: 9px;
-    gap: 4px;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    height: 44px;
-  }
-  nav button {
-    padding: 5px 10px;
-    font-size: 13px;
-  }
-  .tools button span {
-    display: inline;
-  }
   .viewer .strip .command svg {
     display: none;
   }
@@ -1510,22 +1396,8 @@ button:disabled {
   }
 }
 @media (max-width: 780px) {
-  nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    height: auto;
-    gap: 0;
-  }
-  nav button {
-    font-size: 12px;
-    padding: 5px 2px;
-    min-height: 33px;
-  }
   .brand {
     font-size: 15px;
-  }
-  .tools button span {
-    display: none;
   }
   .tags {
     order: 3;
@@ -1657,9 +1529,6 @@ button:disabled {
   }
 }
 @media (max-width: 375px) {
-  .tools svg:not(#help svg) {
-    display: none;
-  }
   #deck .viewer .strip {
     padding-inline: 6px;
   }
@@ -1683,12 +1552,8 @@ button:disabled {
   .tags span:nth-child(3) {
     display: none;
   }
-  nav button {
-    font-size: 10.8px;
-  }
 }
 @media print {
-  .bar,
   .ribbon,
   #archive,
   #dossier,
@@ -1998,103 +1863,6 @@ body.cinema {
 }
 </style>
     <style>
-/* The header keeps all ten workspaces accessible at compact widths. */
-#methodsLink svg {
-  display: block;
-}
-#methodsLink.active {
-  color: var(--ice);
-  border-color: var(--ice);
-}
-.bar {
-  gap: 10px;
-}
-nav {
-  gap: 2px;
-}
-nav button {
-  padding-inline: 5px;
-  gap: 5px;
-}
-@media (max-width: 1630px) {
-  .tools button span {
-    display: none;
-  }
-}
-@media (max-width: 1530px) {
-  nav button svg {
-    display: none;
-  }
-}
-@media (max-width: 1290px) {
-  .bar {
-    flex-wrap: wrap;
-    gap: 4px;
-    padding-top: 8px;
-  }
-  nav {
-    order: 3;
-    justify-content: space-between;
-    width: 100%;
-    height: 43px;
-  }
-  nav button {
-    font-size: 13px;
-    padding-inline: 5px;
-  }
-  .tools button span {
-    display: inline;
-  }
-}
-@media (max-width: 870px) {
-  nav {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    height: auto;
-    gap: 0;
-  }
-  nav button {
-    white-space: normal;
-    padding: 4px 1px;
-    line-height: 1.08;
-    font-size: 12px;
-    min-height: 34px;
-  }
-  .tools button span {
-    display: none;
-  }
-}
-@media (max-width: 440px) {
-  nav button {
-    font-size: 11px;
-  }
-  .tools button {
-    padding-inline: 5px;
-  }
-  #methodsLink,
-  #help {
-    min-width: 26px;
-    padding: 5px;
-  }
-  .brand svg {
-    width: 29px;
-  }
-  .brand {
-    font-size: 14px;
-    gap: 4px;
-  }
-}
-@media (max-width: 375px) {
-  .tools button {
-    font-size: 11px;
-  }
-  .tools {
-    gap: 2px;
-  }
-  .bar .tools #methodsLink svg {
-    display: block;
-  }
-}
 .ops-title,
 .op-buttons,
 .op-strip,
@@ -2633,68 +2401,6 @@ nav button {
     padding: 7px 5px;
   }
 }
-.op-launch {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-}
-.op-launch button {
-  background: var(--panel);
-  justify-content: flex-start;
-  white-space: normal;
-  text-align: left;
-  gap: 14px;
-  padding: 16px 20px;
-  border-radius: 12px;
-}
-.op-launch button:hover {
-  background: #19293c;
-}
-.op-launch button svg {
-  color: var(--ice);
-  width: 23px;
-  height: 23px;
-}
-.op-launch small {
-  display: block;
-  font-size: 12px;
-  margin-top: 3px;
-  font-weight: 400;
-}
-@media (max-width: 800px) {
-  .op-launch {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-}
-@media (min-width: 1291px) {
-  nav {
-    gap: 7px;
-  }
-  nav button {
-    padding-inline: 6px;
-  }
-}
-@media (min-width: 1380px) and (max-width: 1530px) {
-  nav {
-    gap: 10px;
-  }
-  nav button {
-    padding-inline: 7px;
-  }
-  #methodsLink span {
-    display: inline;
-  }
-}
-@media (min-width: 1531px) {
-  nav {
-    gap: 4px;
-  }
-  #methodsLink span {
-    display: inline;
-  }
-}
 .physics-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(375px, 1fr);
@@ -2728,56 +2434,6 @@ body[data-tab="scenario"] :is(.mission, #exercise) {
 body[data-tab="scenario"] #scenario {
   border: 0;
   padding-top: 16px;
-}
-@media (min-width: 871px) and (max-width: 1410px) {
-  .bar {
-    flex-wrap: wrap;
-    gap: 4px;
-    padding-top: 8px;
-  }
-  nav {
-    order: 3;
-    justify-content: space-between;
-    width: 100%;
-    height: 43px;
-    gap: 0;
-  }
-  nav button {
-    font-size: 13px;
-    padding-inline: 4px;
-  }
-}
-@media (min-width: 1411px) and (max-width: 1700px) {
-  nav button svg {
-    display: none;
-  }
-  nav {
-    gap: 3px;
-  }
-  nav button {
-    padding-inline: 6px;
-  }
-}
-@media (max-width: 870px) {
-  nav {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  nav button {
-    min-width: 0;
-  }
-}
-@media (max-width: 470px) {
-  nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  nav button {
-    min-height: 29px;
-  }
-}
-@media (min-width: 935px) {
-  .op-launch {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 .sc-heading,
 .sc-actions,
@@ -3352,6 +3008,1292 @@ button.sc-object small {
   }
 }
 </style>
+    <style>
+/* The same shell surrounds the project browser and every mission tool. */
+:root {
+  --bg: #090f19;
+  --panel: #101925;
+  --edge: #263343;
+  --muted: #9cabbf;
+  --ice: #80cdfc;
+  --blue: #83ccff;
+  --line: #233042;
+  --rail: 212px;
+}
+body {
+  background: var(--bg);
+  padding-left: var(--rail);
+  color: #ecf2fb;
+  -webkit-font-smoothing: antialiased;
+}
+body.collapsed {
+  --rail: 0px;
+}
+body.collapsed #rail {
+  display: none;
+}
+#rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  padding: 0 13px 14px;
+  background: #0d1521;
+  border-right: 1px solid var(--line);
+  z-index: 32;
+  scrollbar-width: thin;
+}
+.identity {
+  padding: 22px 7px 20px 9px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.identity .brand {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  gap: 9px;
+}
+.identity .brand b {
+  font-weight: 690;
+  margin-top: -15px;
+}
+.identity .brand svg {
+  width: 40px;
+  height: 40px;
+  color: var(--blue);
+}
+.identity > span {
+  position: absolute;
+  top: 47px;
+  left: 59px;
+  color: #9ab3c9;
+  font-size: 10.5px;
+  letter-spacing: 1.12px;
+  text-transform: uppercase;
+  font-weight: 590;
+}
+#rail #hideRail {
+  display: none;
+}
+#toolNav,
+#hubNav,
+#recentLinks,
+#railBottom {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  order: 0;
+  height: auto;
+  flex-shrink: 0;
+}
+#rail button {
+  justify-content: flex-start;
+  min-height: 38px;
+  height: auto;
+  width: 100%;
+  gap: 11px;
+  color: #b4c1d2;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  text-align: left;
+}
+#rail button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#rail button svg {
+  color: #8ea4bd;
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+#rail button:hover {
+  background: #182333;
+  color: white;
+}
+#rail button[aria-current] {
+  color: #b9e2ff;
+  background: #19324a;
+  font-weight: 600;
+}
+#rail button[aria-current] svg,
+#rail button:hover svg {
+  color: var(--blue);
+}
+#rail .railLabel {
+  margin: 22px 12px 6px;
+  font-size: 10px;
+  font-weight: 630;
+  letter-spacing: 1.5px;
+  color: #8596ae;
+  text-transform: uppercase;
+}
+#hubNav > .railLabel:first-child {
+  margin-top: 9px;
+}
+#rail #backHome {
+  color: var(--blue);
+  box-shadow: 0 1px var(--line);
+  border-radius: 0;
+  padding-bottom: 15px;
+}
+#railBottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+#rail #help {
+  display: flex;
+}
+#localStatus {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 8px 4px 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 9px;
+  color: #9aacbe;
+  font-size: 12px;
+}
+#localStatus i,
+#featured i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #65e2bb;
+  box-shadow: 0 0 0 3px #17403a;
+}
+#top {
+  background: #0d1521;
+  border-bottom: 1px solid var(--line);
+}
+.appbar,
+main {
+  width: 100%;
+  max-width: 1650px;
+  margin: auto;
+  padding-inline: clamp(18px, 2vw, 36px);
+}
+.appbar,
+#hubActions,
+#fileActions,
+.libraryHeader,
+.projectHeading,
+.layoutSwitch,
+.query,
+.specs,
+.specs > span,
+.category,
+.dialogActions,
+.cardButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.appbar {
+  height: 62px;
+}
+#hubActions,
+#fileActions {
+  flex: 1;
+}
+#openRail,
+#editProject,
+#seeAll,
+.layoutSwitch button,
+.cardButtons button,
+#starFeature {
+  background: transparent;
+  border: 0;
+}
+#openRail {
+  margin-left: -7px;
+  color: #9eb3cb;
+}
+#openRail svg {
+  width: 19px;
+  height: 19px;
+}
+#editProject:hover,
+#openRail:hover,
+.layoutSwitch button:hover,
+.cardButtons button:hover {
+  background: #21334a;
+}
+#top .workTitle,
+#editProject {
+  font-size: 14px;
+  font-weight: 580;
+  color: #e0edfb;
+}
+.workTitle,
+#toolTitle {
+  margin-right: auto;
+}
+#toolTitle,
+.workTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#toolTitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+#toolTitle:before {
+  content: "/";
+  color: #637b92;
+  margin-right: 15px;
+}
+#editProject {
+  max-width: 48%;
+  min-width: 48px;
+  gap: 9px;
+}
+#editProject:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: solid #90aec6;
+  border-width: 0 1.5px 1.5px;
+  margin: -4px 3px 0 0;
+}
+#projectTitle {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#top #openProject {
+  padding-inline: 13px;
+}
+#saveProject span {
+  margin-left: -4px;
+}
+#top button.primary,
+#projects button.primary,
+body:not(.cinema) button.primary {
+  color: #061828;
+  background: var(--blue);
+  border-color: transparent;
+  font-weight: 650;
+}
+#top .primary:hover,
+#projects button.primary:hover,
+body:not(.cinema) button.primary:hover {
+  background: #abe0ff;
+}
+#projects {
+  max-width: 1420px;
+  margin: auto;
+  padding: 34px clamp(0px, 1.3vw, 24px) 38px;
+  border: 0;
+}
+body[data-tab="projects"] :is(.mission, #exercise, #error, footer) {
+  display: none;
+}
+.libraryHeader {
+  gap: 14px;
+  margin-bottom: 25px;
+}
+.libraryHeader h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  font-weight: 610;
+  margin-right: auto;
+}
+.query,
+.layoutSwitch {
+  height: 37px;
+  border: 1px solid var(--edge);
+  background: #0e1622;
+  border-radius: 8px;
+}
+.query {
+  padding: 0 12px;
+  width: min(25vw, 267px);
+}
+.query svg {
+  width: 17px;
+  flex: none;
+}
+.query input {
+  background: none;
+  border: none;
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+  color: #e3effd;
+}
+.query input:focus {
+  outline: none;
+}
+.query:focus-within {
+  border-color: var(--blue);
+}
+.query input::placeholder {
+  color: #879ab2;
+}
+.layoutSwitch {
+  padding: 3px;
+  gap: 2px;
+}
+.layoutSwitch button[aria-label] {
+  min-height: 29px;
+  padding: 5px 7px;
+  color: #8a9db4;
+  border-radius: 5px;
+}
+.layoutSwitch button[aria-pressed="true"] {
+  background: #23374d;
+  color: var(--blue);
+}
+#featured {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(300px, 23vw, 380px);
+  border: 1px solid #2d425d;
+  background: #0f1d30;
+  border-radius: 16px;
+}
+#cover {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+#featured:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #101f33 1%,
+    #102038 25%,
+    #102038 32%,
+    #0e2038e3 36%,
+    #0e203812 51%,
+    transparent 65%
+  );
+  z-index: -1;
+}
+.featureCopy {
+  padding: 32px clamp(25px, 3vw, 54px);
+  width: 48%;
+}
+#featured .kicker {
+  color: #8fcfff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 10.5px system-ui;
+  letter-spacing: 1.75px;
+}
+#featured i {
+  background: #7dccff;
+  box-shadow: 0 0 0 3px #1c3a55;
+}
+#featured h2 {
+  font-size: clamp(30px, 2.75vw, 46px);
+  line-height: 1.16;
+  letter-spacing: -1.35px;
+  margin: 14px 0 10px;
+  font-weight: 620;
+}
+#featured p {
+  font-size: 14px;
+  line-height: 1.57;
+  max-width: 365px;
+  color: #c0cede;
+}
+.specs {
+  font-size: 12px;
+  gap: 22px;
+  margin: 17px 0 26px;
+  color: #cbe0f3;
+}
+.specs > span {
+  gap: 7px;
+}
+.specs svg {
+  width: 16px;
+  color: #8fb9de;
+}
+#featured .row button {
+  padding: 9px 16px;
+  min-height: 40px;
+}
+#previewDock {
+  background: #13243aab;
+  border-color: #3d536c;
+}
+#previewDock:hover {
+  background: #284563;
+}
+#previewDock svg {
+  width: 13px;
+  color: #bddfff;
+}
+#featured #starFeature {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  border-radius: 50%;
+  background: #0a14249c;
+  color: #eee;
+  border: 1px solid #ffffff42;
+}
+#projects :is(#starFeature, .starCard)[aria-pressed="true"] svg {
+  fill: #ffc16c;
+  color: #ffc16c;
+}
+.projectHeading {
+  justify-content: space-between;
+  margin: 28px 0 13px;
+  min-height: 30px;
+}
+.projectHeading h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+#sortProjects,
+#seeAll {
+  font-size: 12px;
+  color: #a0b7d0;
+  background: none;
+  border-color: transparent;
+  min-height: 30px;
+  padding: 5px;
+}
+#seeAll {
+  color: var(--blue);
+}
+#seeAll:hover {
+  text-decoration: underline;
+}
+#seeAll svg {
+  width: 15px;
+}
+.cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.projectCard {
+  position: relative;
+  border-radius: 12px;
+  --hue: #7accff;
+  background: #111c2b;
+}
+.projectCard:hover {
+  border-color: #4a6d8c;
+}
+.projectCard.fleet {
+  --hue: #71dfbe;
+}
+.projectCard.trainer {
+  --hue: #80f1ea;
+}
+.projectCard.recovery {
+  --hue: #ffb66b;
+}
+.projectCard.custom {
+  --hue: #c0b4ff;
+}
+.openCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  white-space: normal;
+}
+.openCard:focus-visible {
+  outline-offset: -2px;
+}
+.openCard:hover {
+  background: #152235;
+}
+.openCard canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.35;
+  object-fit: cover;
+  background: #10243b;
+  border-bottom: 1px solid var(--edge);
+}
+.cardBody {
+  display: grid;
+  gap: 6px;
+  padding: 17px 18px 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  align-content: start;
+}
+.category {
+  color: var(--hue);
+  font-size: 11px;
+  gap: 7px;
+  font-weight: 550;
+  letter-spacing: 0.15px;
+}
+.category svg {
+  width: 15px;
+  height: 15px;
+}
+.openCard strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+.brief,
+.cardDate {
+  color: #a2b3c6;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.cardDate {
+  font-size: 12px;
+}
+.cardButtons {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  gap: 4px;
+}
+.cardButtons button[aria-label] {
+  min-height: 31px;
+  min-width: 31px;
+  padding: 6px;
+  background: #0a1523a8;
+  border: 1px solid #ffffff25;
+  color: #dce8f7;
+}
+.cardButtons .manage svg {
+  stroke-width: 3.5;
+}
+#myGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+#myGrid .openCard,
+.listMode .openCard {
+  flex-direction: row;
+  align-items: center;
+  padding-right: 90px;
+}
+#myGrid .cardButtons,
+.listMode .cardButtons {
+  top: 50%;
+  transform: translateY(-50%);
+}
+#myGrid .openCard canvas,
+.listMode .openCard canvas {
+  width: 105px;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  border: none;
+}
+#myGrid .cardBody,
+.listMode .cardBody {
+  margin-left: 105px;
+  padding: 15px;
+}
+#myGrid .openCard strong,
+.listMode .openCard strong {
+  font-size: 15px;
+}
+#projects.listMode .cards {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+#mySection .projectHeading {
+  margin-top: 0;
+}
+#emptyProjects {
+  display: grid;
+  justify-items: center;
+  padding: 65px 10px;
+  text-align: center;
+}
+#emptyProjects p {
+  margin-bottom: 18px;
+}
+.studioDialog {
+  width: min(440px, 93vw);
+  color: #eef6ff;
+  padding: 0;
+  border-radius: 14px;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.studioDialog .strip {
+  padding: 15px 22px;
+}
+.studioDialog h2 {
+  font-size: 18px;
+}
+.dialogContent,
+.dialogContent label {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.dialogContent {
+  padding: 22px;
+}
+.dialogContent label {
+  gap: 7px;
+  color: #c9daec;
+  font-size: 13px;
+  font-weight: 500;
+}
+.dialogContent :is(input, textarea, select) {
+  display: block;
+  background: #0b131f;
+  border: 1px solid #36475d;
+  font: 14px system-ui;
+  padding: 10px 12px;
+  color: white;
+  width: 100%;
+  min-width: 0;
+  border-radius: 7px;
+  resize: vertical;
+}
+.dialogContent p {
+  font-size: 13px;
+  margin: 0;
+}
+.dialogContent #templateHint {
+  margin-top: -7px;
+}
+.dialogActions {
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+.dialogContent :is(#detailTitle, #detailNotes) {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.dialogContent #deleteLocal,
+#storageWarning,
+#editMessage,
+#leaveError {
+  color: var(--red);
+}
+#studioToast {
+  position: fixed;
+  z-index: 60;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #21334a;
+  color: #eaf4ff;
+  border: 1px solid #465f7d;
+  border-radius: 9px;
+  box-shadow: 0 12px 30px #03090f44;
+  max-width: 90vw;
+  width: max-content;
+  padding: 13px 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#cover {
+  left: auto;
+}
+#projects .openCard canvas {
+  position: static;
+  height: auto;
+  cursor: pointer;
+  touch-action: auto;
+  pointer-events: none;
+}
+#myGrid .openCard canvas,
+#projects.listMode .openCard canvas {
+  position: absolute;
+  height: 100%;
+  right: auto;
+}
+#projectEditor form {
+  margin: 0;
+}
+#projects .cardBody {
+  flex: 1;
+}
+#rail button {
+  display: flex;
+}
+body:not(.cinema) .tab:not(#projects) article,
+body:not(.cinema) #ribbon,
+details {
+  border-radius: 11px;
+}
+body .mission {
+  gap: 10px;
+  padding-block: 14px;
+}
+body .mission > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+body .mission .eyebrow {
+  margin: 0;
+  font: 12px system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+body #presets {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  background-color: var(--panel);
+  padding: 6px 37px 6px 12px;
+  background-position: right 10px center;
+  background-size: 15px;
+}
+body #orbit {
+  font: 12px var(--mono);
+  gap: 12px;
+  color: #a5b8ce;
+  margin-left: 6px;
+}
+#deck #ribbon {
+  margin-bottom: 12px;
+  background: #101d2c;
+}
+body:not(.cinema) #deck #screen {
+  gap: 12px;
+}
+#deck .split {
+  gap: 14px;
+}
+#deck .side {
+  gap: 12px;
+}
+body:not(.cinema) #deck .viewer .strip {
+  padding-block: 7px;
+}
+body:not(.cinema) #deck .timeline {
+  padding-block: 12px;
+}
+#deck #ribbon button {
+  padding-block: 10px;
+}
+@media (min-width: 961px) {
+  body:not(.cinema) #deck .stage {
+    min-height: clamp(315px, calc(100dvh - 480px), 580px);
+  }
+  body #deck .split {
+    grid-template-columns: minmax(0, 1fr) clamp(322px, 24vw, 380px);
+  }
+  body:not(.cinema) #deck .side #log {
+    max-height: clamp(120px, calc(100dvh - 710px), 320px);
+  }
+}
+@media (min-width: 1151px) and (max-width: 1350px), (min-width: 961px) and (max-width: 1080px) {
+  #orbit span:nth-child(2),
+  body .mission .eyebrow {
+    display: none;
+  }
+  .appbar,
+  main {
+    padding-inline: 18px;
+  }
+  #deck .timeline .controls {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #deck .timeline .row {
+    gap: 2px;
+  }
+  #deck .timeline .controls button {
+    padding-inline: 8px;
+  }
+  #deck #ribbon button {
+    padding-inline: 12px;
+  }
+  #deck .viewer .strip {
+    gap: 6px;
+  }
+  #deck .toolbar {
+    gap: 2px;
+  }
+}
+@media (max-height: 850px) {
+  #rail .railLabel {
+    margin-top: 14px;
+    margin-bottom: 3px;
+  }
+  .identity {
+    padding-bottom: 12px;
+    margin-bottom: 0;
+  }
+  #rail button {
+    min-height: 34px;
+    padding-block: 7px;
+  }
+  #railBottom {
+    padding-top: 17px;
+  }
+  #projects {
+    padding-top: 22px;
+  }
+  .libraryHeader {
+    margin-bottom: 18px;
+  }
+  .featureCopy {
+    padding-block: 24px;
+  }
+  #featured {
+    min-height: 284px;
+  }
+  .projectHeading {
+    margin: 19px 0 11px;
+  }
+  .openCard canvas {
+    aspect-ratio: 2.65;
+  }
+  .appbar {
+    height: 56px;
+  }
+}
+@media (max-width: 1150px) {
+  body {
+    --rail: 0px;
+  }
+  #rail {
+    width: min(280px, 86vw);
+    visibility: hidden;
+  }
+  body.drawer #rail {
+    visibility: visible;
+  }
+  body.drawer {
+    overflow: hidden;
+  }
+  #rail #hideRail {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    position: absolute;
+    top: 22px;
+    right: 4px;
+  }
+  #shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #020814aa;
+    z-index: 31;
+    border: 0;
+    border-radius: 0;
+  }
+}
+@media (max-width: 960px) {
+  body .mission .eyebrow,
+  #orbit span:nth-child(4) {
+    display: none;
+  }
+  body #orbit {
+    font-size: 11px;
+    gap: 8px;
+    margin: 0;
+    padding-left: 10px;
+  }
+  body .mission {
+    gap: 7px;
+  }
+  .featureCopy {
+    width: 51%;
+    padding: 24px;
+  }
+  #featured .row button {
+    padding-inline: 11px;
+  }
+  #featured p {
+    font-size: 13px;
+  }
+  .cards {
+    gap: 12px;
+  }
+  .cardBody {
+    padding: 13px 13px 17px;
+  }
+  .openCard strong {
+    font-size: 15px;
+  }
+  .appbar,
+  main {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 780px) {
+  #projects {
+    padding: 23px 0;
+  }
+  #editProject {
+    max-width: 55%;
+  }
+  .featureCopy {
+    width: 54%;
+    padding: 22px;
+  }
+  .appbar,
+  .libraryHeader,
+  #hubActions,
+  #fileActions {
+    gap: 7px;
+  }
+  #editProject {
+    margin-right: auto;
+  }
+  #toolTitle {
+    display: none;
+  }
+  #top .workTitle {
+    font-size: 12px;
+  }
+  #featured h2 {
+    font-size: 27px;
+  }
+  #featured .row button {
+    font-size: 12px;
+  }
+  #projects :is(#myGrid, .cards) {
+    grid-template-columns: 1fr;
+  }
+  .projectCard .openCard {
+    flex-direction: row;
+    align-items: center;
+    padding-right: 85px;
+  }
+  #projects .projectCard .openCard canvas {
+    width: 98px;
+    position: absolute;
+    height: 100%;
+    right: auto;
+  }
+  #projects .projectCard .cardBody {
+    margin-left: 98px;
+    padding: 14px;
+  }
+  #projects .projectCard .cardButtons {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .query {
+    width: min(40vw, 260px);
+  }
+  .libraryHeader h1 {
+    font-size: 24px;
+  }
+  body .mission {
+    flex-wrap: wrap;
+  }
+  body #orbit {
+    width: 100%;
+    order: 5;
+    padding: 0;
+    border: 0;
+  }
+  body #orbit span {
+    display: inline;
+  }
+}
+@media (max-width: 680px) {
+  body #top .workTitle {
+    display: none;
+  }
+  #openProject {
+    margin-left: auto;
+  }
+  #featured {
+    align-items: flex-end;
+    min-height: 0;
+    padding-top: clamp(160px, 45vw, 250px);
+  }
+  #cover {
+    top: 0;
+    width: 100%;
+    height: clamp(208px, 57vw, 310px);
+  }
+  #featured:before {
+    background: linear-gradient(0deg, #101e32 0%, #101e32 54%, transparent 77%);
+  }
+  .featureCopy {
+    width: 100%;
+    padding: 12px 21px 23px;
+  }
+  #featured h2 {
+    font-size: 29px;
+    margin: 10px 0;
+  }
+  #featured p {
+    max-width: 420px;
+  }
+  #featured .row button {
+    flex: 1;
+    max-width: 170px;
+    padding-inline: 5px;
+  }
+  #featured .specs {
+    margin: 13px 0 18px;
+  }
+  #featured #starFeature {
+    top: 10px;
+    right: 10px;
+  }
+  #saveProject span {
+    display: none;
+  }
+  #projects .projectCard .cardBody {
+    margin-left: 84px;
+    padding: 13px;
+  }
+  #projects .projectCard .openCard canvas {
+    width: 84px;
+  }
+  .projectCard .openCard:has(.brief) {
+    padding-right: 0;
+  }
+  .libraryHeader {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .libraryHeader .query {
+    width: 100%;
+    order: 3;
+  }
+  .libraryHeader h1 {
+    font-size: 25px;
+  }
+  #projects .projectHeading {
+    margin-top: 20px;
+  }
+  #projects #mySection .projectHeading {
+    margin-top: 0;
+  }
+  #featured .row {
+    gap: 8px;
+  }
+  body #presets {
+    max-width: 39vw;
+  }
+  #top #editProject {
+    padding-inline: 0;
+    max-width: calc(100% - 141px);
+  }
+}
+@media (max-width: 540px) {
+  .appbar,
+  main {
+    padding-inline: 12px;
+  }
+  .appbar {
+    height: 56px;
+  }
+  #projects {
+    padding-top: 16px;
+  }
+  .libraryHeader {
+    margin-bottom: 16px;
+  }
+  #projects .projectCard .cardButtons {
+    right: 8px;
+    gap: 3px;
+  }
+  #projects .projectCard .cardBody {
+    padding: 13px 9px;
+    margin-left: 73px;
+  }
+  #projects .projectCard .openCard canvas {
+    width: 73px;
+  }
+  #projects .projectCard .openCard:not(:has(.brief)) {
+    padding-right: 43px;
+  }
+  #projects #myGrid .openCard {
+    padding-right: 73px;
+  }
+  #projects .cardBody strong {
+    font-size: 14px;
+  }
+  .projectHeading h2 {
+    font-size: 16px;
+  }
+  .category {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .category svg {
+    width: 13px;
+  }
+  .projectHeading #sortProjects {
+    padding: 0;
+  }
+  body #archive {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  body #archive svg {
+    display: none;
+  }
+  body #presets {
+    font-size: 13px;
+    padding-left: 8px;
+  }
+  body #orbit {
+    gap: 5px 10px;
+    justify-content: space-between;
+  }
+  body .mission {
+    padding-block: 10px;
+  }
+  body #orbit span:nth-child(4) {
+    display: none;
+  }
+  body #deck #ribbon button {
+    padding-block: 7px;
+  }
+  .cardDate {
+    font-size: 11px;
+  }
+  #top #editProject {
+    min-width: 0;
+    flex: 1;
+  }
+  #projects .brief {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  #top #openProject,
+  #newProject,
+  #saveProject {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  #top #editProject {
+    font-size: 13px;
+  }
+  .featureCopy {
+    padding-inline: 14px;
+  }
+  #featured .row button {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #featured h2 {
+    font-size: 25px;
+  }
+  #featured .specs {
+    gap: 14px;
+  }
+  #featured .specs span {
+    font-size: 11px;
+  }
+  #projects #myGrid .openCard canvas {
+    display: none;
+  }
+  #projects #myGrid .cardBody {
+    margin-left: 0;
+  }
+  #orbit span:nth-child(2) {
+    display: none;
+  }
+  body #presets {
+    max-width: 38vw;
+  }
+}
+@media print {
+  body {
+    padding: 0;
+  }
+  #rail,
+  #top,
+  #shade,
+  #studioToast {
+    display: none;
+  }
+}
+.mission .tools button:is(#export, #import) svg {
+  display: block;
+}
+#rail nav button {
+  padding-block: 8px;
+}
+@media (max-width: 680px) {
+  #hubActions::before {
+    content: "Tandem";
+    font-weight: 650;
+    letter-spacing: -0.25px;
+  }
+}
+@media (max-width: 370px) {
+  #hubActions::before {
+    font-size: 12px;
+  }
+  #top #openProject,
+  #newProject {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@media (min-width: 681px) and (max-width: 1365px) {
+  #cover {
+    width: 62%;
+    right: -3%;
+  }
+  #featured:before {
+    background: linear-gradient(90deg, #101f33, #102038 41%, #102038bb 45%, transparent 55%);
+  }
+  .featureCopy {
+    width: 47%;
+  }
+}
+@media (min-width: 681px) and (max-width: 814px) {
+  #featured .featureCopy {
+    padding-inline: 18px;
+    width: 48%;
+  }
+  #featured .row {
+    gap: 6px;
+  }
+  #featured .row button {
+    padding-inline: 7px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}
+</style>
   <!--
 MIT License
 
@@ -3377,52 +4319,157 @@ SOFTWARE.
 -->
 </head>
   <body>
-    <header>
-      <div class="bar">
+    <button id="shade" hidden aria-label="Close sidebar" tabindex="-1"></button>
+    <aside id="rail" aria-label="Studio sidebar">
+      <div class="identity">
         <div class="brand">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3.8" transform="rotate(-40 24 24)">
-              <ellipse cx="24" cy="24" rx="21" ry="10" />
-              <path d="M12 26a13 13 0 0 0 24-4" stroke="#f4f6fb" />
-              <circle cx="40" cy="17" r="4" fill="currentColor" />
-            </g>
-            <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
-          ><b>TANDEM</b>
+          <svg viewBox="0 0 44 44" aria-hidden="true" fill="none">
+            <circle cx="22" cy="22" r="13" stroke="currentColor" stroke-width="2" />
+            <path d="M12 10a16 16 0 0 1 21 1M11 33a16 16 0 0 0 21 1" stroke="#deefff" stroke-width="2" />
+            <ellipse
+              cx="22"
+              cy="22"
+              rx="22"
+              ry="6.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              transform="rotate(-35 22 22)"
+            />
+            <circle cx="38" cy="9" r="3.6" fill="#e4f6ff" />
+          </svg>
+          <b>Tandem</b>
         </div>
-        <nav aria-label="Workspace">
-          <button data-tab="deck" data-icon="deck">Flight deck</button>
-          <button data-tab="scenario" data-icon="orbit">Scenario</button>
-          <button data-tab="plan" data-icon="sliders">Mission plan</button>
-          <button data-tab="pilot" data-icon="pilot">Docking</button>
-          <button data-tab="recovery" data-icon="compare">Recovery</button>
-          <button data-tab="fleet" data-icon="fleet">Fleet</button>
-          <button data-tab="ground" data-icon="globe">Ground</button>
-          <button data-tab="systems" data-icon="pulse">Systems</button>
-          <button data-tab="design" data-icon="grid">Design lab</button>
-          <button data-tab="batch" data-icon="bars">Stress test</button>
-          <button data-tab="review" data-icon="report">Review</button>
-        </nav>
-        <div class="tools">
-          <input hidden id="file" type="file" accept=".json,application/json" />
-          <button id="import" data-icon="up" title="Load a JSON plan">Import<span> plan</span></button>
-          <button id="export" data-icon="down" title="Download the active plan as JSON">
-            Save<span> plan</span>
+        <span>CubeSat Studio</span>
+        <button id="hideRail" aria-label="Close menu" data-icon="close"></button>
+      </div>
+      <div id="hubNav">
+        <div class="railLabel">Workspace</div>
+        <button data-hub="all" data-icon="archive">All projects</button>
+        <button data-hub="starred" data-icon="star">Starred</button>
+        <button data-hub="templates" data-icon="grid">Templates</button>
+        <div class="railLabel">Quick start</div>
+        <button data-start-project="custom" data-icon="sliders">Design a mission</button>
+        <button data-start-project="trainer" data-icon="pilot">Practice docking</button>
+        <button data-start-project="orbit" data-icon="orbit">Analyze an orbit</button>
+        <div id="recentLinks"></div>
+      </div>
+      <nav aria-label="Workspace" id="toolNav" hidden>
+        <button id="backHome" data-icon="left">All projects</button>
+        <div class="railLabel">Mission</div>
+        <button data-tab="deck" data-icon="deck">Flight deck</button>
+        <button data-tab="plan" data-icon="sliders">Mission plan</button>
+        <button data-tab="pilot" data-icon="pilot">Docking trainer</button>
+        <button data-tab="recovery" data-icon="compare">Recovery</button>
+        <div class="railLabel">Operations</div>
+        <button data-tab="scenario" data-icon="orbit">Scenario</button>
+        <button data-tab="fleet" data-icon="fleet">Fleet</button>
+        <button data-tab="ground" data-icon="globe">Ground</button>
+        <button data-tab="systems" data-icon="pulse">Systems</button>
+        <div class="railLabel">Analysis</div>
+        <button data-tab="design" data-icon="grid">Design lab</button>
+        <button data-tab="batch" data-icon="bars">Stress test</button>
+        <button data-tab="review" data-icon="report">Review</button>
+        <button data-tab="methods" data-icon="book" id="methodsLink">Research notebook</button>
+      </nav>
+      <div id="railBottom">
+        <button id="help" data-icon="help">Quick guide</button>
+        <div id="localStatus"><i></i><span>Local workspace</span></div>
+      </div>
+    </aside>
+    <header id="top">
+      <div class="appbar">
+        <button
+          id="openRail"
+          aria-controls="rail"
+          aria-expanded="false"
+          aria-label="Toggle sidebar"
+          data-icon="panel"
+        ></button>
+        <div id="hubActions">
+          <span class="workTitle">Tandem CubeSat Studio</span>
+          <input hidden id="projectFile" type="file" accept=".json,application/json" />
+          <button id="openProject" data-icon="up" aria-label="Open project file">Open file</button>
+          <button id="newProject" data-icon="plus" class="primary">New project</button>
+        </div>
+        <div id="fileActions" hidden>
+          <button id="editProject" title="Edit project name and notes">
+            <span id="projectTitle"></span>
           </button>
-          <button data-tab="methods" data-icon="book" aria-label="Research notebook" id="methodsLink">
-            <span>Methods</span>
-          </button>
-          <button id="help" data-icon="help" aria-label="Quick guide"></button>
+          <span id="toolTitle"></span>
+          <button id="saveProject" data-icon="save" class="primary">Save<span> project</span></button>
+          <button id="downloadProject" data-icon="down" aria-label="Download project JSON"></button>
         </div>
       </div>
     </header>
     <main>
+      <section id="projects" class="tab" hidden>
+        <div class="libraryHeader">
+          <h1 id="libraryTitle">All projects</h1>
+          <label class="query" data-icon="search"
+            ><input type="search" id="findProject" placeholder="Search projects" aria-label="Search projects"
+          /></label>
+          <div class="layoutSwitch">
+            <button data-layout="grid" data-icon="grid" aria-label="Grid view" aria-pressed="true"></button>
+            <button data-layout="list" data-icon="list" aria-label="List view" aria-pressed="false"></button>
+          </div>
+        </div>
+        <p id="storageWarning" role="alert" hidden></p>
+        <section id="mySection" hidden>
+          <div class="projectHeading">
+            <h2>My projects</h2>
+            <select id="sortProjects" aria-label="Sort saved projects">
+              <option value="recent">Recently saved</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div id="myGrid" class="cards"></div>
+        </section>
+        <article id="featured">
+          <canvas aria-hidden="true" id="cover"></canvas>
+          <div class="featureCopy">
+            <div class="kicker"><i></i>Featured mission</div>
+            <h2>CubeSat docking</h2>
+            <p>Fly two satellites in formation and guide them back to separate docking ports on Kestrel.</p>
+            <div class="specs">
+              <span data-icon="orbit">510 km LEO</span><span data-icon="fleet">3 spacecraft</span>
+            </div>
+            <div class="row">
+              <button id="openFeatured" class="primary">Open project</button>
+              <button id="previewDock" data-icon="play">Replay docking</button>
+            </div>
+          </div>
+          <button
+            id="starFeature"
+            data-icon="star"
+            aria-label="Star CubeSat docking"
+            aria-pressed="false"
+          ></button>
+        </article>
+        <section id="examples">
+          <div class="projectHeading">
+            <h2 id="examplesTitle">Example projects</h2>
+            <button id="seeAll">All templates</button>
+          </div>
+          <div id="exampleGrid" class="cards"></div>
+        </section>
+        <div id="emptyProjects" hidden>
+          <h2></h2>
+          <p></p>
+          <button>View all projects</button>
+        </div>
+      </section>
       <section class="mission">
         <div>
-          <label class="eyebrow" for="presets">Mission scenario</label>
+          <label class="eyebrow" for="presets">Flight plan</label>
           <select id="presets"></select>
         </div>
         <div id="orbit" class="tags"></div>
         <button id="archive" data-icon="archive">Missions</button>
+        <div class="tools">
+          <input hidden id="file" type="file" accept=".json,application/json" />
+          <button id="import" data-icon="up" aria-label="Import flight plan"></button>
+          <button id="export" data-icon="down" aria-label="Download flight plan"></button>
+        </div>
         <button class="edit" data-go="plan" data-icon="sliders">Edit plan</button>
       </section>
       <div role="alert" id="error" hidden></div>
@@ -3521,20 +4568,6 @@ SOFTWARE.
               <div id="log" class="events"></div>
             </article>
           </div>
-        </div>
-        <div class="op-launch">
-          <button data-go="scenario" data-icon="orbit">
-            <span>Scenario studio<small>Analyze orbits with Python and MATLAB</small></span>
-          </button>
-          <button data-go="recovery" data-icon="compare">
-            <span>Recovery lab<small>Compare two flights and validate a fix</small></span>
-          </button>
-          <button data-go="fleet" data-icon="fleet">
-            <span>Constellation control<small>Schedule observations and ground links</small></span>
-          </button>
-          <button data-go="methods" data-icon="book">
-            <span>Research notebook<small>Verify this flight and export evidence</small></span>
-          </button>
         </div>
       </section>
       <section class="tab" id="scenario" hidden>
@@ -3931,10 +4964,7 @@ SOFTWARE.
             <span class="muted">Commands stay on the same mission clock when leg times change.</span
             ><button class="primary" type="submit">Run mission</button>
           </div>
-          <p>
-            Edits take effect when you run the mission. Saving a plan exports the last simulation. Selecting
-            another scenario replaces pending edits.
-          </p>
+          <p>Run mission applies edits before you save. Selecting another scenario replaces pending edits.</p>
         </form>
       </section>
       <section id="pilot" class="tab" hidden>
@@ -4319,10 +5349,71 @@ SOFTWARE.
         </details>
       </section>
       <footer>
-        <span>TANDEM &nbsp; / &nbsp; CUBESAT MISSION STUDIO</span
-        ><span>Educational simulation · No flight data</span>
+        <span>TANDEM &nbsp; / &nbsp; CUBESAT STUDIO</span><span>Educational simulation · No flight data</span>
       </footer>
     </main>
+    <div id="studioToast" hidden role="status"></div>
+    <dialog id="projectEditor" class="studioDialog">
+      <form id="projectForm">
+        <div class="strip">
+          <h2 id="projectHeading">New project</h2>
+          <button type="button" data-discard data-icon="close" aria-label="Cancel"></button>
+        </div>
+        <div class="dialogContent">
+          <label
+            >Project name<input
+              id="projectName"
+              type="text"
+              maxlength="72"
+              required
+              placeholder="Name your project"
+              autocomplete="off"
+          /></label>
+          <label id="templateLabel">Start with<select id="template"></select></label>
+          <p id="templateHint"></p>
+          <label
+            >Notes<textarea
+              id="projectNotes"
+              maxlength="1200"
+              rows="3"
+              placeholder="Describe the objective or record assumptions"
+            ></textarea>
+          </label>
+          <p id="editMessage" role="alert" hidden></p>
+          <div class="dialogActions">
+            <button type="button" data-discard>Cancel</button
+            ><button id="commitProject" type="submit" class="primary">Create project</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="projectMenu" class="studioDialog">
+      <div class="strip">
+        <h2>Project details</h2>
+        <button data-discard data-icon="close" aria-label="Close"></button>
+      </div>
+      <div class="dialogContent">
+        <h3 id="detailTitle"></h3>
+        <p id="detailNotes"></p>
+        <button id="renameLocal" data-icon="edit">Edit name and notes</button>
+        <button id="copyLocal" data-icon="compare">Duplicate</button>
+        <button id="downloadLocal" data-icon="down">Download project</button>
+        <button id="deleteLocal" data-icon="trash">Delete project</button>
+      </div>
+    </dialog>
+    <dialog id="leaveProject" class="studioDialog">
+      <div class="strip">
+        <h2>Save your changes?</h2>
+        <button data-discard data-icon="close" aria-label="Cancel"></button>
+      </div>
+      <div class="dialogContent">
+        <p>The project has unsaved changes. Save a local copy or download a file before leaving.</p>
+        <button id="saveAndLeave" class="primary">Save and return</button>
+        <button id="downloadAndStay">Download and keep editing</button>
+        <button id="leaveAnyway">Discard changes</button>
+        <p role="alert" id="leaveError"></p>
+      </div>
+    </dialog>
     <div id="filmNotice" role="status" hidden></div>
     <dialog id="filmSettings">
       <div class="strip">
@@ -4440,6 +5531,13 @@ SOFTWARE.
         <button id="dismiss" data-icon="close" aria-label="Close"></button>
       </div>
       <div class="panel">
+        <h3>Start a project</h3>
+        <p>
+          Open an example or choose New project to start from a template. Use the sidebar to change tools.
+          Select the project name to edit your notes. Save project keeps a copy in this browser. Download
+          project includes the applied flight plan, comparison, training setup, scenario and fleet in one JSON
+          file. Apply form edits first. Open file restores these inputs and recalculates results.
+        </p>
         <h3>One carrier. Two viewpoints.</h3>
         <p>
           Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold a
@@ -4448,7 +5546,7 @@ SOFTWARE.
         </p>
         <h3>Rehearse the return</h3>
         <p>
-          The initial view opens in the survey. Replay docking jumps to the final return at 5× speed. Aster
+          CubeSat docking opens during the survey. Replay docking jumps to the final return at 5× speed. Aster
           mates with port A and Nova with port B. Green clamps mark a successful simulated latch. Restart at
           zero, press Space to play or pause, and use the arrow keys to step by a second. Select any event to
           inspect that instant. Drag to orbit or track a deputy with the camera menu.
@@ -9073,7 +10171,17 @@ const Studio = (() => {
       }
       if (id === "design") compare();
     }
-    return { bind, frame, tab, freeze, practiceCamera };
+    function prepareProject(data) {
+      exercise = null;
+      pin(T.simulate(data.comparison), "Project baseline");
+      $("pilotWho").value = data.pilot;
+      $("lesson").value = data.lesson;
+      $("steering").value = "auto";
+      $("trainingView").value = "external";
+      flight = null;
+      $("trainingView").onchange();
+    }
+    return { bind, frame, tab, freeze, practiceCamera, prepareProject, comparison: () => base.plan };
   }
   return { create };
 })();
@@ -10947,18 +12055,21 @@ const Operations = (() => {
       fTime.pause();
       $("fFile").click();
     });
+    let importGeneration = 0;
     $("fFile").onchange = async (e) => {
       const file = e.target.files[0];
       e.target.value = "";
       if (!file) return;
+      const generation = ++importGeneration;
       try {
         if (file.size > 65536) throw Error("Fleet files must be under 64 KB.");
         const item = F.decode(await file.text());
+        if (importGeneration !== generation) return;
         load(item.plan, "Imported fleet", 0);
         config = item.config;
         switchTo("fleet");
       } catch (e) {
-        text("fNote", "Could not open fleet. " + e.message);
+        if (importGeneration === generation) text("fNote", "Could not open fleet. " + e.message);
       }
     };
     new ResizeObserver(() => {
@@ -11485,6 +12596,7 @@ const Operations = (() => {
     on("mCSV", () => csv("checks", audit.checks));
     on("mSave", () => json("evidence", { flight: Trades.brief(active), verification: audit }));
     function bind(sim, name) {
+      importGeneration++;
       clearPairs();
       const sameNetwork =
         active && ["network", "latitude", "longitude"].every((k) => active.plan[k] === sim.plan[k]);
@@ -11505,6 +12617,7 @@ const Operations = (() => {
       $("rCase").value = sim.summary.success && name === "Stereo survey" ? "Jammed collar" : "";
     }
     function tab(id) {
+      if (id === "projects") importGeneration++;
       fTime.pause();
       rTime.pause();
       picking = false;
@@ -11520,7 +12633,13 @@ const Operations = (() => {
       }
       if (id === "methods") verify();
     }
-    return { bind, tab };
+    function restoreFleet(data) {
+      config = F.validate(data, Network.sites(active.plan).length);
+      focused = 0;
+      fleet = null;
+      $("fFilter").value = "All";
+    }
+    return { bind, tab, restoreFleet, fleetInputs: () => config };
   }
   return { create };
 })();
@@ -13031,7 +14150,994 @@ const ScenarioUI = (() => {
       } else paint();
       if (connected) synchronize("poll");
     }
-    return { tab, connected };
+    function restore(value) {
+      first = false;
+      focusGroup = "satellites";
+      field = "elevation_deg";
+      page = "access";
+      install(value, "Project", true);
+      center();
+    }
+    return { tab, connected, restore, snapshot: () => (doc ? S.documentOf(doc) : S.pack()) };
+  }
+  return { create };
+})();
+</script>
+    <script>
+"use strict";
+// Project files contain inputs. Results are recomputed by the individual tools.
+const Projects = (() => {
+  const node = typeof require === "function";
+  const T = node ? require("./mission") : Tandem,
+    X = node ? require("./analysis") : Experiment,
+    S = node ? require("./scenario") : Scenario,
+    F = node ? require("./fleet") : Fleet,
+    N = node ? require("./network") : Network;
+  const tools = [
+    "deck",
+    "plan",
+    "pilot",
+    "recovery",
+    "scenario",
+    "fleet",
+    "ground",
+    "systems",
+    "design",
+    "batch",
+    "review",
+    "methods",
+  ];
+  const templates = {
+    docking: [
+      "CubeSat docking",
+      "Flight deck",
+      "Deploy Aster and Nova, collect stereo observations and guide both satellites back to Kestrel.",
+      "deck",
+      "pilot",
+    ],
+    orbit: [
+      "Indian Ocean survey",
+      "Orbit analysis",
+      "Model ground tracks, station access and radio links. Add calculations from Python or MATLAB.",
+      "scenario",
+      "orbit",
+    ],
+    fleet: [
+      "Coastal watch",
+      "Constellation",
+      "Coordinate six spacecraft across three orbital planes and schedule coastal observations.",
+      "fleet",
+      "fleet",
+    ],
+    recovery: [
+      "Jammed collar",
+      "Fault recovery",
+      "Investigate a failed capture and compare corrective commands against the original flight.",
+      "recovery",
+      "pulse",
+    ],
+    custom: [
+      "Mission design",
+      "Mission plan",
+      "Start with editable flight parameters, then simulate your own deployment and rendezvous.",
+      "plan",
+      "sliders",
+    ],
+    trainer: [
+      "Precision approach",
+      "Docking trainer",
+      "Practice relative motion and final alignment with assisted or manual control.",
+      "pilot",
+      "pilot",
+    ],
+  };
+  const limit = 2 * 1024 * 1024;
+  function validate(o) {
+    if (
+      o?.type !== "Tandem project" ||
+      o.format !== 1 ||
+      typeof o.template !== "string" ||
+      !Object.hasOwn(templates, o.template) ||
+      !tools.includes(o.view)
+    )
+      throw Error("Choose a supported Tandem project.");
+    if (
+      typeof o.name !== "string" ||
+      !o.name.trim() ||
+      o.name.length > 72 ||
+      /[\x00-\x1f]/.test(o.name) ||
+      typeof o.notes !== "string" ||
+      o.notes.length > 1200
+    )
+      throw Error("Use a project name of 1–72 characters and up to 1,200 characters of notes.");
+    if (
+      !Number.isSafeInteger(o.time) ||
+      o.time < 0 ||
+      o.time > 10000 ||
+      !["0", "1"].includes(o.pilot) ||
+      !["standard", "drift", "flight"].includes(o.lesson)
+    )
+      throw Error("Invalid flight time or training settings.");
+    if (!o.fleet || !Object.keys(F.defaults()).every((k) => Object.hasOwn(o.fleet, k)))
+      throw Error("Incomplete fleet configuration.");
+    const plan = T.validate(o.plan);
+    return {
+      type: o.type,
+      format: 1,
+      name: o.name.trim(),
+      notes: o.notes,
+      template: o.template,
+      view: o.view,
+      time: o.time,
+      plan,
+      comparison: T.validate(o.comparison),
+      pilot: o.pilot,
+      lesson: o.lesson,
+      scenario: S.documentOf(o.scenario),
+      fleet: F.validate(o.fleet, N.sites(plan).length),
+    };
+  }
+  function create(template = "docking") {
+    if (!Object.hasOwn(templates, template)) throw Error("Unknown project template.");
+    const [name, , notes, view] = templates[template];
+    const plan = template === "recovery" ? T.presets["Jammed collar"] : T.baseline;
+    return validate({
+      type: "Tandem project",
+      format: 1,
+      name,
+      notes,
+      template,
+      view,
+      plan,
+      comparison: T.baseline,
+      pilot: "0",
+      lesson: "standard",
+      time: plan.outbound + 20,
+      scenario: S.pack(),
+      fleet: F.defaults(),
+    });
+  }
+  function decode(text) {
+    if (typeof text !== "string" || text.length > limit) throw Error("Choose a project file up to 2 MB.");
+    const raw = JSON.parse(text);
+    if (raw?.type === "Tandem project") return validate(raw);
+    if (raw?.type === "Tandem scenario") {
+      const scenario = S.documentOf(raw);
+      return validate({ ...create("orbit"), name: scenario.scenario.name, scenario, notes: "" });
+    }
+    if (raw?.type === "Tandem fleet") {
+      const { config, plan } = F.decode(text);
+      return validate({
+        ...create("fleet"),
+        name: "Imported fleet",
+        plan,
+        fleet: config,
+        notes: "",
+        time: 0,
+      });
+    }
+    return validate({
+      ...create("custom"),
+      name: "Imported flight",
+      plan: X.parse(text),
+      time: 0,
+      notes: "",
+      view: "deck",
+    });
+  }
+  // Keep the previous snapshot intact on failed writes and stale tabs.
+  const key = "tandem.projects.1";
+  function shelf(storage) {
+    let latest = storage.getItem(key);
+    const empty = { projects: [], stars: [] };
+    const library = latest === null ? empty : JSON.parse(latest);
+    if (
+      !Array.isArray(library.projects) ||
+      !Array.isArray(library.stars) ||
+      !library.stars.every((x) => typeof x === "string")
+    )
+      throw Error("Invalid project library.");
+    const seen = new Set();
+    for (const entry of library.projects) {
+      if (
+        typeof entry?.id !== "string" ||
+        !/^p-[a-z0-9-]+$/.test(entry.id) ||
+        seen.has(entry.id) ||
+        !Number.isSafeInteger(entry.updated) ||
+        !Number.isFinite(new Date(entry.updated).getTime())
+      )
+        throw Error("Invalid saved project.");
+      entry.data = validate(entry.data);
+      seen.add(entry.id);
+    }
+    function write(next) {
+      if (storage.getItem(key) !== latest)
+        throw Error("Your library changed in another tab. Download your work and reload.");
+      const text = JSON.stringify(next);
+      storage.setItem(key, text);
+      latest = text;
+      Object.assign(library, next);
+    }
+    function save(id, data) {
+      if (typeof id !== "string" || !/^p-[a-z0-9-]+$/.test(id)) throw Error("Invalid project identifier.");
+      const record = { id, data: validate(data), updated: Date.now() };
+      write({ ...library, projects: [record, ...library.projects.filter((x) => x.id !== id)] });
+    }
+    function remove(id) {
+      write({
+        projects: library.projects.filter((x) => x.id !== id),
+        stars: library.stars.filter((x) => x !== id),
+      });
+    }
+    function star(id) {
+      const stars = library.stars;
+      write({ ...library, stars: stars.includes(id) ? stars.filter((x) => x !== id) : [...stars, id] });
+    }
+    return { library, save, star, remove };
+  }
+  return { create, validate, decode, limit, templates, tools, shelf };
+})();
+if (typeof module === "object") module.exports = Projects;
+</script>
+    <script>
+"use strict";
+// A rendered frame for the featured mission and static, illustrative gallery art.
+const Covers = (() => {
+  const cache = new Map();
+  let preview;
+  function feature(canvas) {
+    if (preview) return;
+    preview = Scene.create(canvas, { ...Horizon.defaults, clean: true, framing: "low", lighting: "blue" });
+    preview.control("plus");
+    preview.control("plus");
+    preview.paint(Tandem.simulate(Tandem.baseline), 665);
+  }
+  function draw(key) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 800;
+    canvas.height = 360;
+    const c = canvas.getContext("2d");
+    c.scale(2, 2);
+    const tau = Math.PI * 2;
+    const color = {
+      orbit: "#53d4ff",
+      fleet: "#52efbc",
+      recovery: "#ffb056",
+      custom: "#a0a3ff",
+      trainer: "#80f1ea",
+      docking: "#67c7fc",
+    }[key];
+    const glow = c.createRadialGradient(200, 80, 3, 200, 80, 225);
+    glow.addColorStop(0, color + "46");
+    glow.addColorStop(1, "#06101d");
+    c.fillStyle = "#020810";
+    c.fillRect(0, 0, 400, 180);
+    c.fillStyle = glow;
+    c.fillRect(0, 0, 400, 180);
+    function ring(x, y, r, stroke, width = 1, from = 0, to = tau) {
+      c.beginPath();
+      c.arc(x, y, r, from, to);
+      c.strokeStyle = stroke;
+      c.lineWidth = width;
+      c.stroke();
+    }
+    function dot(x, y, r, fill) {
+      c.beginPath();
+      c.arc(x, y, r, 0, tau);
+      c.fillStyle = fill;
+      c.fill();
+    }
+    function beacon(x, y) {
+      c.shadowColor = color;
+      c.shadowBlur = 22;
+      dot(x, y, 5, color);
+      dot(x, y, 2.5, "#f5ffff");
+      c.shadowBlur = 0;
+      ring(x, y, 9, color + "77");
+    }
+    function grid(step) {
+      c.fillStyle = color + "1a";
+      for (let i = 0; i < 400; i += step) c.fillRect(i, 0, 0.55, 180);
+      for (let i = 0; i < 180; i += step) c.fillRect(0, i, 400, 0.55);
+    }
+    if (key === "fleet") {
+      c.save();
+      c.translate(210, 125);
+      c.scale(3.25, -3.25);
+      c.translate(-99, 0);
+      c.beginPath();
+      for (const ring of Coast) {
+        ring.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+        c.closePath();
+      }
+      c.fillStyle = "#23605e";
+      c.fill("evenodd");
+      c.strokeStyle = "#66cdb4";
+      c.lineWidth = 0.2;
+      c.stroke();
+      c.restore();
+      grid(22);
+      const sites = Fleet.points("Coastal watch")
+        .slice(0, 6)
+        .map((t) => [210 + (t.lon - 99) * 3.25, 125 - t.lat * 3.25]);
+      for (const [i, j] of [
+        [0, 1],
+        [0, 2],
+        [0, 5],
+        [5, 3],
+        [5, 2],
+        [5, 4],
+      ]) {
+        const [x, y] = sites[i],
+          [a, b] = sites[j];
+        c.beginPath();
+        c.moveTo(x, y);
+        c.quadraticCurveTo((x + a) / 2, (y + b) / 2 - 32, a, b);
+        c.strokeStyle = "#81ffe2";
+        c.lineWidth = 1;
+        c.setLineDash([4, 3]);
+        c.stroke();
+      }
+      c.setLineDash([]);
+      for (const [x, y] of sites) beacon(x, y);
+    } else if (key === "docking" || key === "custom") {
+      grid(20);
+      function craft(x, y, size) {
+        c.save();
+        c.translate(x, y);
+        c.scale(size, size);
+        c.lineWidth = 1.1;
+        c.strokeStyle = "#a4d9fd";
+        for (const sign of [-1, 1]) {
+          c.save();
+          c.scale(1, sign);
+          c.fillStyle = "#325679";
+          c.fillRect(-4, 13, 8, 12);
+          c.fillStyle = "#10335c";
+          c.fillRect(-15, 21, 30, 36);
+          c.strokeRect(-15, 21, 30, 36);
+          c.fillStyle = "#5881aa";
+          for (let j = -1; j <= 1; j++) c.fillRect(j * 7.5 - 0.5, 21, 1, 36);
+          for (let i = 1; i <= 5; i++) c.fillRect(-15, 21 + i * 6, 30, 0.8);
+          c.restore();
+        }
+        c.fillStyle = "#a3c8e5";
+        c.fillRect(-30, -11, 60, 22);
+        c.fillStyle = "#243e55";
+        c.fillRect(-26, -17, 52, 34);
+        c.strokeRect(-26, -17, 52, 34);
+        c.fillStyle = "#be8d4c";
+        c.fillRect(-19, -13, 38, 26);
+        c.fillStyle = "#bbc9d7";
+        c.fillRect(-5, -17, 10, 34);
+        for (const i of [-1, 1]) for (const j of [-1, 1]) dot(22 * i, 12 * j, 1.2, "#dce7f8");
+        c.restore();
+      }
+      c.translate(200, 90);
+      if (key === "custom") {
+        c.strokeStyle = color;
+        c.lineWidth = 1.3;
+        c.setLineDash([4, 3]);
+        c.beginPath();
+        c.moveTo(-135, 36);
+        c.quadraticCurveTo(0, -105, 135, 36);
+        c.lineTo(-135, 36);
+        c.stroke();
+        c.setLineDash([]);
+        ring(0, -33, 49, color + "77");
+        craft(0, -33, 0.65);
+        for (const sign of [-1, 1]) {
+          craft(sign * 135, 36, 0.46);
+          beacon(sign * 66, 36);
+        }
+      } else {
+        c.rotate(-0.19);
+        for (let i = 0; i < 2; i++) ring(0, 0, 83 + i * 14, color + "8a", 1, -0.33, 0.33);
+        c.strokeStyle = color;
+        c.setLineDash([4, 4]);
+        c.beginPath();
+        c.moveTo(-125, 0);
+        c.lineTo(125, 0);
+        c.stroke();
+        c.setLineDash([]);
+        craft(-111, 0, 0.83);
+        craft(0, 0, 1.25);
+        craft(127, 0, 0.83);
+      }
+    } else if (key === "orbit") {
+      const { mask } = Horizon.textureAtlas();
+      const radius = 78;
+      for (let k = 0; k < 220; k++)
+        dot((k * 83.7) % 400, (k * k * 31.1) % 180, k % 4 === 0 ? 0.78 : 0.36, "#cff6ff8a");
+      c.translate(200, 102);
+      const planet = c.createRadialGradient(-41, -58, 0, 0, 0, radius);
+      planet.addColorStop(0, "#1682b9");
+      planet.addColorStop(0.85, "#0b2142");
+      planet.addColorStop(1, "#0d4e85");
+      c.shadowColor = color;
+      c.shadowBlur = 28;
+      dot(0, 0, radius, planet);
+      c.shadowBlur = 0;
+      for (let j = -radius; j < radius; j += 2) {
+        for (let i = -radius; i < radius; i += 2) {
+          const z = Math.sqrt(radius ** 2 - i * i - j * j);
+          if (!Number.isFinite(z)) continue;
+          const lon = (Math.atan2(i, z) / tau + 0.5 + 0.22) % 1,
+            lat = 0.5 + Math.asin(j / radius) / Math.PI;
+          if (mask[Math.floor(lat * 1536) * 3072 + Math.floor(lon * 3072)] > 120) dot(i, j, 0.8, "#a1edff92");
+        }
+      }
+      ring(0, 0, radius, "#91e2ff", 1.2);
+      for (const [index, angle] of [-0.44, 0.37, -0.87].entries()) {
+        c.save();
+        c.rotate(angle);
+        const r = 156 - index * 15;
+        for (const front of [false, true]) {
+          c.save();
+          if (!front) {
+            c.beginPath();
+            c.rect(-400, -400, 800, 800);
+            c.arc(0, 0, radius, 0, tau);
+            c.clip("evenodd");
+          }
+          c.beginPath();
+          c.ellipse(0, 0, r, 30 + index * 6, 0, front ? 0 : Math.PI, front ? Math.PI : tau);
+          c.strokeStyle = front ? (index === 1 ? "#ffcb70" : "#b8ecff") : color + "87";
+          c.lineWidth = front ? 1.2 : 0.7;
+          c.stroke();
+          c.restore();
+        }
+        const u = [0.6, 2.65, 0.95][index];
+        beacon(Math.cos(u) * r, Math.sin(u) * (30 + index * 6));
+        c.restore();
+      }
+    } else if (key === "trainer") {
+      grid(20);
+      c.translate(200, 90);
+      ring(0, 0, 62, color + "af");
+      ring(0, 0, 40, color + "9e");
+      c.strokeStyle = color;
+      c.lineWidth = 1.4;
+      for (let i = 0; i < 4; i++) {
+        c.rotate(tau / 4);
+        c.beginPath();
+        c.moveTo(12, 0);
+        c.lineTo(83, 0);
+        c.stroke();
+        for (let j = -6; j <= 6; j++)
+          ring(0, 0, 67 + (j % 2) * 2, color, 3, j * 0.1 - 0.008, j * 0.1 + 0.008);
+      }
+      ring(0, 0, 8, color);
+      beacon(21, -18);
+      for (const sign of [-1, 1]) {
+        for (let i = -4; i <= 4; i++) {
+          c.fillStyle = i <= 0 ? color : "#396875";
+          c.fillRect(sign * 125, i * 8, i % 2 === 0 ? 25 : 15, 2);
+        }
+      }
+    } else {
+      grid(20);
+      c.translate(200, 90);
+      for (let k = 0; k < 3; k++) {
+        const s = k ? -1 : 1;
+        c.fillStyle = color + "88";
+        c.fillRect(s * 90, -0.5, s * 50, 1);
+        for (let j = 0; j < 5; j++) c.fillRect(s * (120 + j * 5), -19, 1, 6);
+      }
+      dot(0, 0, 74, "#101c29");
+      for (const [r, col, w] of [
+        [86, color + "59", 1],
+        [75, "#08111d", 6],
+        [72, "#73828e", 3],
+        [66, "#273746", 9],
+        [62, "#adc0d2", 1],
+        [53, "#090f18", 14],
+        [45, color, 2],
+        [39, "#5d6c78", 8],
+        [33, "#cfdde1", 1],
+      ])
+        ring(0, 0, r, col, w);
+      for (let j = 0; j < 60; j++) {
+        c.rotate(tau / 60);
+        c.fillStyle = j % 5 === 0 ? color : "#93acbb";
+        c.fillRect(-0.5, 77, 1, j % 5 === 0 ? 7 : 3);
+        if (j % 5 === 0) {
+          dot(0, 66, 3, "#070f17");
+          dot(0, 66, 1.6, "#acb9c0");
+          ring(0, 0, 54, j % 15 === 0 ? color : "#354554", 8, 0, 0.42);
+        }
+        if (j % 15 === 0) {
+          c.fillStyle = color;
+          c.fillRect(-7, 38, 14, 4);
+          c.fillRect(-0.5, 8, 1, 21);
+        }
+      }
+      ring(0, 0, 5, color);
+      dot(0, 0, 1, "#fff");
+      for (let k = 0; k < 4; k++) {
+        c.rotate(tau / 4);
+        c.strokeStyle = color + "bb";
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(95, 15);
+        c.lineTo(95, -15);
+        c.lineTo(88, -15);
+        c.stroke();
+      }
+    }
+    return canvas;
+  }
+  function tile(key) {
+    if (!cache.has(key)) cache.set(key, draw(key));
+    const src = cache.get(key);
+    const canvas = src.cloneNode();
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.getContext("2d").drawImage(src, 0, 0);
+    return canvas;
+  }
+  return { feature, tile };
+})();
+</script>
+    <script>
+"use strict";
+const Workbench = (() => {
+  const $ = (id) => document.getElementById(id);
+  const all = (sel) => [...document.querySelectorAll(sel)];
+  const P = Projects;
+  const dom = (tag, cls, value) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  };
+  function create({ icon, download, load, switchTo, workspace, studio, operations, draftPending, flight }) {
+    const buttons = all("#toolNav [data-tab]");
+    const current = () => document.body.dataset.tab;
+    const narrow = matchMedia("(max-width: 1150px)");
+    let store,
+      project,
+      id,
+      baseline,
+      screen = "all",
+      layout = "grid",
+      timer,
+      collapsed = false,
+      pendingFile = 0;
+    const studioHome = () => current() === "projects";
+    let library = { projects: [], stars: [] };
+    function toast(message) {
+      clearTimeout(timer);
+      $("studioToast").textContent = message;
+      $("studioToast").hidden = false;
+      timer = setTimeout(() => ($("studioToast").hidden = true), 4200);
+    }
+    function explain(e) {
+      if (e.name === "QuotaExceededError")
+        return "Local storage is full. Download a project file to keep your work.";
+      return e.message;
+    }
+    try {
+      store = P.shelf(window.localStorage);
+      library = store.library;
+    } catch {
+      $("storageWarning").hidden = false;
+      $("storageWarning").textContent =
+        "The local library is unavailable. You can still work with project files.";
+      $("localStatus").lastChild.textContent = "File storage only";
+    }
+    function persist(action) {
+      if (!store) throw Error("Local saving is unavailable. Download your project to keep it.");
+      action(store);
+    }
+    function sidebar(show) {
+      const overlay = narrow.matches && show;
+      $("shade").hidden = !overlay;
+      document.body.classList.toggle("drawer", overlay);
+      document.body.classList.toggle("collapsed", collapsed && !narrow.matches);
+      $("openRail").setAttribute("aria-expanded", narrow.matches ? show : !collapsed);
+      $("rail").inert = narrow.matches && !show;
+      $("top").inert = document.querySelector("main").inert = overlay;
+      if (overlay) $("hideRail").focus();
+    }
+    function close() {
+      sidebar(false);
+      $("openRail").focus({ preventScroll: true });
+    }
+    narrow.onchange = () => sidebar(false);
+    $("openRail").onclick = () => {
+      if (!narrow.matches) collapsed = !collapsed;
+      sidebar(true);
+    };
+    $("hideRail").onclick = $("shade").onclick = close;
+    $("help").addEventListener("click", () => sidebar(false));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("shade").hidden && !document.querySelector("dialog[open]")) close();
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key.toLowerCase() === "s" &&
+        !studioHome() &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        $("saveProject").click();
+      }
+    });
+    function tab(view) {
+      sidebar(false);
+      const home = view === "projects";
+      $("hubNav").hidden = $("hubActions").hidden = !home;
+      $("toolNav").hidden = $("fileActions").hidden = home;
+      if (home) renderLibrary();
+      else {
+        $("toolTitle").textContent = buttons.find((b) => b.dataset.tab === view).textContent;
+        $("projectTitle").textContent = project.name;
+        $("editProject").setAttribute("aria-label", "Edit project details for " + project.name);
+      }
+    }
+    function snapshot() {
+      return P.validate({
+        ...project,
+        ...flight(),
+        view: current(),
+        comparison: studio.comparison(),
+        pilot: $("pilotWho").value,
+        lesson: $("lesson").value,
+        scenario: workspace.snapshot(),
+        fleet: operations.fleetInputs(),
+      });
+    }
+    function content({ view, time, ...data }) {
+      return JSON.stringify(data);
+    }
+    const dirty = () => !studioHome() && (draftPending() || baseline !== content(snapshot()));
+    function readyToSave() {
+      if (!draftPending()) return true;
+      $("leaveProject").close();
+      switchTo("plan");
+      toast("Run the mission to apply your edits before saving, or reset changes.");
+      return false;
+    }
+    function open(raw, localId = null, { imported = false, live = false } = {}) {
+      const data = P.validate(raw);
+      pendingFile++;
+      project = data;
+      id = localId;
+      studio.prepareProject(data);
+      const preset = Object.keys(Tandem.presets).find(
+        (key) => JSON.stringify(Tandem.presets[key]) === JSON.stringify(data.plan),
+      );
+      load(data.plan, preset || "Project plan", data.time);
+      operations.restoreFleet(data.fleet);
+      if (!live) workspace.restore(data.scenario);
+      if (data.view !== "deck") switchTo(data.view);
+      baseline = imported ? null : content(snapshot());
+      $("editProject").focus({ preventScroll: true });
+    }
+    function uid() {
+      return "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    }
+    function save() {
+      const key = id || uid();
+      const value = snapshot();
+      persist((db) => db.save(key, value));
+      id = key;
+      baseline = content(value);
+      toast("Project saved in this browser.");
+    }
+    function exportFile(data) {
+      const name = data.name.replace(/[^\p{L}\p{N}._-]+/gu, "-");
+      download("Tandem-" + name + ".json", JSON.stringify(data, null, 2) + "\n", "application/json");
+    }
+    $("saveProject").onclick = () => {
+      if (!readyToSave()) return;
+      try {
+        save();
+      } catch (e) {
+        toast(explain(e));
+      }
+    };
+    $("downloadProject").onclick = () => {
+      if (readyToSave()) exportFile(snapshot());
+    };
+    function goHome() {
+      pendingFile++;
+      project = null;
+      id = null;
+      baseline = null;
+      $("findProject").value = "";
+      screen = "all";
+      switchTo("projects");
+      $("newProject").focus({ preventScroll: true });
+    }
+    $("backHome").onclick = () => {
+      sidebar(false);
+      if (!dirty()) return goHome();
+      studio.freeze();
+      $("leaveError").textContent = "";
+      $("leaveProject").showModal();
+    };
+    $("leaveAnyway").onclick = () => {
+      $("leaveProject").close();
+      goHome();
+    };
+    $("saveAndLeave").onclick = () => {
+      if (!readyToSave()) return;
+      try {
+        save();
+        $("leaveProject").close();
+        goHome();
+      } catch (e) {
+        $("leaveError").textContent = explain(e);
+      }
+    };
+    $("downloadAndStay").onclick = () => {
+      if (readyToSave()) {
+        exportFile(snapshot());
+        $("leaveProject").close();
+      }
+    };
+    window.addEventListener("beforeunload", (e) => {
+      if (dirty()) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    });
+    $("openProject").onclick = () => $("projectFile").click();
+    $("projectFile").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      e.target.value = "";
+      const ticket = ++pendingFile;
+      try {
+        if (file.size > P.limit) throw Error("Choose a project file up to 2 MB.");
+        const data = P.decode(await file.text());
+        if (ticket !== pendingFile || !studioHome()) return;
+        open(data, null, { imported: true });
+        toast("Opened file. Save project to add a local copy.");
+      } catch (err) {
+        if (ticket === pendingFile)
+          toast(err instanceof SyntaxError ? "Choose a valid JSON file." : explain(err));
+      }
+    };
+    function editor(template, record = null) {
+      pendingFile++;
+      sidebar(false);
+      const editing = !!record;
+      const active = editing && !studioHome();
+      const raw = record?.data || P.create(template);
+      $("projectHeading").textContent = editing ? "Project details" : "New project";
+      $("projectName").value = editing ? raw.name : "";
+      $("projectNotes").value = editing ? raw.notes : "";
+      $("templateLabel").hidden = $("templateHint").hidden = editing;
+      $("template").value = raw.template;
+      $("template").onchange();
+      $("commitProject").textContent = editing
+        ? active
+          ? "Apply changes"
+          : "Save changes"
+        : "Create project";
+      $("editMessage").hidden = true;
+      $("projectForm").onsubmit = (e) => {
+        e.preventDefault();
+        try {
+          const value = P.validate({
+            ...(editing ? raw : P.create($("template").value)),
+            name: $("projectName").value,
+            notes: $("projectNotes").value,
+          });
+          if (active) {
+            project = value;
+            $("projectTitle").textContent = value.name;
+            $("editProject").setAttribute("aria-label", "Edit project details for " + value.name);
+          } else {
+            const nextId = record?.id || uid();
+            let local = false;
+            if (store) {
+              try {
+                persist((db) => db.save(nextId, value));
+                local = true;
+              } catch (error) {
+                if (editing || error.name !== "QuotaExceededError") throw error;
+                toast(explain(error));
+              }
+            }
+            if (editing) renderLibrary();
+            else open(value, local ? nextId : null, { imported: !local });
+          }
+          $("projectEditor").close();
+        } catch (err) {
+          $("editMessage").hidden = false;
+          $("editMessage").textContent = explain(err);
+        }
+      };
+      $("projectEditor").showModal();
+      $("projectName").focus();
+    }
+    for (const [key, [name, tool]] of Object.entries(P.templates)) {
+      $("template").add(new Option(name + " · " + tool, key));
+    }
+    $("template").onchange = () => ($("templateHint").textContent = P.templates[$("template").value][2]);
+    $("newProject").onclick = () => editor("custom");
+    $("editProject").onclick = () => {
+      studio.freeze();
+      editor(project.template, { data: project });
+    };
+    for (const b of all("[data-start-project]")) b.onclick = () => editor(b.dataset.startProject);
+    for (const b of all("[data-discard]")) b.onclick = () => b.closest("dialog").close();
+    function details(entry) {
+      const { id: key, data } = entry;
+      const dlg = $("projectMenu");
+      $("detailTitle").textContent = data.name;
+      $("detailNotes").textContent = data.notes || "No project notes.";
+      $("renameLocal").onclick = () => {
+        dlg.close();
+        editor(data.template, entry);
+      };
+      $("downloadLocal").onclick = () => exportFile(data);
+      const change = (fn) => {
+        dlg.close();
+        try {
+          persist(fn);
+          renderLibrary();
+        } catch (e) {
+          toast(explain(e));
+        }
+      };
+      $("copyLocal").onclick = () =>
+        change((db) => db.save(uid(), { ...data, name: data.name.slice(0, 65) + " (copy)" }));
+      $("deleteLocal").onclick = () => {
+        if (confirm("Delete “" + data.name + "” from this browser?")) change((db) => db.remove(key));
+      };
+      dlg.showModal();
+    }
+    function show(which) {
+      screen = which;
+      $("findProject").value = "";
+      sidebar(false);
+      renderLibrary();
+      window.scrollTo(0, 0);
+    }
+    const isStarred = (key) => library.stars.includes(key);
+    function star(b, key, name) {
+      function refresh() {
+        b.setAttribute("aria-pressed", isStarred(key));
+        b.title = (isStarred(key) ? "Unstar " : "Star ") + name;
+        b.setAttribute("aria-label", b.title);
+      }
+      refresh();
+      b.onclick = () => {
+        try {
+          persist((db) => db.star(key));
+          refresh();
+          if (screen === "starred") renderLibrary();
+        } catch (e) {
+          toast(explain(e));
+        }
+      };
+    }
+    function action(label, glyph, cls) {
+      const b = dom("button", cls);
+      b.innerHTML = icon(glyph);
+      b.title = label;
+      b.setAttribute("aria-label", label);
+      return b;
+    }
+    function card(entry, sample, template) {
+      const { id: key, data } = entry;
+      const [, tool, , , symbol] = P.templates[data.template];
+      const article = dom("article", "projectCard " + data.template);
+      const b = dom("button", "openCard");
+      const cover = Covers.tile(data.template);
+      const body = dom("span", "cardBody");
+      const kind = dom("span", "category");
+      kind.innerHTML = icon(symbol);
+      kind.append(tool);
+      body.append(kind, dom("strong", null, data.name));
+      if (template) body.append(dom("span", "brief", data.notes));
+      else if (!sample) {
+        const date = new Date(entry.updated).toLocaleDateString(undefined, {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+        body.append(dom("span", "cardDate", "Saved " + date));
+      }
+      b.append(cover, body);
+      b.onclick = () => (template ? editor(data.template) : open(data, sample ? null : key));
+      b.title = template ? "Create from " + data.name : data.notes || data.name;
+      article.append(b);
+      const extra = dom("div", "cardButtons");
+      if (!template) {
+        const fave = action("Star", "star", "starCard");
+        star(fave, key, data.name);
+        extra.append(fave);
+      }
+      if (!sample) {
+        const menu = action("Manage " + data.name, "more", "manage");
+        menu.onclick = () => details(entry);
+        extra.append(menu);
+      }
+      article.append(extra);
+      return article;
+    }
+    function renderLibrary() {
+      const template = screen === "templates";
+      const query = $("findProject").value.toLowerCase().trim();
+      const visible = ({ id, data }) =>
+        (screen !== "starred" || isStarred(id)) &&
+        [data.name, data.notes, P.templates[data.template][1]].join(" ").toLowerCase().includes(query);
+      const saved = template ? [] : library.projects.filter(visible);
+      if ($("sortProjects").value === "name") saved.sort((a, b) => a.data.name.localeCompare(b.data.name));
+      $("projects").classList.toggle("listMode", layout === "list");
+      const featured = screen === "all" && !query && layout === "grid" && !library.projects.length;
+      $("featured").hidden = !featured;
+      if (featured) {
+        Covers.feature($("cover"));
+        star($("starFeature"), "docking", "CubeSat docking");
+      }
+      const samples = Object.keys(P.templates)
+        .slice(featured ? 1 : 0, template ? undefined : 4)
+        .map((key) => ({ id: key, data: P.create(key) }))
+        .filter(visible);
+      $("libraryTitle").textContent = { all: "All projects", starred: "Starred", templates: "Templates" }[
+        screen
+      ];
+      for (const b of all("[data-hub]")) {
+        if (b.dataset.hub === screen) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      }
+      $("mySection").hidden = !saved.length;
+      $("myGrid").replaceChildren(...saved.map((x) => card(x, false, false)));
+      $("examples").hidden = !samples.length;
+      $("examplesTitle").textContent = template ? "Choose a starting point" : "Example projects";
+      $("seeAll").hidden = screen !== "all";
+      $("exampleGrid").replaceChildren(...samples.map((x) => card(x, true, template)));
+      $("emptyProjects").hidden = !!(saved.length + samples.length);
+      $("emptyProjects").querySelector("h2").textContent = query
+        ? "No matching projects"
+        : "No starred projects";
+      $("emptyProjects").querySelector("p").textContent = query
+        ? "Try another name or search term."
+        : "Select the star on a project to keep it here.";
+      $("recentLinks").replaceChildren();
+      if (library.projects.length) {
+        $("recentLinks").append(dom("div", "railLabel", "Recently saved"));
+        for (const entry of library.projects.slice(0, 4)) {
+          const b = dom("button");
+          b.innerHTML = icon(P.templates[entry.data.template][4]);
+          b.append(dom("span", null, entry.data.name));
+          b.title = entry.data.name;
+          b.onclick = () => open(entry.data, entry.id);
+          $("recentLinks").append(b);
+        }
+      }
+    }
+    $("emptyProjects").querySelector("button").onclick = () => show("all");
+    $("seeAll").innerHTML += " " + icon("right");
+    $("seeAll").onclick = () => show("templates");
+    $("openFeatured").innerHTML += " " + icon("right");
+    $("openFeatured").onclick = () => open(P.create());
+    $("previewDock").onclick = () => {
+      $("openFeatured").click();
+      $("dockReplay").click();
+    };
+    for (const b of all("[data-hub]")) b.onclick = () => show(b.dataset.hub);
+    for (const b of all("[data-layout]"))
+      b.onclick = () => {
+        layout = b.dataset.layout;
+        for (const x of all("[data-layout]")) x.setAttribute("aria-pressed", x === b);
+        renderLibrary();
+      };
+    $("sortProjects").onchange = $("findProject").oninput = renderLibrary;
+    function start() {
+      if (workspace.connected || location.hash === "#scenario") {
+        const data = P.create("orbit");
+        if (workspace.connected) data.name = "Live scenario";
+        open(data, null, { live: workspace.connected });
+      } else if (location.hash === "#deck") open(P.create());
+      else switchTo("projects");
+    }
+    return { start, tab, ticket: () => ++pendingFile, isCurrent: (n) => n === pendingFile };
   }
   return { create };
 })();
@@ -13044,6 +15150,17 @@ const ScenarioUI = (() => {
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    left: "M20 12H4m7-7-7 7 7 7",
+    right: "M4 12h16m-7-7 7 7-7 7",
+    star: "M12 2.6l3 6.2 6.9 1-5 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-5-4.8 6.9-1z",
+    list: "M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1",
+    panel: "M3 4h18v16H3zM9 4v16",
+    save: "M3 3h14l4 4v14H3zM8 3v6h8V3M8 21v-7h8v7",
+    edit: "m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4",
+    search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",
+    trash: "M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7",
+    more: "M4 12h.3m7.7 0h.3m7.7 0h.3",
+
     orbit: "M19 12a7 7 0 1 0-7 7M3 18Q0 13 11 7T22 6Q24 10 12 16T3 18M21 17a2 2 0 1 0-4 0 2 2 0 0 0 4 0",
     code: "m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18",
     fleet: "M10 3h4v4h-4zM2 16h4v4H2zM18 16h4v4h-4zM5 14l4-6m6 0 4 6M8 18h8",
@@ -13108,11 +15225,12 @@ const ScenarioUI = (() => {
     stopAt = null;
     document.body.dataset.tab = tab;
     for (const el of all(".tab")) el.hidden = el.id !== tab;
-    for (const el of all("[data-tab]")) {
+    for (const el of all("button[data-tab]")) {
       el.classList.toggle("active", el.dataset.tab === tab);
       if (el.dataset.tab === tab) el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
     }
+    desk.tab(tab);
     studio.tab(tab);
     operations.tab(tab);
     workspace.tab(tab);
@@ -13441,6 +15559,10 @@ const ScenarioUI = (() => {
     $("fault").value = result.plan.fault;
     $("fault").onchange();
   }
+  function draftPending() {
+    const p = result.plan;
+    return $("fault").value !== p.fault || T.fields.some(([key]) => $("p-" + key).valueAsNumber !== p[key]);
+  }
   $("undo").onclick = populate;
   $("editor").onsubmit = (e) => {
     e.preventDefault();
@@ -13465,11 +15587,13 @@ const ScenarioUI = (() => {
   $("file").onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    const ticket = desk.ticket();
     try {
       if (file.size > 65536) throw Error("Mission files must be under 64 KB.");
-      load(X.parse(await file.text()), "Imported plan", 0);
+      const plan = X.parse(await file.text());
+      if (desk.isCurrent(ticket)) load(plan, "Imported plan", 0);
     } catch (err) {
-      note("Import failed. " + err.message);
+      if (desk.isCurrent(ticket)) note("Import failed. " + err.message);
     }
     e.target.value = "";
   };
@@ -13841,7 +15965,7 @@ const ScenarioUI = (() => {
     report();
     stopAt = null;
     elapsed = 0;
-    t = when;
+    t = Math.max(0, Math.min(when, sim.summary.duration));
     switchTo("deck");
   }
   $("presets").onchange = (e) => {
@@ -13863,6 +15987,17 @@ const ScenarioUI = (() => {
   });
   const operations = Operations.create({ load, switchTo, inspect, download, clock });
   const workspace = ScenarioUI.create({ download, flight: () => result.plan });
+  const desk = Workbench.create({
+    icon,
+    download,
+    load,
+    switchTo,
+    workspace,
+    studio,
+    operations,
+    draftPending,
+    flight: () => ({ plan: result.plan, time: t }),
+  });
   Cinema.connect({
     scene,
     practice: studio.practiceCamera,
@@ -13870,9 +16005,8 @@ const ScenarioUI = (() => {
     now: () => t,
     freeze: studio.freeze,
   });
-  load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
+  desk.start();
   if (workspace.connected || location.hash === "#scenario") {
-    switchTo("scenario");
     window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
   }
 })();

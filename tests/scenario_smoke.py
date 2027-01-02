@@ -16,7 +16,7 @@ from tandem import Tandem
 def exercise(page, path):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
-    page.goto(path.as_uri())
+    page.goto(path.as_uri() + "#deck")
     page.set_default_timeout(13000)
     click, find = page.click, page.locator
 
