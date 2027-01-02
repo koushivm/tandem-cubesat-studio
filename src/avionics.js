@@ -126,6 +126,8 @@ const Avionics = (() => {
   function conditions(v, p, range, speed, limits) {
     const angle = Math.hypot(...v.angle),
       rate = Math.hypot(...v.rate);
+    if (![range, speed, angle, rate].every(Number.isFinite))
+      return { angle, rate, reason: "Invalid capture measurement" };
     const reason =
       range > limits.position
         ? "Position"

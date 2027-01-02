@@ -1,0 +1,722 @@
+/* The header keeps all ten workspaces accessible at compact widths. */
+#methodsLink svg {
+  display: block;
+}
+#methodsLink.active {
+  color: var(--ice);
+  border-color: var(--ice);
+}
+.bar {
+  gap: 10px;
+}
+nav {
+  gap: 2px;
+}
+nav button {
+  padding-inline: 5px;
+  gap: 5px;
+}
+@media (max-width: 1630px) {
+  .tools button span {
+    display: none;
+  }
+}
+@media (max-width: 1530px) {
+  nav button svg {
+    display: none;
+  }
+}
+@media (max-width: 1290px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-top: 8px;
+  }
+  nav {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    height: 43px;
+  }
+  nav button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+  .tools button span {
+    display: inline;
+  }
+}
+@media (max-width: 870px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: auto;
+    gap: 0;
+  }
+  nav button {
+    white-space: normal;
+    padding: 4px 1px;
+    line-height: 1.08;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .tools button span {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  nav button {
+    font-size: 11px;
+  }
+  .tools button {
+    padding-inline: 5px;
+  }
+  #methodsLink,
+  #help {
+    min-width: 26px;
+    padding: 5px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .brand {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 375px) {
+  .tools button {
+    font-size: 11px;
+  }
+  .tools {
+    gap: 2px;
+  }
+  .bar .tools #methodsLink svg {
+    display: block;
+  }
+}
+.ops-title,
+.op-buttons,
+.op-strip,
+.ops-clock,
+.op-switch,
+.op-contact,
+.atlas-key,
+.atlas-zoom,
+#fSites,
+.r-info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ops-title,
+.op-strip,
+.r-info {
+  justify-content: space-between;
+}
+.ops-title h1 {
+  font-size: clamp(22px, 2.1vw, 32px);
+  letter-spacing: -0.9px;
+}
+.ops-kicker,
+.op-stats small {
+  font: 600 11px/1.45 var(--mono);
+  color: var(--ice);
+  letter-spacing: 1.4px;
+}
+.ops-msg {
+  color: #c2d3e6;
+  margin: 7px 0 18px;
+  line-height: 1.6;
+}
+.ops-layout,
+#rSplit,
+.op-methods,
+.op-form,
+.op-stats {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 2.15fr) minmax(330px, 1fr);
+}
+#recovery .ops-layout,
+#methods .ops-layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(380px, 1fr);
+}
+.ops-card {
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--panel);
+  overflow: hidden;
+  min-width: 0;
+}
+.ops-bottom {
+  margin-top: 16px;
+}
+.ops button,
+.op-modal button,
+.ops select,
+.op-modal select {
+  min-height: 33px;
+  padding: 6px 11px;
+  max-width: 100%;
+}
+.ops button[aria-pressed="true"] {
+  background: #183748;
+  border-color: #335669;
+  color: #a6efff;
+}
+.op-strip {
+  padding: 12px 16px;
+  background: #111c2a;
+  border-bottom: 1px solid var(--edge);
+}
+.op-strip h2 {
+  font-size: 15px;
+}
+.op-switch {
+  gap: 2px;
+  padding: 3px;
+  background: #080f19;
+  border-radius: 9px;
+}
+.op-switch button {
+  color: var(--muted);
+  border: 1px solid transparent;
+  background: none;
+}
+.op-section {
+  padding: 16px 18px;
+  min-width: 0;
+}
+.op-section p {
+  font-size: 13px;
+  margin: 3px 0 12px;
+}
+.op-section > p:last-child {
+  margin-bottom: 0;
+}
+.atlas-wrap,
+.r-stage {
+  position: relative;
+  background: #061329;
+  height: clamp(400px, 50vh, 610px);
+  isolation: isolate;
+  overflow: hidden;
+}
+.atlas-overlay,
+.atlas-key,
+.atlas-zoom {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.atlas-overlay {
+  left: 19px;
+  top: 18px;
+  display: grid;
+  gap: 4px;
+  font: 12px var(--mono);
+  letter-spacing: 0.5px;
+  color: #c2ddee;
+  text-shadow: 0 1px 4px black;
+}
+.atlas-overlay b {
+  font: 600 12px var(--mono);
+  color: white;
+}
+.atlas-key {
+  left: 16px;
+  bottom: 14px;
+  font: 11px var(--mono);
+  gap: 12px;
+  padding: 7px 9px;
+  background: #06121fd9;
+  border-radius: 6px;
+  color: var(--hot);
+}
+.atlas-key span:nth-child(2) {
+  color: var(--mint);
+}
+.atlas-key span:last-child {
+  color: #c5acff;
+}
+.atlas-zoom {
+  right: 14px;
+  bottom: 14px;
+  pointer-events: auto;
+}
+.atlas-zoom button {
+  background: #0a1626c9;
+  padding: 5px;
+}
+.ops-clock {
+  padding: 13px 17px 10px;
+}
+.ops-clock b {
+  font: 600 17px var(--mono);
+  margin-left: 5px;
+}
+.ops-clock span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.ops-clock input {
+  flex: 1;
+  min-width: 90px;
+}
+.ops-clock .primary {
+  min-width: 65px;
+}
+.ops-timeline {
+  padding: 0 22px 12px;
+}
+.ops-timeline input {
+  margin: 0 0 4px 34px;
+  width: calc(100% - 34px);
+}
+#fTracks {
+  margin-left: 35px;
+  position: relative;
+}
+#fTracks:after {
+  content: "";
+  height: 100%;
+  width: 1.5px;
+  background: #fff;
+  position: absolute;
+  left: var(--cursor);
+  top: 0;
+  pointer-events: none;
+}
+#fTracks button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  min-height: 15px;
+}
+#fTracks b {
+  position: absolute;
+  right: calc(100% + 9px);
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+#fTracks span {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+#fTracks button:hover span {
+  outline: 1px solid var(--ice);
+}
+.op-foot {
+  border-bottom: 0;
+  border-top: 1px solid var(--edge);
+}
+.op-foot small {
+  flex: 1;
+  min-width: 140px;
+}
+.op-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px;
+}
+.op-stats b {
+  display: block;
+  font: 600 20px/1.5 var(--mono);
+  letter-spacing: -0.8px;
+}
+.op-stats small {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.op-contact {
+  padding: 12px 16px;
+  color: #cee8f4;
+  background: #0b1521;
+  font: 12px var(--mono);
+  border-block: 1px solid var(--edge);
+}
+.op-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: var(--hot);
+}
+.op-dot.alt {
+  background: var(--mint);
+}
+.fleet-side {
+  display: flex;
+  flex-direction: column;
+}
+.op-log {
+  position: relative;
+  height: 320px;
+  flex: 1 1 0;
+  min-height: 270px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.op-log button {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #1c2a39;
+  background: transparent;
+  padding: 11px 16px;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  gap: 16px;
+  white-space: normal;
+}
+.op-log button:hover,
+.op-log button[aria-current] {
+  background: #192e43;
+}
+.op-log time {
+  font: 12px var(--mono);
+  color: var(--ice);
+}
+.op-log button small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.op-table {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ops .op-table table {
+  width: 100%;
+  min-width: 0;
+  font: 12px var(--mono);
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.ops .op-table td,
+.ops .op-table th {
+  padding: 10px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--edge);
+}
+.ops .op-table th {
+  font: 600 12px system-ui;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ops .op-table :is(td, th):first-child {
+  text-align: left;
+}
+.op-table button,
+.ops #rSeeds button {
+  font: 12px var(--mono);
+  min-height: 28px;
+  padding: 5px 8px;
+}
+.op-table button {
+  color: var(--ice);
+}
+.op-section .op-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #0a121e;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.op-modal {
+  width: min(95vw, 660px);
+  max-width: 95vw;
+}
+.op-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 15px 0;
+}
+.op-form label {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 5px;
+  font-size: 13px;
+}
+.op-form input,
+.op-form select {
+  min-width: 0;
+  width: 100%;
+}
+.op-form input[type="text"] {
+  color: white;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #161f2c;
+  padding: 7px 10px;
+}
+#fSites {
+  margin-block: 10px;
+  gap: 8px 16px;
+}
+#fSites label {
+  font-size: 13px;
+}
+#rSplit,
+.op-methods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+#rSplit > div + div {
+  border-left: 1px solid var(--edge);
+}
+#rSplit strong {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.r-stage {
+  height: clamp(270px, 26vw, 420px);
+}
+.r-info {
+  font: 12px var(--mono);
+  color: #ccdaea;
+  border-bottom: 1px solid var(--edge);
+  padding: 12px 16px;
+  min-height: 60px;
+}
+#rReset {
+  margin: 16px 0;
+}
+#rAt {
+  width: 80px;
+}
+#rChanges {
+  padding-top: 16px;
+}
+#rChanges p {
+  margin: 3px 0;
+}
+#rChanges p.ops-kicker {
+  color: var(--ice);
+  font-size: 11px;
+}
+#rSeeds button {
+  min-width: 49px;
+}
+.op-chart {
+  width: 100%;
+  height: auto;
+  background: #081523;
+  border-radius: 10px;
+}
+.op-chart text {
+  fill: #b3c7db;
+  font: 11px var(--mono);
+}
+.op-methods {
+  gap: 23px 30px;
+}
+.op-methods code {
+  display: block;
+  font-size: 13px;
+  color: var(--ice);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 950px) {
+  .ops-layout,
+  #recovery .ops-layout,
+  #methods .ops-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fleet-side .op-log {
+    max-height: 330px;
+  }
+  #fNow .op-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #rSplit,
+  .op-methods {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .r-stage {
+    height: clamp(166px, 51vw, 290px);
+  }
+  .r-info {
+    min-height: 0;
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  #rSplit .op-strip {
+    padding-block: 7px;
+  }
+  .ops-title {
+    gap: 12px;
+  }
+  .ops-title .op-buttons {
+    width: 100%;
+  }
+  .op-buttons,
+  .ops-clock {
+    gap: 5px;
+  }
+  .op-section,
+  .op-strip,
+  .ops-clock {
+    padding: 10px;
+  }
+  .ops button,
+  .ops select,
+  .op-modal button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .op-section .op-stats,
+  #fNow .op-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #rSeek {
+    min-width: 100%;
+    order: 3;
+  }
+  #rSplit > div + div {
+    border: 0;
+  }
+  .op-switch {
+    gap: 0;
+  }
+  .atlas-wrap {
+    height: clamp(308px, 100vw, 450px);
+  }
+  .atlas-key {
+    left: 7px;
+    bottom: 7px;
+    font-size: 10px;
+    gap: 7px;
+  }
+  .atlas-zoom {
+    right: 7px;
+    bottom: 7px;
+    gap: 3px;
+  }
+  .atlas-overlay {
+    top: 10px;
+    left: 10px;
+  }
+  #fViews,
+  #fPages {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #fPages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .op-switch button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .ops-msg {
+    font-size: 12px;
+  }
+  .ops-clock b {
+    font-size: 14px;
+  }
+  .ops .op-table :is(td, th) {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+}
+.op-launch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.op-launch button {
+  background: var(--panel);
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.op-launch button:hover {
+  background: #19293c;
+}
+.op-launch button svg {
+  color: var(--ice);
+  width: 23px;
+  height: 23px;
+}
+.op-launch small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+@media (max-width: 800px) {
+  .op-launch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+@media (min-width: 1291px) {
+  nav {
+    gap: 7px;
+  }
+  nav button {
+    padding-inline: 6px;
+  }
+}
+@media (min-width: 1380px) and (max-width: 1530px) {
+  nav {
+    gap: 10px;
+  }
+  nav button {
+    padding-inline: 7px;
+  }
+  #methodsLink span {
+    display: inline;
+  }
+}
+@media (min-width: 1531px) {
+  nav {
+    gap: 4px;
+  }
+  #methodsLink span {
+    display: inline;
+  }
+}
+.physics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(375px, 1fr);
+  gap: 20px;
+}
+.gravity-chart {
+  display: block;
+  width: 100%;
+  background: #081523;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+.gravity-chart text {
+  fill: #b3c7db;
+  font: 12px var(--mono);
+}
+.physics-grid .op-table {
+  margin-bottom: 12px;
+}
+@media (max-width: 860px) {
+  .physics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="src/style.css" />
     <link rel="stylesheet" href="src/studio.css" />
     <link rel="stylesheet" href="src/cinema.css" />
+    <link rel="stylesheet" href="src/operations.css" />
   </head>
   <body>
     <header>
@@ -26,6 +27,8 @@
           <button data-tab="deck" data-icon="deck">Flight deck</button>
           <button data-tab="plan" data-icon="sliders">Mission plan</button>
           <button data-tab="pilot" data-icon="pilot">Docking</button>
+          <button data-tab="recovery" data-icon="compare">Recovery</button>
+          <button data-tab="fleet" data-icon="fleet">Fleet</button>
           <button data-tab="ground" data-icon="globe">Ground</button>
           <button data-tab="systems" data-icon="pulse">Systems</button>
           <button data-tab="design" data-icon="grid">Design lab</button>
@@ -37,6 +40,9 @@
           <button id="import" data-icon="up" title="Load a JSON plan">Import<span> plan</span></button>
           <button id="export" data-icon="down" title="Download the active plan as JSON">
             Save<span> plan</span>
+          </button>
+          <button data-tab="methods" data-icon="book" aria-label="Research notebook" id="methodsLink">
+            <span>Methods</span>
           </button>
           <button id="help" data-icon="help" aria-label="Quick guide"></button>
         </div>
@@ -149,6 +155,272 @@
             </article>
           </div>
         </div>
+        <div class="op-launch">
+          <button data-go="recovery" data-icon="compare">
+            <span>Recovery lab<small>Compare two flights and validate a fix</small></span>
+          </button>
+          <button data-go="fleet" data-icon="fleet">
+            <span>Constellation control<small>Schedule observations and ground links</small></span>
+          </button>
+          <button data-go="methods" data-icon="book">
+            <span>Research notebook<small>Verify this flight and export evidence</small></span>
+          </button>
+        </div>
+      </section>
+      <section id="fleet" class="tab ops" hidden>
+        <div class="ops-title">
+          <div>
+            <small class="ops-kicker">FOLLOW-ON OPERATIONS</small>
+            <h1>Constellation control</h1>
+          </div>
+          <div class="op-buttons">
+            <select id="fPreset" aria-label="Target collection"></select>
+            <button id="fOpen">Open fleet</button><input id="fFile" type="file" accept=".json" hidden />
+            <button id="fSave" data-icon="down">Save fleet</button>
+            <button id="fConfigure" class="primary" data-icon="sliders">Configure</button>
+          </div>
+        </div>
+        <div id="fNote" class="ops-msg" role="status"></div>
+        <div class="ops-layout">
+          <div class="ops-card">
+            <div class="op-strip">
+              <div class="op-switch" id="fViews">
+                <button data-map="globe" aria-pressed="true">Globe</button><button data-map="flat">Map</button
+                ><button data-map="follow">Follow</button>
+              </div>
+              <div class="op-buttons">
+                <button id="fOrbits" aria-pressed="true" data-icon="paths">Tracks</button>
+                <button id="fAdd" data-icon="plus">Target</button>
+                <button id="fPhoto" data-icon="down" aria-label="Download map as PNG"></button>
+              </div>
+            </div>
+            <div class="atlas-wrap">
+              <canvas
+                id="fCanvas"
+                role="img"
+                aria-label="Fleet orbits, imaging targets, contacts and relays"
+              ></canvas>
+              <div class="atlas-overlay"><b id="fTag"></b><span id="fPosition"></span></div>
+              <div class="atlas-key"><span>● Target</span><span>□ Ground</span><span>↗ Relay</span></div>
+              <div class="atlas-zoom">
+                <button id="fPlus" aria-label="Zoom globe in" data-icon="plus"></button
+                ><button id="fMinus" aria-label="Zoom globe out" data-icon="minus"></button>
+              </div>
+            </div>
+            <div class="ops-clock">
+              <button id="fPlay" class="primary">Play</button
+              ><select id="fRate" aria-label="Fleet replay speed">
+                <option value="5">5×</option>
+                <option value="60">60×</option>
+                <option value="300" selected>300×</option>
+                <option value="1200">1200×</option></select
+              ><b id="fTime"></b><span id="fClock"></span>
+            </div>
+            <div class="ops-timeline">
+              <input id="fSeek" type="range" min="0" step="1" value="0" aria-label="Fleet elapsed seconds" />
+              <div id="fTracks"></div>
+            </div>
+            <div class="op-strip op-foot">
+              <small id="fHint"></small><button id="fMoment">Next contact</button>
+            </div>
+          </div>
+          <div class="ops-card fleet-side">
+            <div class="op-strip">
+              <h2>Flight status</h2>
+              <select id="fCraft" aria-label="Tracked satellite"></select>
+            </div>
+            <div id="fNow"></div>
+            <div class="op-strip">
+              <h2>Activity</h2>
+              <select id="fFilter" aria-label="Activity filter">
+                <option value="All">All events</option>
+                <option>Image</option>
+                <option>Delivered</option>
+                <option>Forward</option>
+                <option>Downlink</option>
+                <option>Sun</option>
+                <option>Reserve</option>
+                <option>Outage</option>
+              </select>
+            </div>
+            <div class="op-log" id="fEvents"></div>
+          </div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <div class="op-switch" id="fPages">
+              <button data-page="targets" aria-pressed="true">Targets</button
+              ><button data-page="network">Network</button><button data-page="compare">Compare</button
+              ><button data-page="ledger">Ledger</button>
+            </div>
+            <div class="op-buttons">
+              <button id="fCSV">Targets CSV</button><button id="fLog">Events CSV</button>
+            </div>
+          </div>
+          <div class="op-section" id="fResults"></div>
+        </div>
+      </section>
+      <section id="recovery" class="tab ops" hidden>
+        <div class="ops-title">
+          <div>
+            <small class="ops-kicker">MATCHED FLIGHT REPLAY</small>
+            <h1>Recovery lab</h1>
+          </div>
+          <div class="op-buttons">
+            <select id="rCase" aria-label="Reference flight"></select>
+            <button id="rDownload" data-icon="down">Save alternative</button>
+            <button id="rApply" class="primary">Use on flight deck</button>
+          </div>
+        </div>
+        <div id="rNote" class="ops-msg" role="status"></div>
+        <div class="ops-card">
+          <div id="rSplit">
+            <div>
+              <div class="op-strip">
+                <h2><i class="op-dot"></i>Reference</h2>
+                <strong id="rBase"></strong>
+              </div>
+              <div class="r-stage"><canvas id="rA" aria-label="Reference flight replay"></canvas></div>
+              <div id="rInfoA" class="r-info"></div>
+            </div>
+            <div>
+              <div class="op-strip">
+                <h2><i class="op-dot alt"></i>Alternative</h2>
+                <strong id="rAlt"></strong>
+              </div>
+              <div class="r-stage"><canvas id="rB" aria-label="Alternative flight replay"></canvas></div>
+              <div id="rInfoB" class="r-info"></div>
+            </div>
+          </div>
+          <div class="ops-clock">
+            <button id="rPlay" class="primary">Play</button
+            ><select id="rRate" aria-label="Recovery speed">
+              <option value=".5">½×</option>
+              <option value="1">1×</option>
+              <option value="5" selected>5×</option>
+              <option value="25">25×</option></select
+            ><b id="rTime"></b
+            ><input id="rSeek" type="range" min="0" step="1" value="0" aria-label="Matched elapsed seconds" />
+            <select id="rCamera" aria-label="Compare camera">
+              <option value="home">Formation</option>
+              <option value="profile">Side view</option>
+              <option value="top">Top view</option>
+              <option value="nova">Nova</option>
+              <option value="aster">Aster</option>
+            </select>
+            <button id="rFault">First warning</button><button id="rReturn">Final approach</button>
+          </div>
+        </div>
+        <div class="ops-layout ops-bottom">
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Interventions</h2>
+              <select id="rFilter" aria-label="Intervention class">
+                <option value="">All alternatives</option>
+                <option>Command</option>
+                <option>Preflight</option>
+                <option>Combined</option>
+              </select>
+            </div>
+            <div class="op-section">
+              <div id="rOptions"></div>
+              <form id="rReset" class="op-buttons">
+                <span>Try a reset</span
+                ><select id="rWhich" aria-label="Reset recipient">
+                  <option value="0">Aster</option>
+                  <option value="1">Nova</option></select
+                ><label
+                  >at
+                  <input
+                    id="rAt"
+                    aria-label="Reset time in seconds"
+                    type="number"
+                    required
+                    min="0"
+                    max="3600"
+                    value="710"
+                  />
+                  s</label
+                ><button>Simulate</button>
+              </form>
+              <p class="op-caption">
+                Rows are ranked on one seed by mission success, latches, checks passed, fewer edits, lower Δv
+                and shorter duration. Preflight changes require a fresh launch. A reset cannot reverse an
+                abort.
+              </p>
+            </div>
+          </div>
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Outcome comparison</h2>
+              <button id="rJson">Report</button>
+            </div>
+            <div class="op-section">
+              <div id="rDelta"></div>
+              <div id="rChanges"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <h2>Paired validation</h2>
+            <div class="op-buttons">
+              <select id="rN" aria-label="Matched trials">
+                <option>10</option>
+                <option selected>25</option>
+                <option>50</option>
+                <option>100</option></select
+              ><button id="rRun" class="primary">Run pairs</button><button id="rCSV" disabled>CSV</button>
+            </div>
+          </div>
+          <div class="op-section">
+            <div id="rPairs" role="status"></div>
+            <div id="rSeeds"></div>
+          </div>
+        </div>
+      </section>
+      <section id="methods" class="tab ops" hidden>
+        <div class="ops-title">
+          <div>
+            <small class="ops-kicker">NUMERICAL VERIFICATION</small>
+            <h1>Research notebook</h1>
+          </div>
+          <div class="op-buttons">
+            <button id="mAgain">Recompute</button><button id="mCSV">Checks CSV</button
+            ><button id="mSave" class="primary" data-icon="down">Evidence JSON</button>
+          </div>
+        </div>
+        <div id="mSummary" class="ops-msg"></div>
+        <div class="ops-layout">
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Independent checks</h2>
+              <small>Absolute residuals</small>
+            </div>
+            <div class="op-section" id="mChecks"></div>
+          </div>
+          <div class="ops-card">
+            <div class="op-strip">
+              <h2>Step refinement</h2>
+              <small>600 s test</small>
+            </div>
+            <div class="op-section" id="mSeries"></div>
+          </div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <h2>Linear model versus central gravity</h2>
+            <button id="mGravity">Residuals CSV</button>
+          </div>
+          <div class="op-section" id="mPhysics"></div>
+        </div>
+        <div class="ops-card ops-bottom">
+          <div class="op-strip">
+            <h2>Methods &amp; limits</h2>
+            <small>Values use the active flight</small>
+          </div>
+          <div class="op-section" id="mText"></div>
+        </div>
       </section>
       <section id="plan" class="tab" hidden>
         <form id="editor">
@@ -172,8 +444,8 @@
             ><button class="primary" type="submit">Run mission</button>
           </div>
           <p>
-            Edits take effect when you run the mission. Saving a plan exports the last simulation.
-            Selecting another scenario replaces pending edits.
+            Edits take effect when you run the mission. Saving a plan exports the last simulation. Selecting
+            another scenario replaces pending edits.
           </p>
         </form>
       </section>
@@ -237,9 +509,9 @@
               </p>
               <p id="instructor"></p>
               <p>
-                Keep the dot inside the 50 mm ring, bring the full distance within 50 mm and reduce speed
-                to 25 mm/s or less for 3 seconds. Practice covers translation only. Main flight attitude,
-                latch faults and dwell are separate.
+                Keep the dot inside the 50 mm ring, bring the full distance within 50 mm and reduce speed to
+                25 mm/s or less for 3 seconds. Practice covers translation only. Main flight attitude, latch
+                faults and dwell are separate.
               </p>
             </article>
           </div>
@@ -275,9 +547,7 @@
         <div class="heading">
           <div>
             <h1>Ground network</h1>
-            <p>
-              Explore the carrier’s subpoint, upcoming station access and the path of the survey data.
-            </p>
+            <p>Explore the carrier’s subpoint, upcoming station access and the path of the survey data.</p>
           </div>
           <div class="row">
             <button id="tracking">Follow</button><button id="mapToggle">Flat map</button
@@ -288,20 +558,14 @@
           <div class="stack">
             <article>
               <div class="planet">
-                <canvas
-                  id="earth"
-                  aria-label="Earth, carrier ground track and receiver locations"
-                ></canvas>
+                <canvas id="earth" aria-label="Earth, carrier ground track and receiver locations"></canvas>
               </div>
               <div class="strip wrap">
                 <button id="orbitPlay">Play</button
-                ><input
-                  type="range"
-                  id="groundTime"
-                  min="0"
-                  value="0"
-                  aria-label="Forecast time"
-                /><select id="orbitRate" aria-label="Forecast speed">
+                ><input type="range" id="groundTime" min="0" value="0" aria-label="Forecast time" /><select
+                  id="orbitRate"
+                  aria-label="Forecast speed"
+                >
                   <option value="10">10×</option>
                   <option value="60" selected>60×</option>
                   <option value="240">240×</option></select
@@ -343,8 +607,8 @@
             </div>
           </div>
           <p class="inset">
-            Windows use the simulated orbit and a rotating spherical Earth. Each capacity assumes
-            exclusive access. Selecting a pass moves the globe to its peak.
+            Windows use the simulated orbit and a rotating spherical Earth. Each capacity assumes exclusive
+            access. Selecting a pass moves the globe to its peak.
           </p>
           <div id="passes" class="scroll"></div>
         </article>
@@ -396,8 +660,8 @@
           <div>
             <h1>Design lab</h1>
             <p>
-              Test two variables against the same seeds. Apply a candidate, then compare the new flight
-              with the original.
+              Test two variables against the same seeds. Apply a candidate, then compare the new flight with
+              the original.
             </p>
           </div>
           <button id="tradeExport" data-icon="down">Study CSV</button>
@@ -458,8 +722,8 @@
           <div>
             <h1>Stress test</h1>
             <p>
-              Vary sensor noise, calibration and thrust gain across reproducible runs. Replay any trial on
-              the flight deck.
+              Vary sensor noise, calibration and thrust gain across reproducible runs. Replay any trial on the
+              flight deck.
             </p>
           </div>
           <div class="row">
@@ -482,8 +746,8 @@
           <div id="sweep" hidden>
             <h2>Camera calibration sensitivity</h2>
             <p>
-              Each row uses the same trial seeds. Only the per-axis calibration standard deviation
-              changes. Select a row to inspect its trials.
+              Each row uses the same trial seeds. Only the per-axis calibration standard deviation changes.
+              Select a row to inspect its trials.
             </p>
             <div id="bands"></div>
           </div>
@@ -557,8 +821,8 @@
           </div>
           <div id="verifications"></div>
           <p class="inset">
-            These engineering checks complement the primary docking and survey objectives. Data delivery
-            is evaluated at the end of the flight.
+            These engineering checks complement the primary docking and survey objectives. Data delivery is
+            evaluated at the end of the flight.
           </p>
         </article>
         <details id="reviewPlan">
@@ -621,8 +885,7 @@
           settings apply to both exterior views and leave flight data unchanged.
         </p>
         <div class="row wrap">
-          <button id="resetFilm">Restore defaults</button
-          ><button id="doneFilm" class="primary">Done</button>
+          <button id="resetFilm">Restore defaults</button><button id="doneFilm" class="primary">Done</button>
         </div>
       </div>
     </dialog>
@@ -640,9 +903,7 @@
               <option value="1">Nova</option>
             </select></label
           >
-          <label
-            >Mission second<input id="cmdAt" required type="number" min="0" max="3600" step="1"
-          /></label>
+          <label>Mission second<input id="cmdAt" required type="number" min="0" max="3600" step="1" /></label>
         </div>
         <label>Action<select id="cmd"></select></label>
         <p id="cmdDesc"></p>
@@ -664,8 +925,8 @@
         <details id="exercises">
           <summary>Guided challenges · <span id="challengeCount"></span></summary>
           <p>
-            Start loads the original plan. Save any work you want to keep first. Each challenge requires
-            the flight objective and all listed checks.
+            Start loads the original plan. Save any work you want to keep first. Each challenge requires the
+            flight objective and all listed checks.
           </p>
           <div id="taskList"></div>
         </details>
@@ -693,34 +954,40 @@
       <div class="panel">
         <h3>One carrier. Two viewpoints.</h3>
         <p>
-          Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold
-          a stereo baseline and return to separate ports. Success requires both captures and at least 90%
-          of the requested observation time.
+          Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold a
+          stereo baseline and return to separate ports. Success requires both captures and at least 90% of the
+          requested observation time.
         </p>
         <h3>Rehearse the return</h3>
         <p>
-          The initial view opens in the survey. Replay docking jumps to the final return at 5× speed.
-          Aster mates with port A and Nova with port B. Green clamps mark a successful simulated latch.
-          Restart at zero, press Space to play or pause, and use the arrow keys to step by a second.
-          Select any event to inspect that instant. Drag to orbit or track a deputy with the camera menu.
+          The initial view opens in the survey. Replay docking jumps to the final return at 5× speed. Aster
+          mates with port A and Nova with port B. Green clamps mark a successful simulated latch. Restart at
+          zero, press Space to play or pause, and use the arrow keys to step by a second. Select any event to
+          inspect that instant. Drag to orbit or track a deputy with the camera menu.
         </p>
         <h3>Watch Earth move</h3>
         <p>
           In Flight deck, press Replay docking. Use Port A or Port B for the last seconds of one attempt.
-          Earth opens the lighting and motion settings. Expand fills the window and Escape returns. Clean
-          view hides the overlays. Save frame exports the canvas as PNG. Record saves up to 90 seconds of
-          silent canvas video in supported browsers. Start playback, click Record, then Stop to download.
+          Earth opens the lighting and motion settings. Expand fills the window and Escape returns. Clean view
+          hides the overlays. Save frame exports the canvas as PNG. Record saves up to 90 seconds of silent
+          canvas video in supported browsers. Start playback, click Record, then Stop to download.
         </p>
         <p>
           Docking opens on the exterior camera. Select Port alignment for the reticle, or Flyaround for a
-          changing angle. The Earth advances on the trainer clock. In practice, the other vehicle is
-          already attached.
+          changing angle. The Earth advances on the trainer clock. In practice, the other vehicle is already
+          attached.
         </p>
         <h3>Break the plan</h3>
         <p>
           Choose Biased camera, then open Review. Nova sees a 12 cm offset on approach. Inspect its actual
-          miss distance against the 5 cm capture tolerance. Try Wide formation under Stress test to see
-          how small errors affect recovery.
+          miss distance against the 5 cm capture tolerance. Try Wide formation under Stress test to see how
+          small errors affect recovery.
+        </p>
+        <h3>Extend a flight</h3>
+        <p>
+          Use Fleet to task a constellation after the active flight, Recovery to replay proposed corrections
+          side by side, or the book icon to inspect numerical checks. Fleet experiments have their own Save
+          fleet and Open fleet buttons.
         </p>
         <h3>Read the instruments</h3>
         <p>
@@ -730,10 +997,10 @@
           ring marks a 50 mm lateral radius. Capture also requires the full 3D range and speed checks.
         </p>
         <p>
-          Under Missions, open Guided challenges to solve six graded exercises. Open Command to inject a
-          fault or reset one. In Systems, scrub past the fault and inspect the battery and temperature.
-          The Ground clock also explores future passes. Docking is a separate translation exercise. Design
-          lab tests paired alternatives. Use Missions to pin a reference.
+          Under Missions, open Guided challenges to solve six graded exercises. Open Command to inject a fault
+          or reset one. In Systems, scrub past the fault and inspect the battery and temperature. The Ground
+          clock also explores future passes. Docking is a separate translation exercise. Design lab tests
+          paired alternatives. Use Missions to pin a reference.
         </p>
         <p>
           Models use linear relative motion, simplified angular channels, an idealized power budget and a
@@ -741,6 +1008,93 @@
           mechanics or collision certification.
         </p>
       </div>
+    </dialog>
+    <dialog id="fConfig" class="op-modal">
+      <form id="fSetup">
+        <div class="op-strip">
+          <h2>Configure fleet</h2>
+          <button
+            type="button"
+            data-close="fConfig"
+            data-icon="close"
+            aria-label="Close fleet settings"
+          ></button>
+        </div>
+        <div class="op-section">
+          <p id="fSeed"></p>
+          <div class="op-form">
+            <label>Orbital planes<input required type="number" min="1" max="4" name="planes" /></label>
+            <label
+              >Satellites per plane<input required type="number" min="1" max="4" name="perPlane"
+            /></label>
+            <label>Run time (h)<input required type="number" min="1" max="24" name="hours" /></label>
+            <label
+              >Target elevation floor (°)<input required type="number" min="5" max="80" name="angle"
+            /></label>
+            <label
+              >Schedule<select name="policy">
+                <option value="priority">Priority first</option>
+                <option value="nearest">Highest elevation</option>
+                <option value="delivery">Downlink first</option>
+              </select></label
+            >
+            <label
+              >Imaging<select name="dayOnly">
+                <option value="0">Day or night</option>
+                <option value="1">Sunlit targets only</option>
+              </select></label
+            >
+          </div>
+          <label><input type="checkbox" name="relay" /> Allow one relay hop at up to 8 Mb/s</label>
+          <h3>Receiving stations</h3>
+          <div id="fSites"></div>
+          <div class="op-form">
+            <label>Temporary outage<select name="outage"></select></label>
+            <label>Start (min)<input required type="number" min="0" max="1439" name="start" /></label>
+            <label>Duration (min)<input required type="number" min="1" max="1440" name="length" /></label>
+          </div>
+          <p class="op-caption">
+            Up to 12 satellites. Change the orbit, radio, storage and power in Mission plan. A higher
+            elevation floor narrows each camera's footprint.
+          </p>
+          <div id="fError" role="alert" class="warn"></div>
+        </div>
+        <div class="op-strip">
+          <button type="button" id="fDefaults">Default settings</button
+          ><button class="primary">Simulate fleet</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="fLocation" class="op-modal">
+      <form id="fTarget">
+        <div class="op-strip">
+          <h2 id="fEditing">Observation target</h2>
+          <button type="button" data-close="fLocation" data-icon="close" aria-label="Close target"></button>
+        </div>
+        <div class="op-section">
+          <div class="op-form">
+            <label>Name<input type="text" name="name" maxlength="32" required /></label>
+            <label
+              >Priority<select name="priority">
+                <option value="3">3 · Urgent</option>
+                <option value="2">2 · High</option>
+                <option value="1">1 · Normal</option>
+              </select></label
+            >
+            <label
+              >Latitude (° north)<input type="number" name="lat" required step="any" min="-90" max="90"
+            /></label>
+            <label
+              >Longitude (° east)<input type="number" name="lon" required step="any" min="-180" max="180"
+            /></label>
+          </div>
+          <p id="fLocError" class="warn" role="alert"></p>
+          <div class="op-buttons">
+            <button id="fPick" type="button">Pick on Earth</button
+            ><button class="primary">Apply target</button>
+          </div>
+        </div>
+      </form>
     </dialog>
     <script src="src/dynamics.js"></script>
     <script src="src/avionics.js"></script>
@@ -757,6 +1111,11 @@
     <script src="src/challenges.js"></script>
     <script src="src/cinema.js"></script>
     <script src="src/studio.js"></script>
+    <script src="src/fleet.js"></script>
+    <script src="src/atlas.js"></script>
+    <script src="src/verification.js"></script>
+    <script src="src/recovery.js"></script>
+    <script src="src/operations.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

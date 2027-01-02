@@ -5,6 +5,9 @@
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    fleet: "M10 3h4v4h-4zM2 16h4v4H2zM18 16h4v4h-4zM5 14l4-6m6 0 4 6M8 18h8",
+    compare: "M4 5h6v14H4zM14 5h6v14h-6z",
+    book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
     pilot: "M12 2v6m0 8v6M2 12h6m8 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
     globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20",
     pulse: "M4 4h16v16H4zM4 12h4l2-5 4 10 2-5h4",
@@ -42,13 +45,7 @@
   const who = (name) => (name === "Aster" ? "ice" : name === "Nova" ? "amber" : "muted");
   const clock = (t) => [Math.floor(t / 60), t % 60].map((n) => String(n).padStart(2, "0")).join(":");
   const metric = (name, v, u = "") =>
-    '<div class="metric"><span>' +
-    name +
-    "</span><strong>" +
-    v +
-    "</strong><small>" +
-    u +
-    "</small></div>";
+    '<div class="metric"><span>' + name + "</span><strong>" + v + "</strong><small>" + u + "</small></div>";
   const unit = (v, n, u) => v.toFixed(n) + " " + u;
   const option = (v, name) => '<option value="' + v + '">' + name + "</option>";
   const note = (message) => {
@@ -76,6 +73,7 @@
       else el.removeAttribute("aria-current");
     }
     studio.tab(tab);
+    operations.tab(tab);
     if (tab === "deck") render(t);
     if (tab === "review") plot();
     window.scrollTo(0, 0);
@@ -110,8 +108,7 @@
         for (let i = 0; i <= history.length; i++) {
           const mode = history[i]?.craft[id].mode;
           if (mode === prev) continue;
-          if (prev)
-            seg += '<i style="flex:' + (i - start) + ";background:" + phaseColors[prev] + '"></i>';
+          if (prev) seg += '<i style="flex:' + (i - start) + ";background:" + phaseColors[prev] + '"></i>';
           if (mode) seen.add(mode);
           prev = mode;
           start = i;
@@ -339,11 +336,9 @@
     none: "Position noise changes each second. Calibration error and thrust gain stay fixed through each trial.",
     dropout:
       "Nova holds for 30 seconds, starting 15 seconds before the approach gate. Its local clock pauses.",
-    offset:
-      "At the approach gate Nova develops a 120 mm radial camera bias. Capture uses its true position.",
+    offset: "At the approach gate Nova develops a 120 mm radial camera bias. Capture uses its true position.",
     weak: "When Aster starts its return, its thrust falls to 12% of the realized value.",
-    shade:
-      "The solar arrays provide no power for either deputy, even during sunlit portions of the orbit.",
+    shade: "The solar arrays provide no power for either deputy, even during sunlit portions of the orbit.",
   };
   $("groups").innerHTML = specs
     .map(
@@ -798,6 +793,7 @@
     Cinema.mission(sim);
     $("camera").value = "home";
     studio.bind(sim, name);
+    operations.bind(sim, name);
     populate();
     lanes();
     report();
@@ -823,6 +819,7 @@
     option,
     now: () => t,
   });
+  const operations = Operations.create({ load, switchTo, inspect, download, clock });
   Cinema.connect({
     scene,
     practice: studio.practiceCamera,
