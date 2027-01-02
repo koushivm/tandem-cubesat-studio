@@ -5,6 +5,8 @@
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    orbit: "M19 12a7 7 0 1 0-7 7M3 18Q0 13 11 7T22 6Q24 10 12 16T3 18M21 17a2 2 0 1 0-4 0 2 2 0 0 0 4 0",
+    code: "m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18",
     fleet: "M10 3h4v4h-4zM2 16h4v4H2zM18 16h4v4h-4zM5 14l4-6m6 0 4 6M8 18h8",
     compare: "M4 5h6v14H4zM14 5h6v14h-6z",
     book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
@@ -74,6 +76,7 @@
     }
     studio.tab(tab);
     operations.tab(tab);
+    workspace.tab(tab);
     if (tab === "deck") render(t);
     if (tab === "review") plot();
     window.scrollTo(0, 0);
@@ -820,6 +823,7 @@
     now: () => t,
   });
   const operations = Operations.create({ load, switchTo, inspect, download, clock });
+  const workspace = ScenarioUI.create({ download, flight: () => result.plan });
   Cinema.connect({
     scene,
     practice: studio.practiceCamera,
@@ -828,4 +832,8 @@
     freeze: studio.freeze,
   });
   load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
+  if (workspace.connected || location.hash === "#scenario") {
+    switchTo("scenario");
+    window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
+  }
 })();

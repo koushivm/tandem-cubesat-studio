@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="src/studio.css" />
     <link rel="stylesheet" href="src/cinema.css" />
     <link rel="stylesheet" href="src/operations.css" />
+    <link rel="stylesheet" href="src/scenario.css" />
   </head>
   <body>
     <header>
@@ -25,6 +26,7 @@
         </div>
         <nav aria-label="Workspace">
           <button data-tab="deck" data-icon="deck">Flight deck</button>
+          <button data-tab="scenario" data-icon="orbit">Scenario</button>
           <button data-tab="plan" data-icon="sliders">Mission plan</button>
           <button data-tab="pilot" data-icon="pilot">Docking</button>
           <button data-tab="recovery" data-icon="compare">Recovery</button>
@@ -156,6 +158,9 @@
           </div>
         </div>
         <div class="op-launch">
+          <button data-go="scenario" data-icon="orbit">
+            <span>Scenario studio<small>Analyze orbits with Python and MATLAB</small></span>
+          </button>
           <button data-go="recovery" data-icon="compare">
             <span>Recovery lab<small>Compare two flights and validate a fix</small></span>
           </button>
@@ -166,6 +171,124 @@
             <span>Research notebook<small>Verify this flight and export evidence</small></span>
           </button>
         </div>
+      </section>
+      <section class="tab" id="scenario" hidden>
+        <div class="sc-heading">
+          <div>
+            <small class="sc-overline">SCENARIO STUDIO</small>
+            <h1 id="scName"></h1>
+          </div>
+          <div class="sc-actions">
+            <button id="scConfig" data-icon="sliders">Properties</button>
+            <button id="scOpen" data-icon="up">Open</button
+            ><input id="scFile" type="file" accept=".json" hidden />
+            <button id="scSave" data-icon="down">Save scenario</button>
+            <button id="scCode" data-icon="code" class="primary">Python &amp; MATLAB</button>
+          </div>
+        </div>
+        <div id="scStatus" role="status"></div>
+        <div id="scSession" hidden>
+          <b id="scRevision"></b><span id="scSync"></span> <button id="scPull">Pull latest</button
+          ><button id="scPush">Publish to session</button>
+        </div>
+        <div class="sc-desk">
+          <aside class="sc-panel sc-browser">
+            <div class="sc-row">
+              <h2>Objects</h2>
+              <button id="scEdit" class="sc-link">Edit selected</button>
+            </div>
+            <div id="scObjects"></div>
+            <div class="sc-sources">
+              <button id="scFlight" data-icon="deck">Use flight orbit</button>
+              <button id="scDemo">Restore demo</button>
+            </div>
+          </aside>
+          <div class="sc-panel sc-screen">
+            <div class="sc-row">
+              <div class="sc-views" id="scViews">
+                <button data-mode="globe" aria-pressed="true">Globe</button
+                ><button data-mode="flat" aria-pressed="false">Map</button
+                ><button data-mode="follow" aria-pressed="false">Follow</button>
+              </div>
+              <div class="sc-views">
+                <button id="scTracks" aria-pressed="true">Tracks</button
+                ><button id="scPng" aria-label="Save scenario map" data-icon="down"></button>
+              </div>
+            </div>
+            <div class="sc-stage">
+              <canvas
+                id="scCanvas"
+                role="img"
+                aria-label="Earth, spacecraft, ground sites and current access"
+              ></canvas>
+              <div class="sc-stamp"><b id="scUtc"></b><small id="scSubpoint"></small></div>
+              <div class="sc-zoom">
+                <button aria-label="Zoom in" id="scPlus" data-icon="plus"></button
+                ><button aria-label="Zoom out" id="scMinus" data-icon="minus"></button>
+              </div>
+              <div class="sc-caption">□ Facility &nbsp; ● Target &nbsp; <span>┄ Footprint</span></div>
+            </div>
+            <div class="sc-controls">
+              <button id="scPlay" class="primary">Play</button>
+              <select id="scRate" aria-label="Scenario playback speed">
+                <option value="1">1×</option>
+                <option value="10">10×</option>
+                <option selected value="60">60×</option>
+                <option value="300">300×</option>
+                <option value="1200">1200×</option>
+              </select>
+              <input id="scSeek" type="range" min="0" step="0.01" aria-label="Scenario elapsed seconds" />
+              <button id="scNext">Next pass</button>
+            </div>
+          </div>
+          <aside class="sc-panel sc-readout">
+            <div class="sc-row">
+              <h2>Tracking</h2>
+              <b id="scFlag"></b>
+            </div>
+            <div class="sc-path" id="scPath"></div>
+            <div class="sc-readgrid">
+              <svg
+                id="scSky"
+                viewBox="0 0 200 184"
+                aria-label="Sky plot, north up, zenith at center"
+                role="img"
+              ></svg>
+              <div id="scMetrics"></div>
+            </div>
+            <div class="sc-conditions" id="scCondition"></div>
+          </aside>
+        </div>
+        <div class="sc-panel sc-bottom">
+          <div class="sc-row sc-toolbar">
+            <div class="sc-views" id="scTabs">
+              <button data-page="access" aria-pressed="true">Access</button>
+              <button data-page="plot">Graphs</button>
+              <button data-page="windows">Pass report</button>
+              <button data-page="model">Orbit &amp; RF</button>
+              <button data-page="scripts">Automation</button>
+            </div>
+            <div class="sc-actions">
+              <button id="scPassCsv">Passes CSV</button><button id="scSampleCsv">Samples CSV</button
+              ><button id="scReport">Report JSON</button>
+            </div>
+          </div>
+          <div id="scResult"></div>
+        </div>
+        <dialog id="scEditor">
+          <form id="scForm">
+            <div class="sc-row">
+              <h2 id="scTitle"></h2>
+              <button data-icon="close" id="scClose" type="button" aria-label="Close editor"></button>
+            </div>
+            <div id="scFields"></div>
+            <p id="scFormError" role="alert"></p>
+            <div class="sc-row">
+              <button id="scRemove" type="button">Remove</button
+              ><button class="primary">Apply &amp; compute</button>
+            </div>
+          </form>
+        </dialog>
       </section>
       <section id="fleet" class="tab ops" hidden>
         <div class="ops-title">
@@ -1116,6 +1239,9 @@
     <script src="src/verification.js"></script>
     <script src="src/recovery.js"></script>
     <script src="src/operations.js"></script>
+    <script src="src/scenario.js"></script>
+    <script src="src/scripts.js"></script>
+    <script src="src/scenario-ui.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>
