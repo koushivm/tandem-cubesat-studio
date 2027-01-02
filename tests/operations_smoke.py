@@ -12,10 +12,12 @@ def exercise(page, source):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.set_default_timeout(15000)
-    page.goto(source.as_uri())
+    page.goto(source.as_uri() + "#deck")
     click, select, find = page.click, page.select_option, page.locator
 
     def tab(name):
+        if page.locator("#toolNav").is_hidden():
+            click("#openRail")
         click(f'[data-tab="{name}"]')
         assert find('#' + name).is_visible()
 

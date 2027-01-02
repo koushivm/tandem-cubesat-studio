@@ -5,6 +5,17 @@
   const X = Experiment,
     T = Tandem;
   const glyphs = {
+    left: "M20 12H4m7-7-7 7 7 7",
+    right: "M4 12h16m-7-7 7 7-7 7",
+    star: "M12 2.6l3 6.2 6.9 1-5 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-5-4.8 6.9-1z",
+    list: "M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1",
+    panel: "M3 4h18v16H3zM9 4v16",
+    save: "M3 3h14l4 4v14H3zM8 3v6h8V3M8 21v-7h8v7",
+    edit: "m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4",
+    search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",
+    trash: "M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7",
+    more: "M4 12h.3m7.7 0h.3m7.7 0h.3",
+
     orbit: "M19 12a7 7 0 1 0-7 7M3 18Q0 13 11 7T22 6Q24 10 12 16T3 18M21 17a2 2 0 1 0-4 0 2 2 0 0 0 4 0",
     code: "m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18",
     fleet: "M10 3h4v4h-4zM2 16h4v4H2zM18 16h4v4h-4zM5 14l4-6m6 0 4 6M8 18h8",
@@ -69,11 +80,12 @@
     stopAt = null;
     document.body.dataset.tab = tab;
     for (const el of all(".tab")) el.hidden = el.id !== tab;
-    for (const el of all("[data-tab]")) {
+    for (const el of all("button[data-tab]")) {
       el.classList.toggle("active", el.dataset.tab === tab);
       if (el.dataset.tab === tab) el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
     }
+    desk.tab(tab);
     studio.tab(tab);
     operations.tab(tab);
     workspace.tab(tab);
@@ -402,6 +414,10 @@
     $("fault").value = result.plan.fault;
     $("fault").onchange();
   }
+  function draftPending() {
+    const p = result.plan;
+    return $("fault").value !== p.fault || T.fields.some(([key]) => $("p-" + key).valueAsNumber !== p[key]);
+  }
   $("undo").onclick = populate;
   $("editor").onsubmit = (e) => {
     e.preventDefault();
@@ -426,11 +442,13 @@
   $("file").onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    const ticket = desk.ticket();
     try {
       if (file.size > 65536) throw Error("Mission files must be under 64 KB.");
-      load(X.parse(await file.text()), "Imported plan", 0);
+      const plan = X.parse(await file.text());
+      if (desk.isCurrent(ticket)) load(plan, "Imported plan", 0);
     } catch (err) {
-      note("Import failed. " + err.message);
+      if (desk.isCurrent(ticket)) note("Import failed. " + err.message);
     }
     e.target.value = "";
   };
@@ -802,7 +820,7 @@
     report();
     stopAt = null;
     elapsed = 0;
-    t = when;
+    t = Math.max(0, Math.min(when, sim.summary.duration));
     switchTo("deck");
   }
   $("presets").onchange = (e) => {
@@ -824,6 +842,17 @@
   });
   const operations = Operations.create({ load, switchTo, inspect, download, clock });
   const workspace = ScenarioUI.create({ download, flight: () => result.plan });
+  const desk = Workbench.create({
+    icon,
+    download,
+    load,
+    switchTo,
+    workspace,
+    studio,
+    operations,
+    draftPending,
+    flight: () => ({ plan: result.plan, time: t }),
+  });
   Cinema.connect({
     scene,
     practice: studio.practiceCamera,
@@ -831,9 +860,8 @@
     now: () => t,
     freeze: studio.freeze,
   });
-  load(T.baseline, "Stereo survey", T.baseline.outbound + 20);
+  desk.start();
   if (workspace.connected || location.hash === "#scenario") {
-    switchTo("scenario");
     window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
   }
 })();

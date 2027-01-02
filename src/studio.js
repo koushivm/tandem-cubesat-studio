@@ -1177,7 +1177,17 @@ const Studio = (() => {
       }
       if (id === "design") compare();
     }
-    return { bind, frame, tab, freeze, practiceCamera };
+    function prepareProject(data) {
+      exercise = null;
+      pin(T.simulate(data.comparison), "Project baseline");
+      $("pilotWho").value = data.pilot;
+      $("lesson").value = data.lesson;
+      $("steering").value = "auto";
+      $("trainingView").value = "external";
+      flight = null;
+      $("trainingView").onchange();
+    }
+    return { bind, frame, tab, freeze, practiceCamera, prepareProject, comparison: () => base.plan };
   }
   return { create };
 })();

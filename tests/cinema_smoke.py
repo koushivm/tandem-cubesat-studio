@@ -10,7 +10,7 @@ def check(page, filename):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.set_default_timeout(16000)
-    page.goto(filename.as_uri())
+    page.goto(filename.as_uri() + "#deck")
     click, find, select = page.click, page.locator, page.select_option
     assert find('#view').get_attribute('data-renderer') in ('WebGL 2', 'Canvas 2D')
     page.evaluate("""()=>{
@@ -134,6 +134,8 @@ def check(page, filename):
     for width in (320,375,390,540,740,895,1024,1440):
         page.set_viewport_size({'width':width,'height':840})
         for name in ('deck','pilot'):
+            if page.locator("#toolNav").is_hidden():
+                click("#openRail")
             click('[data-tab='+name+']')
             out = page.evaluate("""()=>[...document.querySelectorAll('.filmbar,.viewer,.strip,.controls')]
                  .filter(n=>n.offsetWidth&&n.scrollWidth-n.offsetWidth>1).map(n=>[n.className,n.scrollWidth-n.offsetWidth])""")

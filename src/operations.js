@@ -627,18 +627,21 @@ const Operations = (() => {
       fTime.pause();
       $("fFile").click();
     });
+    let importGeneration = 0;
     $("fFile").onchange = async (e) => {
       const file = e.target.files[0];
       e.target.value = "";
       if (!file) return;
+      const generation = ++importGeneration;
       try {
         if (file.size > 65536) throw Error("Fleet files must be under 64 KB.");
         const item = F.decode(await file.text());
+        if (importGeneration !== generation) return;
         load(item.plan, "Imported fleet", 0);
         config = item.config;
         switchTo("fleet");
       } catch (e) {
-        text("fNote", "Could not open fleet. " + e.message);
+        if (importGeneration === generation) text("fNote", "Could not open fleet. " + e.message);
       }
     };
     new ResizeObserver(() => {
@@ -1165,6 +1168,7 @@ const Operations = (() => {
     on("mCSV", () => csv("checks", audit.checks));
     on("mSave", () => json("evidence", { flight: Trades.brief(active), verification: audit }));
     function bind(sim, name) {
+      importGeneration++;
       clearPairs();
       const sameNetwork =
         active && ["network", "latitude", "longitude"].every((k) => active.plan[k] === sim.plan[k]);
@@ -1185,6 +1189,7 @@ const Operations = (() => {
       $("rCase").value = sim.summary.success && name === "Stereo survey" ? "Jammed collar" : "";
     }
     function tab(id) {
+      if (id === "projects") importGeneration++;
       fTime.pause();
       rTime.pause();
       picking = false;
@@ -1200,7 +1205,13 @@ const Operations = (() => {
       }
       if (id === "methods") verify();
     }
-    return { bind, tab };
+    function restoreFleet(data) {
+      config = F.validate(data, Network.sites(active.plan).length);
+      focused = 0;
+      fleet = null;
+      $("fFilter").value = "All";
+    }
+    return { bind, tab, restoreFleet, fleetInputs: () => config };
   }
   return { create };
 })();

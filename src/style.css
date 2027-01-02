@@ -124,9 +124,7 @@ p {
 }
 .row,
 .tools,
-.bar,
 .brand,
-nav,
 .strip,
 .toolbar,
 .mission,
@@ -142,7 +140,6 @@ footer,
   align-items: center;
   gap: 10px;
 }
-.bar,
 main {
   width: min(1510px, 95vw);
   margin: auto;
@@ -150,11 +147,6 @@ main {
 header {
   border-bottom: 1px solid var(--edge);
   background: #0c121b;
-}
-.bar {
-  min-height: 68px;
-  justify-content: space-between;
-  gap: 24px;
 }
 .brand {
   font-size: 19px;
@@ -167,11 +159,6 @@ header {
 .brand b {
   font-weight: 800;
 }
-nav {
-  align-self: stretch;
-  gap: 20px;
-}
-nav button,
 .link,
 #help,
 .toolbar button,
@@ -181,20 +168,6 @@ nav button,
   background: transparent;
   border: 0;
 }
-nav button {
-  height: 100%;
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  padding: 3px 6px 0;
-  font-size: 14px;
-  gap: 9px;
-}
-nav button.active {
-  color: #fff;
-  border-color: var(--hot);
-}
-nav button.active svg,
 .amber {
   color: var(--hot);
 }
@@ -202,9 +175,6 @@ nav button.active svg,
 .toolbar,
 .controls .row {
   gap: 5px;
-}
-.tools button span {
-  margin-left: -3px;
 }
 .mission {
   padding: 24px 0 22px;
@@ -735,18 +705,6 @@ dialog h3:not(:first-child) {
   padding: 12px 0;
 }
 @media (max-width: 1120px) {
-  nav {
-    gap: 6px;
-  }
-  nav button {
-    font-size: 13px;
-  }
-  .bar {
-    gap: 10px;
-  }
-  .tools button span {
-    display: none;
-  }
   .tags {
     gap: 12px;
     font-size: 12px;
@@ -759,21 +717,8 @@ dialog h3:not(:first-child) {
   }
 }
 @media (max-width: 960px) {
-  .bar {
-    flex-wrap: wrap;
-    padding-top: 11px;
-  }
   .brand {
     margin-right: auto;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    height: 48px;
-  }
-  nav button {
-    padding: 6px 12px;
   }
   .split {
     grid-template-columns: 1fr;
@@ -831,13 +776,6 @@ dialog h3:not(:first-child) {
   .tags span:nth-child(2) {
     display: inline;
   }
-  nav button {
-    padding: 6px 2px;
-    font-size: 12.5px;
-  }
-  nav svg {
-    display: none;
-  }
   #stats .metrics,
   #score {
     grid-template-columns: 1fr 1fr;
@@ -852,12 +790,8 @@ dialog h3:not(:first-child) {
   }
 }
 @media (max-width: 540px) {
-  .bar,
   main {
     width: 94vw;
-  }
-  .bar {
-    gap: 5px;
   }
   .brand {
     font-size: 15px;
@@ -938,7 +872,6 @@ dialog h3:not(:first-child) {
   #groups .panel {
     gap: 14px;
   }
-  .tools button span,
   .tags span:nth-child(2) {
     display: none;
   }
@@ -957,11 +890,7 @@ dialog h3:not(:first-child) {
     width: 100%;
     justify-content: space-between;
   }
-  nav button {
-    font-size: 11px;
-  }
-  .edit svg,
-  .tools button:not(#help) svg {
+  .edit svg {
     display: none;
   }
   .clock {

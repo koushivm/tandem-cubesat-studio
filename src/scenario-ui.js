@@ -880,7 +880,15 @@ const ScenarioUI = (() => {
       } else paint();
       if (connected) synchronize("poll");
     }
-    return { tab, connected };
+    function restore(value) {
+      first = false;
+      focusGroup = "satellites";
+      field = "elevation_deg";
+      page = "access";
+      install(value, "Project", true);
+      center();
+    }
+    return { tab, connected, restore, snapshot: () => (doc ? S.documentOf(doc) : S.pack()) };
   }
   return { create };
 })();

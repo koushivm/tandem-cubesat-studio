@@ -4,60 +4,166 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#090e15" />
-    <title>Tandem</title>
+    <title>Tandem CubeSat Studio</title>
     <link rel="stylesheet" href="src/style.css" />
     <link rel="stylesheet" href="src/studio.css" />
     <link rel="stylesheet" href="src/cinema.css" />
     <link rel="stylesheet" href="src/operations.css" />
     <link rel="stylesheet" href="src/scenario.css" />
+    <link rel="stylesheet" href="src/workbench.css" />
   </head>
   <body>
-    <header>
-      <div class="bar">
+    <button id="shade" hidden aria-label="Close sidebar" tabindex="-1"></button>
+    <aside id="rail" aria-label="Studio sidebar">
+      <div class="identity">
         <div class="brand">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="3.8" transform="rotate(-40 24 24)">
-              <ellipse cx="24" cy="24" rx="21" ry="10" />
-              <path d="M12 26a13 13 0 0 0 24-4" stroke="#f4f6fb" />
-              <circle cx="40" cy="17" r="4" fill="currentColor" />
-            </g>
-            <circle cx="9" cy="16" r="3" fill="#f4f6fb" /></svg
-          ><b>TANDEM</b>
+          <svg viewBox="0 0 44 44" aria-hidden="true" fill="none">
+            <circle cx="22" cy="22" r="13" stroke="currentColor" stroke-width="2" />
+            <path d="M12 10a16 16 0 0 1 21 1M11 33a16 16 0 0 0 21 1" stroke="#deefff" stroke-width="2" />
+            <ellipse
+              cx="22"
+              cy="22"
+              rx="22"
+              ry="6.5"
+              stroke="currentColor"
+              stroke-width="2.4"
+              transform="rotate(-35 22 22)"
+            />
+            <circle cx="38" cy="9" r="3.6" fill="#e4f6ff" />
+          </svg>
+          <b>Tandem</b>
         </div>
-        <nav aria-label="Workspace">
-          <button data-tab="deck" data-icon="deck">Flight deck</button>
-          <button data-tab="scenario" data-icon="orbit">Scenario</button>
-          <button data-tab="plan" data-icon="sliders">Mission plan</button>
-          <button data-tab="pilot" data-icon="pilot">Docking</button>
-          <button data-tab="recovery" data-icon="compare">Recovery</button>
-          <button data-tab="fleet" data-icon="fleet">Fleet</button>
-          <button data-tab="ground" data-icon="globe">Ground</button>
-          <button data-tab="systems" data-icon="pulse">Systems</button>
-          <button data-tab="design" data-icon="grid">Design lab</button>
-          <button data-tab="batch" data-icon="bars">Stress test</button>
-          <button data-tab="review" data-icon="report">Review</button>
-        </nav>
-        <div class="tools">
-          <input hidden id="file" type="file" accept=".json,application/json" />
-          <button id="import" data-icon="up" title="Load a JSON plan">Import<span> plan</span></button>
-          <button id="export" data-icon="down" title="Download the active plan as JSON">
-            Save<span> plan</span>
+        <span>CubeSat Studio</span>
+        <button id="hideRail" aria-label="Close menu" data-icon="close"></button>
+      </div>
+      <div id="hubNav">
+        <div class="railLabel">Workspace</div>
+        <button data-hub="all" data-icon="archive">All projects</button>
+        <button data-hub="starred" data-icon="star">Starred</button>
+        <button data-hub="templates" data-icon="grid">Templates</button>
+        <div class="railLabel">Quick start</div>
+        <button data-start-project="custom" data-icon="sliders">Design a mission</button>
+        <button data-start-project="trainer" data-icon="pilot">Practice docking</button>
+        <button data-start-project="orbit" data-icon="orbit">Analyze an orbit</button>
+        <div id="recentLinks"></div>
+      </div>
+      <nav aria-label="Workspace" id="toolNav" hidden>
+        <button id="backHome" data-icon="left">All projects</button>
+        <div class="railLabel">Mission</div>
+        <button data-tab="deck" data-icon="deck">Flight deck</button>
+        <button data-tab="plan" data-icon="sliders">Mission plan</button>
+        <button data-tab="pilot" data-icon="pilot">Docking trainer</button>
+        <button data-tab="recovery" data-icon="compare">Recovery</button>
+        <div class="railLabel">Operations</div>
+        <button data-tab="scenario" data-icon="orbit">Scenario</button>
+        <button data-tab="fleet" data-icon="fleet">Fleet</button>
+        <button data-tab="ground" data-icon="globe">Ground</button>
+        <button data-tab="systems" data-icon="pulse">Systems</button>
+        <div class="railLabel">Analysis</div>
+        <button data-tab="design" data-icon="grid">Design lab</button>
+        <button data-tab="batch" data-icon="bars">Stress test</button>
+        <button data-tab="review" data-icon="report">Review</button>
+        <button data-tab="methods" data-icon="book" id="methodsLink">Research notebook</button>
+      </nav>
+      <div id="railBottom">
+        <button id="help" data-icon="help">Quick guide</button>
+        <div id="localStatus"><i></i><span>Local workspace</span></div>
+      </div>
+    </aside>
+    <header id="top">
+      <div class="appbar">
+        <button
+          id="openRail"
+          aria-controls="rail"
+          aria-expanded="false"
+          aria-label="Toggle sidebar"
+          data-icon="panel"
+        ></button>
+        <div id="hubActions">
+          <span class="workTitle">Tandem CubeSat Studio</span>
+          <input hidden id="projectFile" type="file" accept=".json,application/json" />
+          <button id="openProject" data-icon="up" aria-label="Open project file">Open file</button>
+          <button id="newProject" data-icon="plus" class="primary">New project</button>
+        </div>
+        <div id="fileActions" hidden>
+          <button id="editProject" title="Edit project name and notes">
+            <span id="projectTitle"></span>
           </button>
-          <button data-tab="methods" data-icon="book" aria-label="Research notebook" id="methodsLink">
-            <span>Methods</span>
-          </button>
-          <button id="help" data-icon="help" aria-label="Quick guide"></button>
+          <span id="toolTitle"></span>
+          <button id="saveProject" data-icon="save" class="primary">Save<span> project</span></button>
+          <button id="downloadProject" data-icon="down" aria-label="Download project JSON"></button>
         </div>
       </div>
     </header>
     <main>
+      <section id="projects" class="tab" hidden>
+        <div class="libraryHeader">
+          <h1 id="libraryTitle">All projects</h1>
+          <label class="query" data-icon="search"
+            ><input type="search" id="findProject" placeholder="Search projects" aria-label="Search projects"
+          /></label>
+          <div class="layoutSwitch">
+            <button data-layout="grid" data-icon="grid" aria-label="Grid view" aria-pressed="true"></button>
+            <button data-layout="list" data-icon="list" aria-label="List view" aria-pressed="false"></button>
+          </div>
+        </div>
+        <p id="storageWarning" role="alert" hidden></p>
+        <section id="mySection" hidden>
+          <div class="projectHeading">
+            <h2>My projects</h2>
+            <select id="sortProjects" aria-label="Sort saved projects">
+              <option value="recent">Recently saved</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div id="myGrid" class="cards"></div>
+        </section>
+        <article id="featured">
+          <canvas aria-hidden="true" id="cover"></canvas>
+          <div class="featureCopy">
+            <div class="kicker"><i></i>Featured mission</div>
+            <h2>CubeSat docking</h2>
+            <p>Fly two satellites in formation and guide them back to separate docking ports on Kestrel.</p>
+            <div class="specs">
+              <span data-icon="orbit">510 km LEO</span><span data-icon="fleet">3 spacecraft</span>
+            </div>
+            <div class="row">
+              <button id="openFeatured" class="primary">Open project</button>
+              <button id="previewDock" data-icon="play">Replay docking</button>
+            </div>
+          </div>
+          <button
+            id="starFeature"
+            data-icon="star"
+            aria-label="Star CubeSat docking"
+            aria-pressed="false"
+          ></button>
+        </article>
+        <section id="examples">
+          <div class="projectHeading">
+            <h2 id="examplesTitle">Example projects</h2>
+            <button id="seeAll">All templates</button>
+          </div>
+          <div id="exampleGrid" class="cards"></div>
+        </section>
+        <div id="emptyProjects" hidden>
+          <h2></h2>
+          <p></p>
+          <button>View all projects</button>
+        </div>
+      </section>
       <section class="mission">
         <div>
-          <label class="eyebrow" for="presets">Mission scenario</label>
+          <label class="eyebrow" for="presets">Flight plan</label>
           <select id="presets"></select>
         </div>
         <div id="orbit" class="tags"></div>
         <button id="archive" data-icon="archive">Missions</button>
+        <div class="tools">
+          <input hidden id="file" type="file" accept=".json,application/json" />
+          <button id="import" data-icon="up" aria-label="Import flight plan"></button>
+          <button id="export" data-icon="down" aria-label="Download flight plan"></button>
+        </div>
         <button class="edit" data-go="plan" data-icon="sliders">Edit plan</button>
       </section>
       <div role="alert" id="error" hidden></div>
@@ -156,20 +262,6 @@
               <div id="log" class="events"></div>
             </article>
           </div>
-        </div>
-        <div class="op-launch">
-          <button data-go="scenario" data-icon="orbit">
-            <span>Scenario studio<small>Analyze orbits with Python and MATLAB</small></span>
-          </button>
-          <button data-go="recovery" data-icon="compare">
-            <span>Recovery lab<small>Compare two flights and validate a fix</small></span>
-          </button>
-          <button data-go="fleet" data-icon="fleet">
-            <span>Constellation control<small>Schedule observations and ground links</small></span>
-          </button>
-          <button data-go="methods" data-icon="book">
-            <span>Research notebook<small>Verify this flight and export evidence</small></span>
-          </button>
         </div>
       </section>
       <section class="tab" id="scenario" hidden>
@@ -566,10 +658,7 @@
             <span class="muted">Commands stay on the same mission clock when leg times change.</span
             ><button class="primary" type="submit">Run mission</button>
           </div>
-          <p>
-            Edits take effect when you run the mission. Saving a plan exports the last simulation. Selecting
-            another scenario replaces pending edits.
-          </p>
+          <p>Run mission applies edits before you save. Selecting another scenario replaces pending edits.</p>
         </form>
       </section>
       <section id="pilot" class="tab" hidden>
@@ -954,10 +1043,71 @@
         </details>
       </section>
       <footer>
-        <span>TANDEM &nbsp; / &nbsp; CUBESAT MISSION STUDIO</span
-        ><span>Educational simulation · No flight data</span>
+        <span>TANDEM &nbsp; / &nbsp; CUBESAT STUDIO</span><span>Educational simulation · No flight data</span>
       </footer>
     </main>
+    <div id="studioToast" hidden role="status"></div>
+    <dialog id="projectEditor" class="studioDialog">
+      <form id="projectForm">
+        <div class="strip">
+          <h2 id="projectHeading">New project</h2>
+          <button type="button" data-discard data-icon="close" aria-label="Cancel"></button>
+        </div>
+        <div class="dialogContent">
+          <label
+            >Project name<input
+              id="projectName"
+              type="text"
+              maxlength="72"
+              required
+              placeholder="Name your project"
+              autocomplete="off"
+          /></label>
+          <label id="templateLabel">Start with<select id="template"></select></label>
+          <p id="templateHint"></p>
+          <label
+            >Notes<textarea
+              id="projectNotes"
+              maxlength="1200"
+              rows="3"
+              placeholder="Describe the objective or record assumptions"
+            ></textarea>
+          </label>
+          <p id="editMessage" role="alert" hidden></p>
+          <div class="dialogActions">
+            <button type="button" data-discard>Cancel</button
+            ><button id="commitProject" type="submit" class="primary">Create project</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="projectMenu" class="studioDialog">
+      <div class="strip">
+        <h2>Project details</h2>
+        <button data-discard data-icon="close" aria-label="Close"></button>
+      </div>
+      <div class="dialogContent">
+        <h3 id="detailTitle"></h3>
+        <p id="detailNotes"></p>
+        <button id="renameLocal" data-icon="edit">Edit name and notes</button>
+        <button id="copyLocal" data-icon="compare">Duplicate</button>
+        <button id="downloadLocal" data-icon="down">Download project</button>
+        <button id="deleteLocal" data-icon="trash">Delete project</button>
+      </div>
+    </dialog>
+    <dialog id="leaveProject" class="studioDialog">
+      <div class="strip">
+        <h2>Save your changes?</h2>
+        <button data-discard data-icon="close" aria-label="Cancel"></button>
+      </div>
+      <div class="dialogContent">
+        <p>The project has unsaved changes. Save a local copy or download a file before leaving.</p>
+        <button id="saveAndLeave" class="primary">Save and return</button>
+        <button id="downloadAndStay">Download and keep editing</button>
+        <button id="leaveAnyway">Discard changes</button>
+        <p role="alert" id="leaveError"></p>
+      </div>
+    </dialog>
     <div id="filmNotice" role="status" hidden></div>
     <dialog id="filmSettings">
       <div class="strip">
@@ -1075,6 +1225,13 @@
         <button id="dismiss" data-icon="close" aria-label="Close"></button>
       </div>
       <div class="panel">
+        <h3>Start a project</h3>
+        <p>
+          Open an example or choose New project to start from a template. Use the sidebar to change tools.
+          Select the project name to edit your notes. Save project keeps a copy in this browser. Download
+          project includes the applied flight plan, comparison, training setup, scenario and fleet in one JSON
+          file. Apply form edits first. Open file restores these inputs and recalculates results.
+        </p>
         <h3>One carrier. Two viewpoints.</h3>
         <p>
           Kestrel, an 8U carrier, releases two 2U deputies. They fly to opposite observation points, hold a
@@ -1083,7 +1240,7 @@
         </p>
         <h3>Rehearse the return</h3>
         <p>
-          The initial view opens in the survey. Replay docking jumps to the final return at 5× speed. Aster
+          CubeSat docking opens during the survey. Replay docking jumps to the final return at 5× speed. Aster
           mates with port A and Nova with port B. Green clamps mark a successful simulated latch. Restart at
           zero, press Space to play or pause, and use the arrow keys to step by a second. Select any event to
           inspect that instant. Drag to orbit or track a deputy with the camera menu.
@@ -1242,6 +1399,9 @@
     <script src="src/scenario.js"></script>
     <script src="src/scripts.js"></script>
     <script src="src/scenario-ui.js"></script>
+    <script src="src/projects.js"></script>
+    <script src="src/covers.js"></script>
+    <script src="src/workbench.js"></script>
     <script src="src/app.js"></script>
   </body>
 </html>

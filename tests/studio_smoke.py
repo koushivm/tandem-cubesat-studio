@@ -13,10 +13,12 @@ def check(page, file):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_default_timeout(9000)
-    page.goto(file.as_uri())
+    page.goto(file.as_uri() + "#deck")
     click, find, select = page.click, page.locator, page.select_option
 
     def tab(name):
+        if page.locator("#toolNav").is_hidden():
+            click("#openRail")
         click(f"nav [data-tab={name}]")
         assert find("#" + name).is_visible()
 

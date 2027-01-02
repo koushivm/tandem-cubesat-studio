@@ -1,22 +1,28 @@
-# Tandem
+# Tandem CubeSat Studio
 
 [![Verify Tandem](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/verify.yml)
 [![Scripting clients](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/clients.yml/badge.svg)](https://github.com/koushivm/tandem-cubesat-studio/actions/workflows/clients.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-73dcbc)](LICENSE)
 
-**Explore satellite orbits, fly a docking mission and automate a study with Python or MATLAB.**
+**Design a CubeSat mission, fly a docking approach and analyze orbital access in one offline workspace.**
 
 Kestrel, a simulated 8U carrier, releases two 2U satellites called Aster and Nova. Fly them to opposite viewpoints in low Earth orbit, collect simultaneous observations and bring each back to its own port. Rehearse a jammed latch, recover a drifting spacecraft or work out how much data will reach Earth before the flight ends. Tandem runs offline, in a browser or from a command line.
 
-[**Download Tandem.html**](https://github.com/koushivm/tandem-cubesat-studio/raw/refs/heads/main/Tandem.html) · [Python and MATLAB](docs/automation.md) · [Mission exercises](docs/operations.md) · [Model](docs/model.md) · [Experiments](docs/experiments.md) · [Research guide](docs/research.md) · [Contribute](CONTRIBUTING.md)
+[**Download Tandem.html**](https://github.com/koushivm/tandem-cubesat-studio/raw/refs/heads/main/Tandem.html) · [Project guide](docs/projects.md) · [Python and MATLAB](docs/automation.md) · [Mission exercises](docs/operations.md) · [Model](docs/model.md) · [Experiments](docs/experiments.md) · [Research guide](docs/research.md) · [Contribute](CONTRIBUTING.md)
+
+![Tandem CubeSat Studio showing the project library and docking mission](docs/projects.png)
+
+Choose **New project** to build a study or open an example to explore it. The sidebar groups twelve tools under Mission, Operations and Analysis. Each project keeps a flight plan, a comparison plan, a training setup, an orbital scenario, a fleet configuration and your notes together. **Save project** stores a copy in your current browser. Use **Download project** to back it up and **Open file** to move it to another computer.
+
+## Fly the docking example
 
 ![Accelerated docking replay with Earth passing from daylight to night below both ports](docs/orbital-docking.gif)
 
-Press **Replay docking** on the [flight deck](docs/flight-deck.png). Watch the ground move beneath Aster and Nova as the formation enters eclipse. The preview above is sped up. In the app you can slow either approach to quarter speed.
+In **CubeSat docking**, press **Replay docking** to open the [flight deck](docs/flight-deck.png) at the return. Watch the ground move beneath Aster and Nova as the formation enters eclipse. The preview above is sped up. In the app you can slow either approach to quarter speed.
 
 ## Build an orbital scenario
 
-Choose **Scenario** to open a six-hour survey over the Indian Ocean. Change the orbits, ground sites and observation constraints. Select a pass to inspect its sky track, range, Doppler shift and link margin. Use the globe for the orbital geometry or the [map](docs/ground-tracks.png) for surface tracks.
+Open **Indian Ocean survey** from the examples or choose **Scenario** in the sidebar to explore a six-hour study. Change the orbits, ground sites and observation constraints. Select a pass to inspect its sky track, range, Doppler shift and link margin. Use the globe for the orbital geometry or the [map](docs/ground-tracks.png) for surface tracks.
 
 ![Tandem showing Kestrel over Chennai, the ground track, sky plot and access lanes](docs/scenario.png)
 
@@ -50,12 +56,12 @@ The demo gives **450.023 seconds of access** for Kestrel and Chennai. See [the a
 ## Try docking in one minute
 
 1. Open [Tandem.html](Tandem.html), click **Download raw file** in the GitHub file toolbar and open the downloaded HTML in a modern browser. It works offline. You can also clone this repository and open `index.html`.
-2. The first view opens 20 seconds into the survey. Drag the formation to rotate. Click restart to see deployment, then play at 25×. The top timeline follows Aster and the lower one follows Nova.
+2. Select **CubeSat docking → Open project**. The flight deck opens 20 seconds into the survey. Drag the formation to rotate. Click restart to see deployment, then play at 25×. The top timeline follows Aster and the lower one follows Nova.
 3. Choose **Missions → Guided challenges → Free the collar → Start**. Look at Nova's open port. Choose **Command**, select **Nova** and **Reset faults and release hold** at second **710**. Press **Apply and replay**, then play the last five seconds. The indicator changes to **2/2** when both ports lock.
-4. Leave the challenge. Select the original **Stereo survey**, open **Docking**, choose **Lateral drift** and press **Start**. Switch between **Port alignment** and **Exterior view**. Try **Assisted** to control the closing speed yourself.
+4. Leave the challenge. Select the original **Stereo survey**, open **Docking trainer**, choose **Lateral drift** and press **Start**. Switch between **Port alignment** and **Exterior view**. Try **Assisted** to control the closing speed yourself.
 5. Choose **Stereo survey → Stress test → Calibration sweep**. Run 100 trials per setting, select the 7 mm row and filter to **Misses only**. Replay trial 85. Its failure has a different cause.
 
-The app runs entirely on your machine. No API keys, accounts, build step or external assets are needed. Use **Save plan** to keep an experiment before closing the tab.
+The app runs entirely on your machine. No API keys, accounts, build step or external assets are needed. Use **Download project** to keep the complete setup or the smaller download icon beside **Missions** for just the active flight plan.
 
 ## Run a study
 
@@ -67,7 +73,7 @@ In the six-hour [Coastal watch](docs/coastal-watch.json) experiment, direct link
 
 **Can you rescue a flight without changing the hardware?** In **Recovery**, select **Jammed collar**, try a reset on Nova at 710 seconds and press **Simulate**. Scrub the two flights together, then use **Run pairs** to see whether the improvement persists on new seeds. The sandbox leaves your original flight alone until you choose **Use on flight deck**.
 
-**How do you know the numbers make sense?** Open **Research notebook** from the flight deck or the book icon. Inspect the largest residuals, compare two gravity models and download the records behind the plots. An aborted mission can pass every applicable arithmetic check.
+**How do you know the numbers make sense?** Open **Research notebook** under **Analysis** in the sidebar. Inspect the largest residuals, compare two gravity models and download the records behind the plots. An aborted mission can pass every applicable arithmetic check.
 
 [Globe](docs/fleet.png) · [Global map](docs/world-map.png) · [Matched replays](docs/recovery.png) · [Numerical checks](docs/notebook.png) · [Equations and worked examples](docs/research.md)
 
@@ -107,7 +113,7 @@ In **Stereo survey**, trial 85 reaches the port plane limit *before* its planned
 | Flight deck | Scrub both return paths, branch the mission with a command and follow either deputy through capture. |
 | Scenario | Edit individual orbital elements, track facilities and sensor targets, inspect access windows, export Earth-fixed ephemerides and connect Python or MATLAB. |
 | Mission plan | Change any of 37 numeric inputs, select a preset fault and rerun the current timeline. Import current or older mission plans. |
-| Docking | Fly with keyboard or touch controls, switch to assisted flight, inspect a top view and download the 10 Hz training trace. |
+| Docking trainer | Fly with keyboard or touch controls, switch to assisted flight, inspect a top view and download the 10 Hz training trace. |
 | Fleet | Schedule up to 12 satellites and 24 targets over 1–24 hours. Try outages, sunlight limits and one-hop relays. |
 | Recovery | Rank interventions, inspect before-and-after telemetry and replay gains or losses on matched seeds. |
 | Research notebook | Check 15 numerical criteria, inspect convergence and compare against an inertial gravity replay. |
@@ -182,13 +188,14 @@ node tests/randomized.js 1000
 python tests/integration.py
 ```
 
-Keep the name **Tandem** and the download filenames `Tandem.html` and `Tandem.zip` unchanged across updates.
+Keep the **Tandem** brand, the **Tandem CubeSat Studio** title and the download filenames `Tandem.html` and `Tandem.zip` unchanged across updates.
 
 The build creates `dist/Tandem.html`. After changing the source, copy the rebuilt file to `Tandem.html` in the repository root. CI runs the numerical and command-line tests on both Node versions and checks the bundled application byte for byte against a fresh build.
 
 The optional randomized sweep checks numerical bounds, per-frame data conservation, terminal states and latch tolerances over reproducible inputs. The browser suites use Python Playwright and Chromium. After building, run all five scripts below. Set `CHROMIUM_PATH` if using an existing Chromium executable. They exercise the source and standalone builds offline. The operations suite checks eleven viewport widths from 320 to 1650 pixels.
 
 ```sh
+python tests/projects_smoke.py
 python tests/browser_smoke.py
 python tests/studio_smoke.py
 python tests/cinema_smoke.py
@@ -204,6 +211,7 @@ python tests/scenario_smoke.py
 | [Scene](src/scene.js) | Spacecraft meshes, camera projection and port-plane instrument |
 | [Horizon](src/horizon.js) and [WebGL renderer](src/planet-gl.js) | Spherical Earth, moving geography, cloud layers, atmospheric glow and eclipse lighting |
 | [Camera controls](src/cinema.js) | Motion preferences, expanded view, frame downloads and local video recording |
+| [Project format](src/projects.js), [workspace](src/workbench.js) and [gallery](src/covers.js) | Templates, local project library, file exchange and navigation |
 | [Interface](src/app.js) | Playback, plan editing, experiments, plots and downloads |
 | [Avionics](src/avionics.js) | Command rules, relative angles, battery and thermal accounting |
 | [Pilot](src/pilot.js) | Fixed-step translation trainer, capture logic and trace |
